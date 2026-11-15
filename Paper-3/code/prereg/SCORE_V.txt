@@ -1,0 +1,97 @@
+cell: n H W G(gram,par-gram only)
+('hat', 4, 0) 20 20 20 0
+('hat', 4, 1) 20 20 20 0
+('hat', 4, 2) 20 20 20 0
+('hat', 4, 4) 40 36 36 0
+('hat', 6, 0) 20 19 19 0
+('hat', 6, 1) 20 20 20 0
+('hat', 6, 2) 20 20 20 0
+('hat', 6, 4) 20 19 19 0
+('hat', 6, 6) 20 14 14 0
+('hat', 8, 0) 20 17 17 0
+('hat', 8, 1) 20 20 20 0
+('hat', 8, 2) 20 20 20 0
+('hat', 8, 4) 20 20 20 0
+('hat', 8, 8) 20 8 8 0
+('par-gram', 4, 0) 20 19 19 19
+('par-gram', 4, 1) 20 7 5 9
+('par-gram', 4, 2) 20 0 0 0
+('par-gram', 4, 4) 40 0 0 0
+('par-gram', 6, 0) 20 20 20 20
+('par-gram', 6, 1) 20 13 10 14
+('par-gram', 6, 2) 20 0 0 0
+('par-gram', 6, 4) 20 0 0 0
+('par-gram', 6, 6) 20 0 0 0
+('par-gram', 8, 0) 20 20 20 20
+('par-gram', 8, 1) 20 16 13 17
+('par-gram', 8, 2) 20 0 0 0
+('par-gram', 8, 4) 20 0 0 0
+('par-gram', 8, 8) 20 0 0 0
+('par-svd', 4, 0) 20 19 19 0
+('par-svd', 4, 1) 20 3 2 0
+('par-svd', 4, 2) 20 0 0 0
+('par-svd', 4, 4) 40 0 0 0
+('par-svd', 6, 0) 20 20 20 0
+('par-svd', 6, 1) 20 8 7 0
+('par-svd', 6, 2) 20 0 0 0
+('par-svd', 6, 4) 20 0 0 0
+('par-svd', 6, 6) 20 0 0 0
+('par-svd', 8, 0) 20 20 20 0
+('par-svd', 8, 1) 20 18 11 0
+('par-svd', 8, 2) 20 1 0 0
+('par-svd', 8, 4) 20 0 0 0
+('par-svd', 8, 8) 20 0 0 0
+('raw', 4, 0) 20 19 19 0
+('raw', 4, 1) 20 20 20 0
+('raw', 4, 2) 20 20 20 0
+('raw', 4, 4) 40 38 38 0
+('raw', 6, 0) 20 20 20 0
+('raw', 6, 1) 20 20 20 0
+('raw', 6, 2) 20 20 20 0
+('raw', 6, 4) 20 19 19 0
+('raw', 6, 6) 20 17 17 0
+('raw', 8, 0) 20 18 18 0
+('raw', 8, 1) 20 20 20 0
+('raw', 8, 2) 20 20 20 0
+('raw', 8, 4) 20 20 20 0
+('raw', 8, 8) 20 8 8 0
+('seq', 4, 0) 20 19 19 0
+('seq', 4, 1) 20 20 20 0
+('seq', 4, 2) 20 20 20 0
+('seq', 4, 4) 40 38 38 0
+('seq', 6, 0) 20 20 20 0
+('seq', 6, 1) 20 20 20 0
+('seq', 6, 2) 20 20 20 0
+('seq', 6, 4) 20 20 20 0
+('seq', 6, 6) 20 13 13 0
+('seq', 8, 0) 20 17 17 0
+('seq', 8, 1) 20 20 20 0
+('seq', 8, 2) 20 20 20 0
+('seq', 8, 4) 20 20 20 0
+('seq', 8, 8) 20 8 8 0
+V1 par-gram H vs res_robust (same 20 seeds):
+  4 4 orig 19 / 20 explicit H 19 PASS
+  4 5 orig 5 / 20 explicit H 7 PASS
+  4 6 orig 0 / 20 explicit H 0 PASS
+  4 8 orig 0 / 20 explicit H 0 PASS
+  4 8 orig 0 / 20 explicit H 0 PASS
+  6 6 orig 20 / 20 explicit H 20 PASS
+  6 7 orig 13 / 20 explicit H 13 PASS
+  6 8 orig 0 / 20 explicit H 0 PASS
+  6 10 orig 0 / 20 explicit H 0 PASS
+  6 12 orig 0 / 20 explicit H 0 PASS
+  8 8 orig 20 / 20 explicit H 20 PASS
+  8 9 orig 14 / 20 explicit H 16 PASS
+  8 10 orig 0 / 20 explicit H 0 PASS
+  8 12 orig 0 / 20 explicit H 0 PASS
+  8 16 orig 0 / 20 explicit H 0 PASS
+V1 True
+V2 k=r+1 gram succ 40 also explicit H 36 PASS
+V3 [(4, 3, 7), (6, 8, 13), (8, 18, 16)] False
+V4 k=r W 59 H 59 True k>=r+2 W<=H True
+V5 True
+V6 round-2 explicit max 3.15e-14 n 60 PASS round1 min 9.31e-01
+V7 [(4, 0, (19, 20), 19), (4, 1, (20, 20), 20), (4, 2, (20, 20), 20), (4, 4, (19, 20), 38), (4, 4, (19, 20), 38), (6, 0, (20, 20), 20), (6, 1, (20, 20), 20), (6, 2, (20, 20), 20), (6, 4, (19, 20), 19), (6, 6, (17, 20), 17), (8, 0, (18, 20), 18), (8, 1, (20, 20), 20), (8, 2, (20, 20), 20), (8, 4, (20, 20), 20), (8, 8, (8, 20), 8)]
+V7 True
+par-gram failures k>=r+2: n 180 eH min 9.93e-03 median 2.37e-01 max 5.27e-01
+  krmin median 2.5e-02 min 1.5e-04

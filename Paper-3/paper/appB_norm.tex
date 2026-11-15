@@ -1,0 +1,47 @@
+\subsection{Local convergence of the normalized relaxed map}
+\label{app:normconv}
+Throughout, $p^*$ is a nondegenerate exact point, $q^*=N(p^*)$ and $\hat f_w(q)=N((1-w)q+wf(q))$ with $f=N\circ g$. For $q$ near $q^*$ let $\tau_j(q)=x_j\otimes y_j\otimes z_j$, $P(q)=\Span\{\tau_j(q)\}$, let $\Lambda(q)\in\R^k$ be the least-squares coefficients of $T$ on $\{\tau_j(q)\}$, and put
+\[
+\beta(q)=(X\Lambda^{1/3},Y\Lambda^{1/3},Z\Lambda^{1/3}),\qquad \hat G(q)=\tfrac12\|T-\Pi_{P(q)}T\|^2,
+\]
+where $\Lambda^{1/3}$ is the diagonal matrix of real cube roots. Since the $\tau_j$ are independent on $\Omega$ and $\Lambda(q^*)=(\|x^*_j\|\|y^*_j\|\|z^*_j\|)_j$ has positive entries, $\Lambda$ is real-analytic and positive on an ambient neighbourhood of $q^*$ in $\mathcal P$, so $\beta$ and $\hat G=F\circ\beta$ are defined and real-analytic there; we shrink all balls below so that $p$ and $p+s$ stay in a compact subset of $\Omega$, on which $N$ is Lipschitz. Then $N\circ\beta=N$ on this neighbourhood, hence $N\circ\beta=\mathrm{id}$ on $\Sigma$, $\Phi(\beta(q))=\Pi_{P(q)}T$ and $\hat G=F\circ\beta$. The point $p^*_b=\beta(q^*)$ is the balanced representative of $p^*$: it is obtained from $p^*$ by positive column rescalings $(XD_1,YD_2,ZD_3)$ with $D_1D_2D_3=I$, which preserve $\Phi$, the Khatri--Rao ranks, and the column spaces that define $S_i$ and $P$. Hence $p^*_b$ is a nondegenerate exact point with the same $S_i$, $P$, $Q$ and $M$, and we work near $p^*_b$ rather than $p^*$. Since $\Omega$ is open, $\beta(q)\in\Omega$ for $q$ near $q^*$; so whenever $\beta(q)$ is exact, it is a nondegenerate exact point.
+
+\begin{lemma}[Fixed points]\label{lem:fixhat}
+For $w\neq0$ there is a neighbourhood $U$ of $q^*$ in $\Sigma$ with $\mathrm{Fix}(\hat f_w)\cap U=\mathrm{Fix}(f)\cap U=N(E)\cap U$, where $E$ is the set of nondegenerate exact points.
+\end{lemma}
+\begin{proof}
+First, $f(q^*)=q^*$: for $p\in\Omega$ exact, $T_{(1)}=XK_X^\top$ gives $g(p)=p$, and the scaling rule $g_X(XD_1,YD_2,ZD_3)=g_X(p)(D_2D_3)^{-1}$ shows that $g(N(p))$ is $p$ with positively rescaled columns, so $f(N(p))=N(p)$. If $f(q)=q$ then clearly $\hat f_w(q)=q$. Conversely, if $\hat f_w(q)=q$, then $(1-w)q_{m,j}+wf(q)_{m,j}=c_{m,j}q_{m,j}$ with $c_{m,j}>0$ for every mode $m$ and column $j$; as $f(q)_{m,j}$ is a unit vector, $f(q)_{m,j}=\pm q_{m,j}$, and the sign is $+$ near $q^*$ by continuity. If $f(q)=q$, then $g(q)=(XD_x,YD_y,ZD_z)$ with positive diagonal $D$'s. The mode-1 least-squares fit $\Pi_{S_1(q)}T$ equals $\sum_j(D_x)_{jj}\tau_j\in P(q)\subseteq S_1(q)$, hence equals $\Pi_{P(q)}T$, and the same holds in the other modes. Independence of the $\tau_j$ gives $D_x=D_y=D_z=\diag\Lambda(q)$. By scaling covariance $g(\beta(q))=\beta(q)$, so $\nabla F(\beta(q))=0$ by Proposition~\ref{prop:grad}. Near $p^*_b$ every critical point of $F$ is exact (Proposition~\ref{prop:grad}), so $\beta(q)$ is exact, hence in $E$ by the remark above, and $q=N(\beta(q))\in N(E)$. Finally $N(E)\subseteq\mathrm{Fix}(f)$ by the first step.
+\end{proof}
+
+\begin{lemma}[Balanced lift and variable relaxation]\label{lem:lift}
+Let $0<w<1$. Near $q^*$,
+\[
+\hat f_w(q)=N\bigl(\beta(q)+\mathcal W(q)\,(g(\beta(q))-\beta(q))\bigr),
+\]
+where $\mathcal W(q)$ multiplies column $j$ of mode $m$ by $w_{m,j}=w\rho_{m,j}/(1-w+w\rho_{m,j})$ with $\rho_{m,j}=\Lambda_j/\|g_m(q)_j\|$. The factors are real-analytic near $q^*$ and $\mathcal W(q^*)=wI$.
+\end{lemma}
+\begin{proof}
+By scaling covariance, $g_X(\beta(q))_j=g_X(q)_j\Lambda_j^{-2/3}$, and $\beta(q)_{X,j}=\Lambda_j^{1/3}x_j$. Direct expansion gives
+\[
+(1-w)x_j+w\frac{g_X(q)_j}{\|g_X(q)_j\|}=\Lambda_j^{-1/3}(1-w+w\rho_{X,j})\bigl[(1-w_{X,j})\beta(q)_{X,j}+w_{X,j}\,g_X(\beta(q))_j\bigr].
+\]
+The prefactor is positive, because $\Lambda_j>0$, $\rho_{X,j}>0$ and $0<w<1$, so the outer $N$ removes it. The other modes are identical. At $q^*$, $\|g_m(q^*)_j\|=\Lambda_j(q^*)$, so $\rho=1$ and $w_{m,j}=w$.
+\end{proof}
+
+\begin{lemma}[Descent]\label{lem:hatdesc}
+Let $0<w<2/3$. There are a neighbourhood $U'$ of $q^*$ and $c>0$ such that $\hat G(\hat f_w(q))\le\hat G(q)-c\|\nabla F(\beta(q))\|^2$ for all $q\in U'$.
+\end{lemma}
+\begin{proof}
+Let $p=\beta(q)$, $\cB=\cB(p)$, $v=\cB^{-1}\nabla F(p)=p-g(p)$ (Proposition~\ref{prop:grad}), $s=-\mathcal W(q)v$, and write $\mathcal W=w(I+\Delta)$. At $p^*_b$, $\nabla^2F=\cJ^*\cJ\preceq3\cB$, because $\|\sum_iJ_iv_i\|^2\le3\sum_i\|J_iv_i\|^2$. First fix $\epsilon$ with $0<\epsilon<(1-\tfrac32w)/w$, which is possible because $w<2/3$; then $1-(3+\epsilon)w/2>\tfrac12(1-\tfrac32w)$. Only after that is the ball below chosen, which determines $\kappa$ and $L$, and only then $\eta$. Since $\nabla^2F(p')=\cJ(p')^*\cJ(p')+R(p')$ with $\cJ(p')^*\cJ(p')\preceq3\cB(p')$ and $\|R(p')\|\le\|\Phi(p')-T\|\,\|D^2\Phi(p')\|$, $\cB$ is continuous and $\cB(p^*_b)\succ0$, there is a convex ball around $p^*_b$, contained in $\Omega$, with $\nabla^2F(p')\preceq(3+\epsilon)\cB(p)$ for all $p,p'$ in the ball; on it $\mathrm{cond}\,\cB\le\kappa$ and $\|\cB\|\le L$. Then fix $\eta>0$ (below), and shrink $U'$ so that $\|\Delta\|\le\eta$ (note $\Delta_{m,j}=(1-w)(\rho_{m,j}-1)/(1-w+w\rho_{m,j})\to0$) and $p$, $p+s$ lie in the ball. Then $\langle\nabla F,s\rangle=-w\langle\cB v,v\rangle-w\langle\cB v,\Delta v\rangle\le-w(1-\eta\kappa)\langle v,\cB v\rangle$ and $\langle s,\cB s\rangle\le w^2(1+2\eta\kappa+\eta^2\kappa)\langle v,\cB v\rangle$. Taylor's formula gives
+\[
+F(p+s)\le F(p)-w\Bigl[1-\eta\kappa-\tfrac{(3+\epsilon)w}{2}(1+2\eta\kappa+\eta^2\kappa)\Bigr]\langle v,\cB v\rangle .
+\]
+For $\eta$ small (given $\epsilon$ and $\kappa$) the bracket is at least $\delta=\tfrac12(1-\tfrac32w)>0$, and $\langle v,\cB v\rangle\ge\|\nabla F(p)\|^2/L$. Finally, $N$ rescales columns by positive factors, so $P(N(p+s))=P(p+s)\ni\Phi(p+s)$, whence $\hat G(N(p+s))\le F(p+s)$ ($\hat G$ is defined at $N(p+s)$ because $p+s\in\Omega$); and $F(p)=\hat G(q)$. By Lemma~\ref{lem:lift}, $N(p+s)=\hat f_w(q)$.
+\end{proof}
+
+\begin{theorem}[Local convergence of the normalized relaxed map; Theorem~\ref{thm:normconv}]
+Let $p^*$ be a nondegenerate exact point (so $r\le k\le r^2$), $q^*=N(p^*)$ and $0<w<2/3$. There is a neighbourhood $U_0$ of $q^*$ in $\Sigma$ such that for every $q_0\in U_0$ the iterates $q_t=\hat f_w^t(q_0)$ are defined for all $t$ and stay in $\Omega$, $\hat G(q_t)$ is non-increasing and tends to $0$, $\sum_t\|q_{t+1}-q_t\|<\infty$, and $q_t\to q_\infty\in N(E)$. With $\theta\in[\tfrac12,1)$ a {\L}ojasiewicz exponent of $\hat G$ at $q^*$, $\hat G(q_t)$ decays geometrically if $\theta=\tfrac12$, and $\hat G(q_t)=O(t^{-1/(2\theta-1)})$, $\|q_t-q_\infty\|=O(t^{-(1-\theta)/(2\theta-1)})$ otherwise.
+\end{theorem}
+\begin{proof}
+$\hat G$ is analytic on an ambient neighbourhood of $q^*$ and invariant under column rescalings, so at $q\in\Sigma$ its Euclidean gradient is tangent to $\Sigma$ and equals $\nabla_\Sigma\hat G$; the Euclidean {\L}ojasiewicz inequality \citep{absil05} gives $\gamma>0$, $\theta\in[\tfrac12,1)$ and a neighbourhood of $q^*$ on which inequality (4) of the list below holds; since $\hat G(q^*)=0$ we may take $\hat G<1$ there, so $\theta$ may be increased to at least $\tfrac12$. Fix these first. Use the Euclidean norm and a closed ball $\bar B=\overline{B}_R(q^*)\cap\Sigma$ contained in $U'$ and in this neighbourhood. On $\bar B$: (1) $\hat G(q)-\hat G(\hat f_wq)\ge c_1\|\nabla F(\beta q)\|^2$ (Lemma~\ref{lem:hatdesc}); (2) $\|\hat f_wq-q\|\le c_2\|\nabla F(\beta q)\|$, because $N$ is Lipschitz near $p^*_b$, $q=N(\beta q)$ and $\|s\|\le w(1+\eta)\|\cB^{-1}\|\|\nabla F\|$; (3) $\|\nabla_\Sigma\hat G(q)\|\le c_3\|\nabla F(\beta q)\|$, from $\hat G=F\circ\beta$; (4) $\|\nabla_\Sigma\hat G(q)\|\ge\gamma\hat G(q)^\theta$. If $\hat G(q_t)=0$ for some $t$, then $\nabla F(\beta q_t)=0$, the step vanishes and the sequence is constant; so assume $\hat G(q_t)>0$. With $\psi(u)=u^{1-\theta}/(1-\theta)$, concavity and (1)--(4) give $\psi(\hat G_t)-\psi(\hat G_{t+1})\ge\frac{c_1\gamma}{c_2c_3}\|q_{t+1}-q_t\|$ while $q_t\in\bar B$. Choose $q_0$ with $\|q_0-q^*\|+\frac{c_2c_3}{c_1\gamma}\psi(\hat G(q_0))<R$; by induction every $q_t$ stays in $\bar B$, and the path has finite length, so $q_t\to q_\infty\in\bar B$. Summing (1) gives $\|\nabla F(\beta q_t)\|\to0$, hence $\|\nabla_\Sigma\hat G(q_t)\|\to0$ by (3) and $\hat G(q_t)\to0$ by (4). Thus $\hat G(q_\infty)=0$, so $\beta(q_\infty)$ is exact, hence nondegenerate since $\bar B\subset U'$, and $q_\infty\in N(E)$. The rates follow from $\hat G_t-\hat G_{t+1}\ge(c_1\gamma^2/c_3^2)\hat G_t^{2\theta}$ and $\|q_t-q_\infty\|\le\frac{c_2c_3}{c_1\gamma}\psi(\hat G_t)$, exactly as for Theorem~\ref{thm:relaxed}.
+\end{proof}

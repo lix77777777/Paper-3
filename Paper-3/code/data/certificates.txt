@@ -1,0 +1,19 @@
+(3) e1^3+e2^3 = sum_j d_j (e1+t_j e2)^3, t=(1,2,1/2), d=(-2,1/3,8/3): [Fraction(1, 1), Fraction(0, 1), Fraction(0, 1), Fraction(1, 1)] (should be [1,0,0,1])
+Prop3.5 r=2 n=2 k=4 seed=0: det(Yhat.Zhat) mod p = 2005593067960466952 (nonzero); Gram/A/B/C dets nonzero mod p; X1 columns nonzero; exact value -0.0030779, exact mod p agrees: True
+Exact point k=r^2: r=2 seed=0 ranks K_X,K_Y,K_Z = 4,4,4 (mod p, hence over Q)
+Prop3.5 r=3 n=3 k=9 seed=1: det(Yhat.Zhat) mod p = 1175749188019403330 (nonzero); Gram/A/B/C dets nonzero mod p; X1 columns nonzero; exact value -4.63401e+10, exact mod p agrees: True
+Exact point k=r^2: r=3 seed=0 ranks K_X,K_Y,K_Z = 9,9,9 (mod p, hence over Q)
+Prop3.5 r=4 n=4 k=16 seed=0: det(Yhat.Zhat) mod p = 866576415382865377 (nonzero); Gram/A/B/C dets nonzero mod p; X1 columns nonzero
+Exact point k=r^2: r=4 seed=0 ranks K_X,K_Y,K_Z = 16,16,16 (mod p, hence over Q)
+Prop3.5 r=5 n=5 k=25 seed=0: det(Yhat.Zhat) mod p = 349044535026201576 (nonzero); Gram/A/B/C dets nonzero mod p; X1 columns nonzero
+Exact point k=r^2: r=5 seed=0 ranks K_X,K_Y,K_Z = 25,25,25 (mod p, hence over Q)
+Prop3.5 r=6 n=6 k=36 seed=0: det(Yhat.Zhat) mod p = 405243536804389554 (nonzero); Gram/A/B/C dets nonzero mod p; X1 columns nonzero
+Exact point k=r^2: r=6 seed=0 ranks K_X,K_Y,K_Z = 36,36,36 (mod p, hence over Q)
+Prop3.5 r=7 n=7 k=49 seed=0: det(Yhat.Zhat) mod p = 2227386502795644080 (nonzero); Gram/A/B/C dets nonzero mod p; X1 columns nonzero
+Exact point k=r^2: r=7 seed=0 ranks K_X,K_Y,K_Z = 49,49,49 (mod p, hence over Q)
+Prop3.5 r=8 n=8 k=64 seed=0: det(Yhat.Zhat) mod p = 825274393267652721 (nonzero); Gram/A/B/C dets nonzero mod p; X1 columns nonzero
+Exact point k=r^2: r=8 seed=0 ranks K_X,K_Y,K_Z = 64,64,64 (mod p, hence over Q)
+Prop3.5 r=9 n=9 k=81 seed=0: det(Yhat.Zhat) mod p = 1253399888043043420 (nonzero); Gram/A/B/C dets nonzero mod p; X1 columns nonzero
+Exact point k=r^2: r=9 seed=0 ranks K_X,K_Y,K_Z = 81,81,81 (mod p, hence over Q)
+Prop3.5 r=10 n=10 k=100 seed=0: det(Yhat.Zhat) mod p = 106558160931416597 (nonzero); Gram/A/B/C dets nonzero mod p; X1 columns nonzero
+Exact point k=r^2: r=10 seed=0 ranks K_X,K_Y,K_Z = 100,100,100 (mod p, hence over Q)

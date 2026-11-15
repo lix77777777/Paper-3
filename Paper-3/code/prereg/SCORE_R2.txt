@@ -1,0 +1,9 @@
+Scoring of FROZEN_R2.md (sha256 16bf500c..., 2026-11-16 00:29:24 KST); raw numbers in SCORE_R2_raw.txt (score_r2.py)
+N1a NOT SCORABLE as frozen for the "unstable above w*" half: every k=r instance has w*>1 (range 1.114-1.496), so the frozen skip rule removes all 20.
+    Scorable half PASS: lmax<3 in 20/20; stable at (2/3+w*)/2 in 20/20. Exploratory (not frozen): unstable at w*+0.05 in 20/20.
+N1b PASS: lmax=3 (to 1e-8) in 57/57 k>r limits; hf_0.7 locally unstable 57/57; hf_0.5 locally stable 57/57.
+N2 first half PASS: second-order obstruction vanishes at 56/56 limits (max 5.1e-10). Second half INCONCLUSIVE: the damped Gauss-Newton projection reached an exact point within 1e-3 in only 57/280 attempts; in all 24 limits with >=1 such point, rank J was equal. Frozen conjunction therefore not established.
+N3 FAIL: 25/35 previously budget-limited runs reach 1e-6 within 100000 rounds (71% < 80%); the other 10 are at 1e-5..1e-6 and still decreasing.
+N4 PASS: k=r raw map, w in {0.75,0.9}: full-iterate success 0/160 (half-update success 158/160).
+N5 PASS: hf_0.5 success k=r 40/40, 39/40; k=r+1 40/40, 40/40; k=r+2 40/40, 40/40 (k=2r: 35/40, 26/40, not frozen).
+Also: 7 convergence-to-1e-13 failures among N1/N2 setup runs (budget 20000), excluded and listed in SCORE_R2_raw.txt.

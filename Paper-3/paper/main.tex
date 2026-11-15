@@ -1,0 +1,321 @@
+\documentclass[10pt]{article}
+\usepackage{tmlr}
+\input{math_commands.tex}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,multirow,array}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Ran}{Ran}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\diag}{diag}
+\renewcommand{\R}{\mathbb R}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cE}{\mathcal E}
+
+\title{Overparameterization Can Destabilize Parallel Alternating Least Squares}
+\author{\name Anonymous authors \email anonymous@example.com\\ \addr Paper under double-blind review}
+\def\month{MM}
+\def\year{YYYY}
+\def\openreview{\url{https://openreview.net/forum?id=XXXX}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Overparameterization, fitting $k>r$ components to a rank-$r$ tensor, has been proposed as a route to global guarantees for parallel alternating least squares (ALS). We study its local dynamics at widths $r\le k\le r^2$. Consider a third-order tensor with linearly independent factors and $r<k\le r^2$. Every exact width-$k$ decomposition with full-rank Khatri--Rao matrices is a linearly unstable fixed point, even after column normalization. An eigenvalue $-2$ survives the removal of all scaling symmetries, and the nearby orbits that never leave form a null set. At $k=r$ the true decomposition is attracting when an explicit spectral quantity is below $2$ and unstable when it is above $2$. Near any exact decomposition with full-rank Khatri--Rao matrices, damped updates with step $0<w<2/3$ converge to an exact decomposition. We recorded predictions before the experiments and report all, including failures. For Gaussian factors with $r\in\{4,6,8\}$ and $n\in\{24,48\}$, parallel ALS fits the tensor at $k=r$ in 179 of 180 runs. At $k=r+1$ it fits mostly while the iterates pass near degenerate points, in the settings examined. It rarely fits at the tested widths $r+2\le k\le 2r$. At $k=r^2$ an exact half-update at round two fits the tensor; the full iterate never did in 40 tracked runs.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+The canonical polyadic (CP) decomposition writes a third-order tensor as a sum of rank-one terms,
+$T=\sum_{i=1}^r a_i\otimes b_i\otimes c_i$ \citep{carroll70,kruskal77,kolda09}. It underlies latent-variable estimation \citep{anandkumar14}, signal processing \citep{sidiropoulos17} and chemometrics \citep{tomasi06}. Computing it is NP-hard in the worst case \citep{hillar13}, and best low-rank approximations may fail to exist \citep{desilva08}. Yet alternating least squares (ALS) remains the workhorse \citep{kolda09,comon09}.\footnote{Use of generative AI: The author chose the research problem, set the research direction, and guided the ideas throughout, including which questions to pursue in the proofs and experiments and how to frame the results. AI tools were used, under the author's direction, to develop and verify the derivations and proofs, run experiments, search the literature, and draft and polish the text. The author takes full responsibility for all content; all proofs, numbers and references were independently checked (scripts and code in the supplement).} ALS fixes all factor matrices but one and solves a linear least-squares problem for the remaining one. In the \emph{sequential} (Gauss--Seidel) variant the three factors are updated in turn. In the \emph{parallel} (Jacobi) variant all three are updated simultaneously from the old iterate \citep{sorber13,fu20}.
+
+Overparameterization is a classical remedy for non-convexity in matrix and neural-network models \citep{dulee18,li18}, and it has recently been studied for tensors \citep{wang20lazy}. \citet{asv25} proved that, for factors with condition numbers polynomially bounded in $r$ and widths $cr^2\le k\le n^{\gamma_0}$, parallel ALS with random initialization fits a rank-$r$ tensor to any prescribed accuracy in $O(1)$ steps with high probability. Their experiments suggested that parallel ALS fails for every $k<r^2$, and a COLT 2026 open problem asks whether $k=o(r^2)$ can suffice \citep{asv26open}. These experiments, however, tested parallel ALS only at $k\in\{r^2-2,r^2-1,r^2,r^2+1,r^2+2,r^2+r,r^2+2r\}$, with at most 20 iterations \citep[Appendix~D.1, p.~30]{asv25}. The answer for smaller widths was an extrapolation. We do not resolve the open problem, which concerns global convergence from random initialization. Our results are complementary: they describe the local dynamics of the unrelaxed and the damped iteration below $k=r^2$.
+
+We study parallel ALS across the range $r\le k\le r^2$ (Figure~\ref{fig:sweep}) and report two success criteria separately: the best half-update, which is the stopping rule of \citet{asv25}, and the full iterate. For well-conditioned Gaussian factors, parallel ALS fits $T$ at $k=r$ in almost all runs. At $k=r+1$ the half-update criterion is met in a fraction of runs that grows with the budget, and in 19 of 23 runs that we followed further the iterates only pass near degenerate points (Section~\ref{sec:exp-ghost}). For $r+2\le k\le 2r$ and at $k=r^2-1$ it is met rarely (at $k=r^2-1$ in agreement with \citet{asv25}, who did not run $r+2\le k\le2r$). At $k=r^2$ the second-round half-update is exact, while the full iterate fitted $T$ in none of 40 runs. Sequential ALS and damped parallel ALS succeed under both criteria in most runs up to $k=r+4$. Our theory is consistent with this picture but explains only part of it: for $r<k\le r^2$ the nondegenerate exact decompositions are unstable fixed points, and the nearby orbits that never leave form a null set. This does not explain why the half-update criterion is rarely met for $r+2\le k\le2r$; a first-order calculation (Section~\ref{sec:theory}) suggests that failing orbits do not leave such points along the $-2$ directions from close range. Damping restores local convergence.
+
+\subsection{Our contributions}
+\paragraph{1. Overparameterization creates an eigenvalue $-2$ that normalization cannot remove (Theorem~\ref{thm:instability}).} Informally: \emph{if $T$ has rank $r$ with linearly independent factors and $r<k\le r^2$, then the normalized representative of every exact width-$k$ decomposition whose three Khatri--Rao matrices have full column rank is a linearly unstable fixed point of parallel ALS with column normalization. The linearization has an eigenvalue exactly $-2$ even after all $3k$ scaling directions are quotiented out, and the set of orbits that remain in a small neighbourhood has measure zero.} Such points exist, for example, at every width $r\le k\le r+2\lfloor r/2\rfloor$ and at $k=r^2$ for $r\le10$ (Proposition~\ref{prop:exist}). The statement is local. A global version, that almost no initialization converges to such a point, needs a non-degeneracy property of the map that we state but do not prove (Section~\ref{sec:theory}, Appendix~\ref{app:proofs1}). The mechanism is algebraic. The three tangent spaces of the parameterization all contain the true rank-one terms, and whenever $k>r$ these terms are not all in the span of the fitted terms.
+
+\paragraph{2. The three width regimes (Theorems~\ref{thm:linearization}, \ref{thm:exactwidth} and Proposition~\ref{prop:r2}).} The linearization of parallel ALS at a nondegenerate exact point is $I-M^*M$, where $M$ sums the three mode-wise tangent perturbations. Its spectrum lies in $[-2,1]$. At $k=r$ the eigenvalue $-2$ appears only on scaling directions, and the true decomposition is attracting if the largest eigenvalue $\lambda_{\max}$ of $M^*M$ on the scaling-free complement is below~$2$ (for example under an explicit incoherence condition), and unstable if it is above~$2$. The spectral condition $\lambda_{\max}<2$ held in all 80 instances we sampled at $n\ge24$ and failed in 7 of 20 at $n=12$ (Sections~\ref{sec:exp-spectra} and~\ref{sec:exp-relax}). At $k=r^2$, $r\le10$ and $n\ge r$, the second-round half-update is exact for Lebesgue-almost every choice of true factors $(A,B,C)$ and initialization; we prove this with exact certificates (integer arithmetic modulo a prime for $r\le10$, with the key determinant also checked in rational arithmetic for $r\le4$), and we expect but do not prove the same for $r>10$. This recovers the mechanism of \citet{asv25} at the exact threshold. Nondegenerate exact points at $k=r^2$ exist (we certify them for $r\le10$), and by Contribution~1 they are unstable fixed points of the full iteration.
+
+\paragraph{3. Damping restores stability, and overparameterization narrows its window (Theorems~\ref{thm:relaxed}, \ref{thm:window} and \ref{thm:normconv}).} Relaxed parallel ALS, $p\mapsto(1-w)p+w\,g(p)$, is a block-Jacobi preconditioned gradient step \citep{sorber13,fu20}. For every $0<w<2/3$ it converges locally near every nondegenerate exact decomposition, at every width $r\le k\le r^2$ where these exist. For $w>2/3$ every nondegenerate exact point is unstable. The proof is a direct application of analytic descent theory \citep{absil05}, extended to Kurdyka--{\L}ojasiewicz functions and variable metrics by \citet{attouch09,attouch13,bolte14}, and we present it as such. The overparameterization-specific statement concerns the normalized relaxed map. At $k=r$ it converges locally for $0<w<2/\lambda_{\max}$, a range that contains $w=1$ whenever $\lambda_{\max}<2$. For every $r<k\le r^2$ it converges locally for $0<w<2/3$ and is linearly unstable for $w>2/3$ (Theorem~\ref{thm:normconv}). The convergence proof uses a weighted residual as a Lyapunov function, because the normalized map is not a gradient step. In an exploratory test at $n=12$, the normalized relaxed map with $w=1/2$ succeeded in all 35 runs on the 7 instances where unrelaxed parallel ALS failed at $k=r$.
+
+\paragraph{4. Fibers need not be clean (Proposition~\ref{prop:nonmb}).} The set of exact decompositions is not always a manifold whose tangent space is $\ker D\Phi$. We give an exact rational counterexample at $n=r=3$, $k=6$. At the 56 limits of relaxed ALS that we tested, the corresponding second-order obstruction vanishes. This is necessary for, but does not prove, a clean fiber.
+
+\paragraph{5. Experiments with advance predictions (Section~\ref{sec:exp}).} Before each of nine batches of runs we wrote the predictions to a file and recorded its hash as a self-kept protocol record (not externally time-stamped), and we report every prediction that failed. Runs outside these batches are labelled exploratory. The experiments cover widths $r\le k\le r^2$, orders 3 and 4, noise, ill-conditioned weights, the earlier setting at $n=200$, the iteration budget, spectra at 362 exact fixed points, convergence rates, a validation with explicitly computed residuals, and the degenerate points behind partial success at $k=r+1$.
+
+\begin{table}[t]
+\centering
+\caption{Local behaviour of ALS variants at a nondegenerate exact decomposition (full-rank Khatri--Rao matrices) of a rank-$r$ tensor with linearly independent factors. ``Local'' means local convergence to some exact decomposition. ``Unstable'' means linearly unstable, and for the normalized parallel map at $r<k\le r^2$ also that the nearby orbits that never leave form a null set. $\lambda_{\max}=\lambda_{\max}(M^*M|_Q)$. The sequential row concerns the plain map; our sequential runs also rebalance column norms, which leaves $\Phi$ unchanged.}
+\label{tab:compare}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}>{\raggedright\arraybackslash}p{0.15\linewidth}@{}}
+\toprule
+Method & $k=r$ & $r<k<r^2$ & $k=r^2$ & Source\\
+\midrule
+Sequential ALS & local (Hessian condition) & no linear instability (spectral radius $\le 1$) & no linear instability & \citet{uschmajew12}; Prop.~\ref{prop:seq} (unnormalized)\\
+Parallel ALS, normalized & local if $\lambda_{\max}<2$, unstable if $>2$ & \textbf{unstable} (eigenvalue $-2$) & \textbf{unstable}; 2nd-round half-update exact$^{*}$ & \citet{hu25}; Thms.~\ref{thm:exactwidth}, \ref{thm:instability}; Prop.~\ref{prop:r2}\\
+Raw relaxed, $0<w<2/3$ & local & local & local & Thm.~\ref{thm:relaxed} (standard tools)\\
+Raw relaxed, $w>2/3$ & unstable & unstable & unstable & Prop.~\ref{prop:sharp}\\
+Normalized relaxed, $w>0$ & local if $w<2/\lambda_{\max}$, unstable if $w>2/\lambda_{\max}$ & local if $w<2/3$, unstable if $w>2/3$ & same as $r<k<r^2$ & Thms.~\ref{thm:window}, \ref{thm:normconv}\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize $^{*}$For almost every $(A,B,C)$ and initialization; proved for $r\le10$, $n\ge r$. For comparison, \citet{asv25} prove global recovery with high probability from random initialization at widths $cr^2\le k\le n^{\gamma_0}$, for factors with condition numbers polynomially bounded in $r$.}
+\end{table}
+
+\subsection{Related work}
+\label{sec:related}
+\paragraph{ALS for CP decomposition.} ALS goes back to \citet{carroll70}. Comparisons with all-at-once and Gauss--Newton methods are in \citet{tomasi06,comon09,sorber13}. Local convergence of sequential ALS was proved by \citet{uschmajew12} under a Hessian condition modulo scaling. Global convergence for rank one is in \citet{wangchu14}, and general sequential analyses are in \citet{espig15,mohlenkamp13}. \citet{hu25} proved local linear convergence of both sequential and parallel ALS at $k=r$ under incoherence, and quadratic convergence for orthogonal factors. Our $k=r$ statements refine theirs only through the exact spectral criterion and are not new in kind. The identification of simultaneous ALS with a block-Jacobi preconditioned gradient step is in \citet{sorber13} and \citet{fu20}. Riemannian and Gauss--Newton alternatives are surveyed in \citet{breiding18,sidiropoulos17}. Uniqueness of the CP decomposition is classical \citep{kruskal77,domanov14,landsberg12}.
+
+\paragraph{Overparameterized tensor decomposition.} \citet{wang20lazy} analyzed gradient descent beyond the lazy regime. \citet{asv25} gave the first guarantees for overparameterized parallel ALS, at $k=O(r^2)$, and \citet{asv26open} posed the question of whether $k=o(r^2)$ suffices. A recent automated-research report \citep{zhang26valg} studies this open problem with a half-relaxed parallel ALS followed by tensor-preserving balancing. Its guarantees are conditional on a trajectory certificate. Our results do not resolve the open problem, which concerns global convergence from random initialization. They show that for $r<k\le r^2$ every nondegenerate exact decomposition is an unstable fixed point of the unrelaxed parallel iteration, whose nearby orbits that never leave form a null set, and that relaxation removes this obstruction locally. A global version, that almost no initialization converges to such a point, would need a further non-degeneracy property of the map that we do not prove (Appendix~\ref{app:proofs1}).
+
+\paragraph{Instability and avoidance of strict saddles.} Local unstable-manifold arguments show that gradient descent avoids strict saddles almost surely \citep{lee16,panageas17}, and stochastic perturbations escape them \citep{ge15}. The optimization landscape of tensor decomposition is studied in \citet{gema20}. Our instability result has the same flavour but concerns \emph{global minimizers}. The exact decompositions are optimal, and it is the iteration, not the landscape, that makes them unstable.
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{width_sweep.pdf}
+\caption{Success fraction against width $k$ (validation runs of Section~\ref{sec:exp-valid}: $n=24$, 20 seeds per point, residuals computed explicitly, success at relative residual $\le10^{-6}$). Top: best half-update (H), the stopping rule of \citet{asv25}. Bottom: full iterate (W), with least-squares optimal weights for unit-column iterates. Parallel ALS uses Gram pseudo-inverse solves; with 20 seeds the binomial standard error of a fraction is at most $0.112$. Sequential ALS uses 3000 rounds. In these runs, unrelaxed parallel ALS with Gram solves succeeds at $k=r$, partly at $k=r+1$ and in none of the runs with $r+2\le k\le2r$ within 3000 rounds (Table~\ref{tab:sweep} has a few successes there, and with SVD solves one run succeeds at $r=8$, $k=r+2$; Table~\ref{tab:valid}). With 20 runs, 0/20 is compatible with a true success rate of up to $16\%$ (95\% Wilson interval). Sequential ALS (3000 rounds) and both damped variants ($w=1/2$, 5000 rounds) succeed in most runs up to $k=r+4$ and less often at $k=2r$. At $k=r^2$ (not shown; $r\in\{3,4\}$) the second-round half-update is exact in all runs, while the full iterate fits in none (Section~\ref{sec:exp-budget}).}
+\label{fig:sweep}
+\end{figure}
+
+\section{Preliminaries}
+\label{sec:setting}
+Let $T=\sum_{i=1}^r a_i\otimes b_i\otimes c_i\in\R^{n\times n\times n}$ with $A=[a_i],B=[b_i],C=[c_i]\in\R^{n\times r}$ of full column rank $r\le n$. A width-$k$ parameter is $p=(X,Y,Z)\in(\R^{n\times k})^3$ with columns $x_j,y_j,z_j$. Define
+\[
+\Phi(p)=\sum_{j=1}^k x_j\otimes y_j\otimes z_j,\qquad F(p)=\tfrac12\|\Phi(p)-T\|_F^2.
+\]
+Write $K_X=Y\odot Z$ for the Khatri--Rao (column-wise Kronecker) product, and similarly $K_Y=X\odot Z$ and $K_Z=X\odot Y$. Write $T_{(1)}$ for the mode-1 unfolding, ordered consistently with $K_X$. On the open set $\Omega$ where $K_X,K_Y,K_Z$ have full column rank $k$, the \emph{parallel ALS map} is $g=(g_X,g_Y,g_Z)$ with
+\[
+g_X(p)=T_{(1)}K_X(K_X^\top K_X)^{-1},
+\]
+and analogously for $g_Y,g_Z$. All three updates use the old factors. Sequential ALS uses the newest factors instead. The \emph{normalized} parallel map is $f=N\circ g$ restricted to $\Sigma=(S^{n-1})^{3k}$, where $N$ rescales every column of every factor to unit norm. Algorithm~1 of \citet{asv25} is the unnormalized iteration $p_{t+1}=g(p_t)$, stopped at the first half-update, for example $(g_X(p_t),Y_t,Z_t)$, whose residual is below a tolerance. Since $g$ is equivariant under column scalings, $N\circ g\circ N=N\circ g$, so the iterates of $f$ are the normalized iterates of $g$. The residual of a half-update is invariant under column scalings of the factors it keeps fixed, so in exact arithmetic both iterations produce the same half-update residuals and stop at the same round. Numerically, the pseudo-inverse cutoff (Section~\ref{sec:exp}) is not scale-invariant, so the two can differ near degenerate points; all our parallel runs use the normalized iteration. A \emph{nondegenerate exact point} is $p\in\Omega$ with $\Phi(p)=T$. Its normalized representative $N(p)$ is a fixed point of $f$.
+
+\paragraph{Tangent coordinates.} At $p\in\Omega$ let $J_1\dot X=\sum_j\dot x_j\otimes y_j\otimes z_j$, and define $J_2,J_3$ analogously, so that $\cJ:=D\Phi(p)=[J_1\ J_2\ J_3]$. Let $S_i=\Ran J_i$ and let $\Pi_i$ be the orthogonal projector onto $S_i$. Let $\cE=S_1\oplus S_2\oplus S_3$ be the external direct sum, and let $M:\cE\to\R^{n^3}$ be $M(e_1,e_2,e_3)=e_1+e_2+e_3$, so that $M^*h=(\Pi_1h,\Pi_2h,\Pi_3h)$. Each $J_i$ is injective on $\Omega$, and $\mathcal C_p(\dot X,\dot Y,\dot Z)=(J_1\dot X,J_2\dot Y,J_3\dot Z)$ identifies parameter perturbations with $\cE$. Put $\tau_j=x_j\otimes y_j\otimes z_j$, $P=\Span\{\tau_j\}$ and $D=\Span\{a_i\otimes b_i\otimes c_i\}$. Finally let
+\[
+Q=(P\oplus P\oplus P)^\perp=(S_1\ominus P)\oplus(S_2\ominus P)\oplus(S_3\ominus P)\subset\cE .
+\]
+
+\section{Parallel ALS at exact decompositions}
+\label{sec:theory}
+All proofs are in Appendix~\ref{app:proofs1}.
+
+\begin{theorem}[Linearization]\label{thm:linearization}
+Let $p$ be a nondegenerate exact point. Then $\mathcal C_p\,Dg(p)\,\mathcal C_p^{-1}=L:=I-M^*M$, that is, $(Le)_i=-\Pi_i\sum_{\ell\neq i}e_\ell$. The operator $L$ is self-adjoint, $\spec L\subset[-2,1]$,
+\[
+\ker(L+2I)=\{(h,h,h):h\in S_1\cap S_2\cap S_3\},\qquad \ker(L-I)=\ker M .
+\]
+\end{theorem}
+This is the block-Jacobi iteration matrix for the Gauss--Newton normal equations \citep{sorber13,fu20}, written in coordinates where it is symmetric. The sequential map is the corresponding block Gauss--Seidel iteration. Its residual propagator is the product $(I-\Pi_3)(I-\Pi_2)(I-\Pi_1)$ of complementary projections, so its linearization has spectral radius at most one, and the only eigenvalue of modulus one is a semisimple eigenvalue $1$ (Proposition~\ref{prop:seq}).
+
+\begin{theorem}[Normalization is the scaling quotient]\label{thm:quotient}
+Let $p$ be a nondegenerate exact point. The $3k$ positive column-scaling directions are mapped by $\mathcal C_p$ onto $V=P\oplus P\oplus P$. This space is $L$-invariant, with eigenvalue $-2$ of multiplicity $k$ (joint scalings) and $+1$ of multiplicity $2k$ (scalings preserving $\Phi$). At $q=N(p)$, the derivative $Df(q)$ on the tangent space $T_q\Sigma$ is similar to $L_Q:=L|_Q$. In particular, with $d=\dim(S_1\cap S_2\cap S_3)$, the eigenvalue $-2$ of $Df(q)$ has multiplicity $d-k$.
+\end{theorem}
+
+The eigenvalue $-2$ on joint scalings is harmless, because normalization removes it. The question is whether $S_1\cap S_2\cap S_3$ is larger than $P$.
+
+\begin{theorem}[Overparameterization instability]\label{thm:instability}
+Let $r<k$, and let $p$ be a nondegenerate exact point (necessarily $k\le r^2$). Then $P+D\subseteq S_1\cap S_2\cap S_3$ and $D\not\subseteq P$. Consequently $Df(N(p))$ has the eigenvalue $-2$ with multiplicity
+\[
+m_{-2}=\dim(S_1\cap S_2\cap S_3)-k\ \ge\ \max\{\,r-\dim(P\cap D),\ (3r-1)k-2r^3\,\}\ \ge 1 .
+\]
+Moreover, there is a neighbourhood $U\subset\Sigma$ of $N(p)$ such that the set of points whose forward orbit under $f$ stays in $U$ is contained, in a $C^1$ chart, in a Lipschitz graph of codimension at least $m_{-2}$ in $\Sigma$. It therefore has measure zero and empty interior, and $N(p)$ is Lyapunov unstable.
+\end{theorem}
+
+\begin{proof}[Proof of the eigenvalue statement]
+We use Theorems~\ref{thm:linearization} and~\ref{thm:quotient} and the elementary facts of Lemma~\ref{lem:elem} (all $x_j\neq0$, $\dim P=k$). \emph{Step 1: eigenvectors.} If $h\in S_1\cap S_2\cap S_3$, then $\Pi_ih=h$ for each $i$, so $M^*M(h,h,h)=(\Pi_1 3h,\Pi_2 3h,\Pi_3 3h)=3(h,h,h)$ and $L(h,h,h)=-2(h,h,h)$. \emph{Step 2: $P+D\subseteq S_1\cap S_2\cap S_3$.} Clearly $\tau_j=J_1(x_j\mathbf 1_j^\top)\in S_1$, with $\mathbf 1_j$ the $j$-th standard basis vector of $\R^k$. Given $\lambda\in\R^r$, let $R_\lambda=A\diag(\lambda)A^+$, with $A^+$ the Moore--Penrose pseudo-inverse (a left inverse, since $A$ has full column rank), so that $R_\lambda a_i=\lambda_ia_i$. Applying $R_\lambda$ in the first mode to $\sum_jx_j\otimes y_j\otimes z_j=\sum_ia_i\otimes b_i\otimes c_i$ gives $J_1(R_\lambda X)=\sum_i\lambda_ia_i\otimes b_i\otimes c_i$, so $D\subseteq S_1$. The other modes are identical. \emph{Step 3: $D\not\subseteq P$.} Suppose $a_i\otimes b_i\otimes c_i=\sum_jt_j\tau_j$. In the mode-1 unfolding this reads $a_i(b_i\otimes c_i)^\top=X\diag(t)K_X^\top$, and multiplying on the right by $K_X(K_X^\top K_X)^{-1}$ gives $X\diag(t)=a_is^\top$ for some $s$, so $t_j\neq0$ implies $x_j\parallel a_i$ (all $x_j\neq0$ on $\Omega$), and likewise (using full rank of $K_Y$ and $K_Z$) $y_j\parallel b_i$, $z_j\parallel c_i$. Two such indices would give parallel columns of $K_X$, so $a_i\otimes b_i\otimes c_i=d_i\tau_{j(i)}$ for one index $j(i)$. If $D\subseteq P$, this holds for every $i$, and exactness gives $\sum_{j=1}^k\tau_j=\sum_{i=1}^rd_i\tau_{j(i)}$. The $\tau_j$ are independent on $\Omega$ (the same right-multiplication argument with $T$ replaced by $0$), which forces $k\le r$, a contradiction. \emph{Step 4: the eigenvalue survives the quotient.} $L$ is self-adjoint and leaves $V=P\oplus P\oplus P$ invariant (Theorem~\ref{thm:quotient}), so it leaves $Q=V^\perp$ invariant. Since $Q=(P\oplus P\oplus P)^\perp$, $(h,h,h)$ lies in $Q$ exactly when $h\perp P$. By Steps 2--3, $(S_1\cap S_2\cap S_3)\ominus P$ has dimension at least $\dim(P+D)-k=r-\dim(P\cap D)\ge1$ (here $\dim D=r$ because the $a_i$ are linearly independent), and each of its elements gives an eigenvector of $L_Q$ for $-2$. Since $Df(N(p))$ is similar to $L_Q$ and $\ker(L+2I)=\{(h,h,h):h\in S_1\cap S_2\cap S_3\}$ (Theorem~\ref{thm:linearization}) and the $-2$ eigenspace splits orthogonally into $\{(u,u,u):u\in P\}\subset V$ (dimension $k$, Theorem~\ref{thm:quotient}) and its part in $Q$, it has the eigenvalue $-2$ with multiplicity $\dim(S_1\cap S_2\cap S_3)-k$. The bound $(3r-1)k-2r^3$ is a codimension count inside $\Ran A\otimes\Ran B\otimes\Ran C$ (Appendix~\ref{app:proofs1}).
+\end{proof}
+The trapped-set statement is proved in Appendix~\ref{app:proofs1} by a self-contained cone argument: in coordinates adapted to the expanding eigenspace, differences of two forward-trapped points cannot lie in the expanding cone, so the trapped set is a Lipschitz graph over the complementary coordinates. No stable-manifold theorem is invoked, and neither isolation of the fixed point nor invertibility of $Df$ is needed. A central-difference Jacobian of $f$ at 29 further exact points ($n=8$, $r\le k\le2r$) agrees with $1-\spec(M^*M|_Q)$ to within $2.2\times10^{-8}$, including the multiplicity of $-2$ (Appendix~\ref{app:repro}).
+
+Theorem~\ref{thm:instability} holds at \emph{every} nondegenerate exact point, not only at a generic one, and its conclusion does not depend on $n$, on the conditioning of $A,B,C$, or on the weights (the size of the neighbourhood does). It is a local statement: the points of a small neighbourhood $U$ whose forward orbits stay in $U$ form a null set. Every orbit that converges to $N(p)$ eventually lies in this trapped set, so the basin of $N(p)$ is contained in $\bigcup_tf^{-t}(K_U)$. Because $f$ is not invertible (for $n>r$ it maps $\Sigma$ into a null subset; Appendix~\ref{app:proofs1}), these preimages of a null set need not be null, and we do not prove that the basin is null. Appendix~\ref{app:proofs1} states an inverse-null-set hypothesis under which this follows. It also says nothing about degenerate points, at which Khatri--Rao matrices lose rank, and nothing about a single half-update. Both matter in practice. At $k=r^2$ the stopping rule is met by an exact half-update after two rounds (Proposition~\ref{prop:r2}; almost every initialization, certified for $r\le10$), and at $k=r+1$ successful runs pass near degenerate points (Section~\ref{sec:exp-ghost}). The theorem also has little direct bearing on the half-update stopping rule. To first order in a perturbation with tangent coordinates $e\in\cE$, the mode-$i$ half-update residual is $\|(I-\Pi_i)Me\|$, and if $M^*Me=\lambda e$ then $\sum_i\|(I-\Pi_i)Me\|^2=\lambda(3-\lambda)\|e\|^2$ (Lemma~\ref{lem:halfres}). On the eigenspace for $-2$ ($\lambda=3$), all three half-update residuals are therefore of second order in $\|e\|$, while the full residual $\|Me\|=\sqrt3\|e\|$ is of first order. For $0<\lambda<3$ at least one half-update residual is of first order; for $\lambda=0$ all three vanish to first order. Hence an orbit that passes close enough to a nondegenerate exact point, relative to the tolerance, and leaves it mainly along the $-2$ directions would meet the stopping rule there. That the rule is rarely met for $r+2\le k\le2r$ suggests that failing orbits do not leave such points in this way from within this distance, which we do not prove. At all 322 nondegenerate exact points that we constructed numerically with $r<k<r^2$, the multiplicity of $-2$ was at least the bound of Theorem~\ref{thm:instability}. It was equal to the bound at 253 points and larger at 69. The trapped-set statement also holds within the invariant ``core'' submanifold on which all iterates after the first lie (Remark~\ref{rem:core}).
+
+\begin{theorem}[Exact width]\label{thm:exactwidth}
+Let $k=r$ and $n\ge2$. Every exact width-$r$ decomposition equals the true one up to permutation and scaling. At it, $S_1\cap S_2\cap S_3=P=D$, $\ker M=\{(u_1,u_2,u_3)\in P^3:u_1+u_2+u_3=0\}$, $M|_Q$ is injective, and
+\[
+0<\lambda_{\min}(M^*M|_Q)\le\lambda_{\max}(M^*M|_Q)<3 .
+\]
+Hence the normalized parallel map is locally linearly convergent at $N(p)$ if $\lambda_{\max}(M^*M|_Q)<2$, and linearly unstable if $\lambda_{\max}(M^*M|_Q)>2$. For $r\ge2$, a sufficient condition for the former is $\max\{\mu_A,\mu_B,\mu_C\}\le(10(r-1))^{-1/2}$, where $\mu_A=\max_{i\neq j}|\langle a_i,a_j\rangle|/(\|a_i\|\|a_j\|)$ (much stronger than what our Gaussian factors satisfy). If the columns of each of $A,B,C$ are mutually orthogonal, then $Df(N(p))=0$ and convergence is locally quadratic.
+\end{theorem}
+
+Local convergence at $k=r$ under incoherence, and quadratic convergence for orthogonal factors, were proved by \citet{hu25}, with a condition of the form $\mu\lesssim\kappa^{-1}r^{-2}$ that involves the weight ratio $\kappa$. Our criterion is the exact spectral one, and the case $\lambda_{\max}=2$ is left open. Both sides of the threshold occur for Gaussian factors. In 80 instances with $n\ge24$ (Sections~\ref{sec:exp-spectra} and~\ref{sec:exp-relax}), $\lambda_{\max}$ was at most $1.795$, while at $n=12$ it exceeded $2$ in 7 of 20 instances, on each of which parallel ALS failed from all 5 random starts of an exploratory test (Section~\ref{sec:exp-spectra}).
+
+\begin{proposition}[Width $r^2$: two rounds]\label{prop:r2}
+Let $k=r^2\le n^2$, and let $Y_1,Z_1$ be the factors after the first round of parallel ALS from $(X_0,Y_0,Z_0)$. Put $\hat Y=[(A^\top X_0)\circ(C^\top Z_0)]\,[(X_0^\top X_0)\circ(Z_0^\top Z_0)]^{-1}$ and $\hat Z=[(A^\top X_0)\circ(B^\top Y_0)]\,[(X_0^\top X_0)\circ(Y_0^\top Y_0)]^{-1}$ ($\circ$ the Hadamard product), so that $Y_1=B\hat Y$ and $Z_1=C\hat Z$. Suppose that, for the given $(r,n)$, there is one witness $(A,B,C,X_0,Y_0,Z_0)$ with $A,B,C$ of full column rank, all three Hadamard Gram matrices invertible, $X_1$ without zero columns, and $\det(\hat Y\odot\hat Z)\neq0$. Then for Lebesgue-almost every $(A,B,C,X_0,Y_0,Z_0)$ the second-round half-update $(g_X(Y_1,Z_1),Y_1,Z_1)$ fits $T$ exactly, for the unnormalized and for the normalized iteration. Witnesses are certified for every $2\le r\le10$ at $n=r$, hence for every $n\ge r$, by exact integer arithmetic modulo a prime, and the key determinant $\det(\hat Y\odot\hat Z)$ is also evaluated in exact rational arithmetic for $r\le3$ at $n=r$ and for $r\le4$ at $n=r+1$. The $r=2$ witness of the rational check is printed in Appendix~\ref{app:r2}.
+\end{proposition}
+Here $g_X$ is written as a function of $(Y,Z)$ only, since it does not depend on $X$. The mechanism, rank $r^2$ of the first-round Khatri--Rao matrix, is the one used quantitatively by \citet{asv25}. The proposition records the exact threshold and is not a new mechanism. At $k=r^2-1$ the Khatri--Rao matrix has too few columns to span $\Ran(B\otimes C)$, and in our runs no two-round fit occurred. The proposition concerns one half-update. Nondegenerate exact decompositions at $k=r^2$ exist for $r\le10$ (Proposition~\ref{prop:exist}), and by Theorem~\ref{thm:instability} they are unstable fixed points of the full iteration.
+
+\section{Relaxation}
+\label{sec:relax}
+A natural repair of a $-2$ instability is damping. Define the \emph{raw relaxed} map $f_w(p)=(1-w)p+w\,g(p)$, with no normalization, and let $\cB(p)=\diag(J_1^*J_1,J_2^*J_2,J_3^*J_3)$. Proofs are in Appendix~\ref{app:proofs2}.
+
+\begin{proposition}[Preconditioned gradient form; \citealt{sorber13,fu20}]\label{prop:grad}
+On $\Omega$, $f_w(p)=p-w\,\cB(p)^{-1}\nabla F(p)$. For $w\neq0$, the fixed points of $f_w$ in $\Omega$ are exactly the critical points of $F$ in $\Omega$. Near a nondegenerate exact point, every critical point is exact. Globally this fails: for $T=\sum_{i=1}^3e_i^{\otimes3}$, $n=r=3$ and $k=4$, there is a point of $\Omega$ with $\nabla F=0$ and $F=1/2$.
+\end{proposition}
+
+\begin{theorem}[Local convergence of relaxed parallel ALS]\label{thm:relaxed}
+Let $p_*$ be a nondegenerate exact point (so $r\le k\le r^2$) and $0<w<2/3$. There is a neighbourhood $U$ of $p_*$ such that, for every $p_0\in U$, the iterates $p_{t+1}=f_w(p_t)$ stay in $\Omega$, have finite length, and converge to a nondegenerate exact point $p_\infty$. There is $\theta\in[1/2,1)$, a {\L}ojasiewicz exponent of $F$ valid on a neighbourhood of $p_*$ that contains $p_\infty$, such that $F(p_t)$ decays geometrically if $\theta=1/2$, and as $O(t^{-1/(2\theta-1)})$ otherwise. The exponent $\theta$ is not known explicitly. If, in addition, the exact set on a neighbourhood of $p_\infty$ is a $C^2$ manifold whose tangent space at each point is $\ker\cJ$ (a clean fiber), then
+\[
+\limsup_{t\to\infty}\|p_t-p_\infty\|^{1/t}\le\rho(p_\infty):=\max\{|1-w\lambda|:\lambda\in\spec(M^*M),\ \lambda>0\}<1 .
+\]
+\end{theorem}
+\begin{proof}[Proof sketch]
+At an exact point $\nabla^2F=\cJ^*\cJ$, and $\|\sum_iJ_iv_i\|^2\le3\sum_i\|J_iv_i\|^2$, so $\nabla^2F\preceq3\cB$. Hence the preconditioned step with $w<2/3$ satisfies a sufficient-decrease and angle condition near $p_*$. The {\L}ojasiewicz gradient inequality for the analytic $F$ then gives trapping, finite length and an exact limit, exactly as in \citet{absil05,attouch13}. Under the clean-fiber hypothesis, $Df_w=I-w\cB^{-1}\cJ^*\cJ$ is the identity along the fiber and contracts transversally by $\rho$.
+\end{proof}
+
+\begin{proposition}[Sharpness of $2/3$ for the raw map]\label{prop:sharp}
+At every nondegenerate exact point, $Df_w$ has the eigenvalue $1-3w$ with multiplicity at least $k$, on the joint-scaling directions. Hence every such point is linearly and Lyapunov unstable for $w>2/3$, including at $k=r$, and the nearby orbits that never leave form a null set (by the cone argument of Theorem~\ref{thm:instability}).
+\end{proposition}
+The raw threshold $2/3$ is therefore the classical weighted-Jacobi bound $w<2/\lambda_{\max}(D^{-1}A)$ for three blocks. It is caused by scaling and is not specific to overparameterization. The overparameterization-specific statement appears once scaling is quotiented out.
+
+\begin{theorem}[Stability windows of the normalized relaxed map]\label{thm:window}
+Let $\hat f_w(q)=N\bigl((1-w)q+w\,N(g(q))\bigr)$ on unit-column parameters, and let $q=N(p)$ for a nondegenerate exact point $p$. Then $D\hat f_w(q)$ is similar to $(I-wM^*M)|_Q$. Write $\lambda_{\max}=\lambda_{\max}(M^*M|_Q)$.
+\begin{enumerate}
+\item If $k=r$ and $n\ge2$, then $0<\lambda_{\min}\le\lambda_{\max}<3$. For $0<w<2/\lambda_{\max}$ the spectrum of $D\hat f_w(q)$ lies in $(-1,1)$, so $\hat f_w$ converges locally and linearly to $q$. For $w>2/\lambda_{\max}$ the fixed point is linearly unstable. Moreover $2/\lambda_{\max}>2/3$.
+\item If $r<k\le r^2$, then $\lambda_{\max}=3$. The fixed point is linearly unstable for every $w>2/3$. For $0<w<2/3$ the spectrum of $D\hat f_w(q)$ lies in $(-1,1]$, and the eigenvalue $1$ occurs exactly on the image of $\ker M\cap Q\neq\{0\}$ under the similarity.
+\end{enumerate}
+\end{theorem}
+For $r<k\le r^2$ the eigenvalue $1$ on $\ker M\cap Q$ need not correspond to directions along the exact set (Proposition~\ref{prop:nonmb}), so the linearization alone does not decide local convergence below $2/3$. A Lyapunov argument does.
+
+\begin{theorem}[Local convergence of the normalized relaxed map]\label{thm:normconv}
+Let $p$ be a nondegenerate exact point with $r\le k\le r^2$, $q=N(p)$ and $0<w<2/3$. Near $q$ the fixed points of $\hat f_w$ are exactly the normalized nondegenerate exact points. There is a neighbourhood $U\subset\Sigma$ of $q$ such that for every $q_0\in U$ the iterates $q_t=\hat f_w^t(q_0)$ stay in $\Omega$, the weighted residual $\hat G(q_t)=\tfrac12\|T-\Pi_{P(q_t)}T\|^2$ is non-increasing and tends to $0$, the path has finite length, and $q_t$ converges to a normalized nondegenerate exact point. With $\theta\in[1/2,1)$ a {\L}ojasiewicz exponent of $\hat G$ at $q$, $\hat G(q_t)$ decays geometrically if $\theta=1/2$, and otherwise $\hat G(q_t)=O(t^{-1/(2\theta-1)})$ and $\|q_t-q_\infty\|=O(t^{-(1-\theta)/(2\theta-1)})$; we do not prove a spectral rate for $\hat f_w$.
+\end{theorem}
+\begin{proof}[Proof idea]
+Give $q$ its least-squares optimal weights $\Lambda(q)$, split equally over the three modes, to obtain $\beta(q)$ with $N(\beta(q))=q$ and $F(\beta(q))=\hat G(q)$. Then $\hat f_w(q)=N\bigl(\beta(q)+\mathcal W(q)(g(\beta(q))-\beta(q))\bigr)$, where $\mathcal W(q)$ is a column-wise relaxation with $\mathcal W(q)\to wI$ as $q\to N(p)$. On a neighbourhood of the exact point $\nabla^2F\preceq(3+\varepsilon)\cB$ for any $\varepsilon>0$, so this step decreases $F$ by at least $c\|\nabla F(\beta(q))\|^2$ when $w<2/3$, and normalization does not increase $\hat G$. The {\L}ojasiewicz inequality for the analytic function $\hat G$ then gives trapping, finite length and an exact limit. The full proof is in Appendix~\ref{app:normconv}.
+\end{proof}
+Together with Theorem~\ref{thm:window}, this pins the threshold of the normalized relaxed map for $r<k\le r^2$ at exactly $w=2/3$: local convergence below, linear instability above. It also holds at $k=r$, where Theorem~\ref{thm:window} gives the larger range $w<2/\lambda_{\max}$.
+
+\begin{proposition}[Exact fibers need not be clean]\label{prop:nonmb}
+For $n=r=3$, $k=6$ and $T=3\sum_{i=1}^3e_i^{\otimes3}$ there is a nondegenerate exact point with small integer entries (Appendix~\ref{app:proofs2}) at which $\rank\cJ=26$ and a rational $h\in\ker\cJ$ satisfies $\mathcal A\,D^2\Phi[h,h]=6\neq0$. Here $\mathcal A(a\otimes b\otimes c)=\det[a\ b\ c]$ is a linear functional that vanishes on $\Ran\cJ$ at this point. Hence no $C^2$ curve of exact points has tangent $h$, the exact set is not a manifold with tangent space $\ker\cJ$ there, and $F$ is not Morse--Bott.
+\end{proposition}
+The example is a special, symmetric point. At the 56 limits of relaxed ALS from random initialization that we tested, the corresponding second-order obstruction vanished to within $5.1\times10^{-10}$ (Section~\ref{sec:exp-relax}). We do not know whether clean fibers are generic among exact decompositions.
+
+\section{Experiments}
+\label{sec:exp}
+\subsection{Protocol}\label{sec:exp-setup}
+Unless stated otherwise, $n=24$, and the true factors have i.i.d.\ $\mathcal N(0,1/n)$ entries. Initial factors have i.i.d.\ $\mathcal N(0,1)$ entries. A seed index $s$ determines the tensor; the initialization is determined by $(s,k)$, so runs with the same $s$ share the tensor across widths and methods, and runs of different methods with the same $(s,k)$ share the initialization (a paired design). The budget is 3000 rounds (5000 for relaxed maps). Sequential ALS rebalances column norms across the three modes after every round: the three columns of each component are rescaled to the geometric mean of their norms, which leaves $\Phi$ unchanged. In the parallel runs of Table~\ref{tab:sweep}, the sequential runs of Section~\ref{sec:exp-sweep} and the robustness runs, a run was also stopped early 1000 rounds after the last round at which its best (normal-equation) residual fell below $1-10^{-3}$ times its running minimum; Section~\ref{sec:exp-budget} reports runs without this rule. Least-squares solves use an eigendecomposition pseudo-inverse of the $k\times k$ Gram matrix with relative cutoff $10^{-12}$, so near degenerate points (Khatri--Rao singular-value ratio below about $10^{-6}$) the iterated map is a truncated variant of $g$. Table~\ref{tab:criteria} in Appendix~\ref{app:repro} lists the success criterion behind each reported count. Success means relative residual $\|\hat T-T\|_F/\|T\|_F\le10^{-6}$. For parallel and normalized relaxed ALS, $\hat T$ is the best half-update: the half-update (one factor replaced by its least-squares update, the other two kept) with the smallest residual over the three modes, and success means that this residual, checked at every round, falls below the tolerance at some round within the budget; for sequential ALS it is the mode-3 update. Under noise, residuals are measured against the noisy tensor. This is the stopping rule of \citet{asv25}. Column normalization changes the represented tensor, so normalized full iterates are evaluated only with optimal weights (Section~\ref{sec:exp-valid}). For raw relaxed ALS, $\hat T=\Phi(p_t)$ is the full iterate. We do not run the unnormalized iteration, whose column norms overflow from our initialization (Appendix~\ref{app:repro}). In Section~\ref{sec:exp-valid} we rerun every method with both criteria and with explicitly computed residuals. \emph{Advance predictions.} Before each of nine batches we wrote the predictions, success thresholds and decision rules to a file and recorded its SHA-256 hash and time stamp. These records are self-kept, not filed with a third-party registry, so they document our protocol but cannot prove timing to a reader. Runs not covered by these files are labelled exploratory. All nine files, their scoring scripts and every failed prediction are in the supplementary material and summarized in Appendix~\ref{app:prereg}. With 20 runs per cell, 0/20 is compatible with a true success rate of up to $16\%$ (95\% Wilson interval), and 0/40 with one up to $9\%$. Everything ran on CPUs, and the complete suite takes a few CPU-hours.
+
+\subsection{The width sweep}\label{sec:exp-sweep}
+Table~\ref{tab:sweep} lists the parallel-ALS success counts of the main runs (Figure~\ref{fig:sweep} shows the validation runs of Section~\ref{sec:exp-valid}). At $k=r$ success is 119/120 at $n=24$ and 60/60 at $n=48$. At $k=r+1$ it is 8 to 28 of 40 at $n=24$ and 5 to 12 of 20 at $n=48$. For $r+2\le k\le r^2-1$ at most 2 runs per cell succeed (after the explicit check below), and none in 18 of the 22 such cells. At $k=r^2$ the second-round half-update fits $T$ in all 120 runs at $n=24$ and in 59 of 60 at $n=48$ (explicit residual, tolerance $10^{-8}$; the remaining run reached $1.9\times10^{-8}$). In an exploratory rerun of all $n=48$ runs (same tensors, initializations and stopping rule), we computed the explicit residual of every flagged half-update: all flagged successes were confirmed, of parallel and of sequential ALS, except 3 of the 5 at $(r,k)=(4,6)$ (explicit residual up to $1.2\times10^{-3}$). At $n=24$, seeds 0--19 were rechecked by the validation runs (Section~\ref{sec:exp-valid}); seeds 20--39 were not. At $n=24$, sequential ALS succeeds in 38, 38 and 36 of 40 runs at $k=r$ ($r=4,6,8$) and in at least 39/40 at $k\in\{r+1,r+2\}$; at $n=48$ it succeeds in 20, 13 and 17 of 20 runs at $k=r$ ($r=4,6,8$) and in all runs at $k\in\{r+1,r+2\}$. The one prediction about this table that failed (E2 in Appendix~\ref{app:prereg}) is $n=48$, $r=4$, $k=6$ (5/20 against a predicted $\le1/20$; 2/20 after explicit confirmation). In the 160 parallel validation runs that fail for $k\ge r+2$ (Section~\ref{sec:exp-valid}), the best-of-three half-update residual at round 3000 is between $0.010$ and $0.53$ (median $0.23$). Along the way it can be much smaller (Appendix~\ref{app:robust}). Order-four tensors, noise and ill-conditioned weights (Appendix~\ref{app:robust}) give a similar picture, with exceptions at $k=r+2$ that contradicted two advance predictions. We have not classified the mechanism of the few successes at $k=r+2$.
+
+\begin{table}[t]
+\centering
+\caption{Parallel ALS with column normalization: successes / runs (3000-round budget, best half-update; a run was stopped early after 1000 rounds without a $0.1\%$ improvement, see Table~\ref{tab:budget} for runs without this rule). ``2r.'' marks a fit by the second-round mode-1 half-update (explicit residual, tolerance $10^{-8}$). All other entries use the normal-equation residual; at $n=24$ the runs were repeated with explicit residuals (Table~\ref{tab:valid}), and at $n=48$ every flagged success was checked explicitly ($^\ddagger$only 2 of these 5 confirmed).}
+\label{tab:sweep}
+\small
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+$n$ & $r$ & $k=r$ & $r+1$ & $r+2$ & $r+4$ & $2r$ & $r^2-1$ & $r^2$\\
+\midrule
+24 & 4 & 39/40 & 8/40 & 0/40 & 0/40 & $=r+4$ & 0/40 & 40/40 (2r.)\\
+24 & 6 & 40/40 & 21/40 & 1/40 & 0/40 & 0/40 & 0/40 & 40/40 (2r.)\\
+24 & 8 & 40/40 & 28/40 & 2/40 & 0/40 & 0/40 & 0/40 & 40/40 (2r.)\\
+48 & 4 & 20/20 & 5/20 & 5/20$^\ddagger$ & 0/20 & $=r+4$ & 0/20 & 20/20 (2r.)\\
+48 & 6 & 20/20 & 10/20 & 1/20 & 0/20 & 0/20 & 0/20 & 20/20 (2r.)\\
+48 & 8 & 20/20 & 12/20 & 0/20 & 0/20 & 0/20 & 0/20 & 19/20 (2r.)$^\dagger$\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize $^\dagger$The remaining run also fitted at round 2, with explicit residual $1.9\times10^{-8}$, just above the tolerance $10^{-8}$ used for the ``2r.'' count; at the table's tolerance $10^{-6}$ all 20 succeed.}
+\end{table}
+
+\subsection{Iteration budget, and the full iterate at $k=r^2$}
+\label{sec:exp-budget}
+We reran parallel ALS at $n=24$ with the seeds of Table~\ref{tab:sweep}, checking the explicit best half-update residual at every round, without the early-stopping rule, for up to 12{,}000 rounds (Table~\ref{tab:budget}). Success grows with the budget to 32/40 and 36/40 at $k=r+1$, but only to 1/40 and 4/40 at $k=r+2$. The 3000-round counts at $k=r+1$ (15 and 25 of 40) exceed those of Table~\ref{tab:sweep} (8 and 21), and our advance prediction that they would agree within 3 failed. Per seed, the difference comes from the early-stopping rule, which ended several runs between rounds 1016 and 2493 before their first pass. Most such passes are transient (Section~\ref{sec:exp-ghost}). At $k=r^2$ ($r\in\{3,4\}$, 20 seeds each, 3000 rounds) the second-round half-update fits $T$ to $10^{-8}$ in all 40 runs, but the full iterate with optimal weights reaches $10^{-6}$ in none of them. Its residual at round 3000 is between $0.42$ and $0.88$, and the Khatri--Rao matrices become numerically singular (singular-value ratio at most $9.4\times10^{-7}$). The best half-update, in contrast, stays below $10^{-3}$ at round 3000 in 33 of the 40 runs, against our advance prediction that it would exceed $10^{-3}$ in at least 15 of 20 for each $r$. In these runs, success at $k=r^2$ is thus a property of the stopping rule (Proposition~\ref{prop:r2}); the full iterates end with large weighted residuals and numerically singular Khatri--Rao matrices, outside the setting of Theorem~\ref{thm:instability}.
+
+\begin{table}[t]
+\centering
+\caption{Parallel ALS, $n=24$: number of runs (of 40) whose explicit best half-update residual has reached $10^{-6}$ within the given number of rounds, checked every round, without early stopping.}
+\label{tab:budget}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$(r,k)$ & 100 & 300 & 1000 & 3000 & 6000 & 12{,}000\\
+\midrule
+$(4,5)$ & 0 & 0 & 6 & 15 & 23 & 32\\
+$(6,7)$ & 2 & 7 & 19 & 25 & 34 & 36\\
+$(4,6)$ & 0 & 0 & 0 & 0 & 0 & 1\\
+$(6,8)$ & 0 & 0 & 1 & 1 & 1 & 4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Why earlier experiments suggested $k\ge r^2$.} \citet[Appendix~D.1, p.~30]{asv25} ran their Algorithm~1, which is unnormalized parallel ALS with the half-update stopping rule, at $n\in\{200,500\}$, $r\in\{8,11,14,17,20\}$ and $k\in\{r^2-2,r^2-1,r^2,r^2+1,r^2+2,r^2+r,r^2+2r\}$, with 20 trials and at most 20 iterations. They found failure for every $k<r^2$ and success for $k\ge r^2$. Table~\ref{tab:sweep} agrees at $k=r^2-1$ and $k=r^2$ (we did not run $r^2-2$). Their text states that Algorithm~1 ``consistently fails to converge for any value of $k<r^2$''; our data ($n\in\{24,48\}$) agree, up to a few successes at $k=r+2$, at the tested widths $r+2\le k\le r^2-1$ and differ at $k\in\{r,r+1\}$. We also ran their size $n=200$, $r=8$ (10 trials, 300 rounds) with the normalized iteration and our distributions; this does not replicate their Algorithm~1. At $k=r$ all 10 runs succeed, after 17 to 30 rounds, but only 4 of them within 20 rounds. At $k=r+2$, 2 runs succeed, after 180 and 195 rounds. Seven runs did not reach $10^{-6}$ within 300 rounds (best normal-equation residual between $1.1\times10^{-5}$ and $3.8\times10^{-4}$). The normal-equation residual flagged the remaining run at round 96, where the run stopped; its explicit residual was $1.9\times10^{-3}$, and we count it as a failure. In this setting, a 20-iteration cap hides 6 of the 10 successes at $k=r$. Our advance predictions were correct at $k=r$ and wrong at $k=r+2$ (predicted 0/10). For sequential ALS (TensorLy's \texttt{parafac} \citep{kossaifi16}, 100 iterations) they observed that $k<r^2$ can suffice; in our rerun at $k=r$, both the initialization and the budget matter (2/10 versus 8/10 successes; Appendix~\ref{app:repro}).
+
+\subsection{Spectra at exact fixed points and the threshold at $k=r$}
+\label{sec:exp-spectra}
+We refined limits of sequential ALS to exact points (relative residual $\le10^{-13}$) by Gauss--Newton in core coordinates ($r\times r\times r$; Remark~\ref{rem:core}), and computed the linearization of Theorem~\ref{thm:linearization} numerically in tangent coordinates. We obtained 322 nondegenerate exact points with $r\in\{3,4,5,6\}$ and $r<k<r^2$ (smallest Khatri--Rao singular-value ratio at least $1.9\times10^{-4}$), and 40 true decompositions with $k=r$ (10 for each $r$). As a check of the implementation, the spectrum of $Dg$ lay in $[-2,1]$ up to $10^{-6}$ at all 362. At every one of the 322 points there was an eigenvalue $-2$ beyond the $k$ scaling modes. Table~\ref{tab:mult} in Appendix~\ref{app:repro} compares its multiplicity with both lower bounds of Theorem~\ref{thm:instability} for each $(r,k)$. It equals the larger bound at 253 points and exceeds it at 69. The second bound exceeds the first only at tested widths $k\ge3r^2/4$. The linearized sequential map had no eigenvalue of modulus above $1+10^{-6}$ at any point. At the 40 true decompositions with $k=r$ there was no extra $-2$, and $\lambda_{\max}(M^*M|_Q)\le1.743$.
+
+The threshold $\lambda_{\max}=2$ of Theorem~\ref{thm:exactwidth} is reached at smaller $n$ (we did not measure coherence directly). Over 20 further instances at $n\in\{24,100\}$ ($r=8$, 10 each), $\lambda_{\max}\le1.791$. At $n=12$, $\lambda_{\max}>2$ in 2 of 10 instances for $r=4$ and in 5 of 10 for $r=8$. In an exploratory run (5 random starts per instance, 3000 rounds, no early stopping; every success confirmed with the explicit residual), parallel ALS succeeded in all starts on the 13 instances with $\lambda_{\max}<2$ (largest $1.993$) and in none on the 7 with $\lambda_{\max}>2$ (smallest $2.0016$). On those 7 instances, the normalized relaxed map with $w=1/2<2/\lambda_{\max}$ (5000 rounds) succeeded in all 35 starts, consistent with (though not implied by) the local Theorem~\ref{thm:window}.
+
+\subsection{Relaxation}
+\label{sec:exp-relax}
+\paragraph{Raw relaxed map.} With $w=1/2$ and 40 seeds per cell ($r=4,6,8$), full-iterate success (explicit residual) is at least 35 of 40 in every tested cell with $r\le k\le r+4$, and 35, 29 and 16 of 40 at $k=2r$. All successful runs, and the failures at $k>r$ (small residual), end at nondegenerate iterates (Khatri--Rao singular-value ratio $\ge10^{-4}$); the 35 failures at $k=2r$, $r\in\{6,8\}$, mostly succeed with $10^5$ rounds (25 of 35, against our advance prediction of $\ge80\%$); the 4 failures at $k=r$ stall at residuals $0.18$--$0.32$ (Appendix~\ref{app:robust}). With $w=0.6$, success is 40, 36, 40 and 21 out of 40 at $(r,k)=(4,6),(4,8),(6,8),(6,12)$. With $w\in\{0.75,0.9\}$, full-iterate success is $0/320$ at $k>r$ and $0/160$ at $k=r$, consistent with the local instability of Proposition~\ref{prop:sharp}, while a \emph{half-update} reaches $10^{-6}$ in 158 of the 160 $k=r$ runs. A half-update stopping rule can therefore report success while the full iterate has not fit $T$ within the budget. For 47 runs with $w=1/2$, the observed linear rate of the residual agrees with $\rho(p_\infty)$ of Theorem~\ref{thm:relaxed} to within $0.12(1-\rho)$ (Appendix~\ref{app:repro}, Figure~\ref{fig:rate}); the clean-fiber hypothesis was not checked at these limits.
+
+\paragraph{Clean fibers at reached limits.} At 56 limits of raw relaxed ALS, the second-order obstruction to a clean fiber vanishes numerically, in contrast to Proposition~\ref{prop:nonmb} (Appendix~\ref{app:repro}).
+
+\paragraph{Normalized relaxed map and the window.} At 20 true decompositions with $k=r$ ($r\in\{4,6\}$), $\lambda_{\max}(M^*M|_Q)\in[1.337,1.795]$, so $w^*=2/\lambda_{\max}\in[1.114,1.496]$ ($n=24$; instances drawn independently of those in Section~\ref{sec:exp-spectra}). The best half-update residual after a $10^{-6}$ perturbation decays under $\hat f_w$ with $w=(2/3+w^*)/2$ in 20/20 cases and grows with $w=w^*+0.05$ in 20/20 cases. This test is exploratory. At 57 nondegenerate exact points with $r\in\{4,6\}$ and $k\in\{r+1,r+2,2r\}$ (limits of raw relaxed ALS, 10 seeds each; 57 of 60 runs converged), $\lambda_{\max}=3$ to within $10^{-8}$ in all cases, and half-update residuals of perturbations decay for $w=1/2$ and grow for $w=0.7$ in 57/57 (Figure~\ref{fig:rate}, right; the test is defined in Appendix~\ref{app:repro}). From random initialization, $\hat f_{1/2}$ succeeds in at least 39/40 runs at $k\in\{r,r+1,r+2\}$ for $r\in\{4,6\}$, and in 35/40 and 26/40 at $k=2r$ (normal-equation residual; explicitly, all are confirmed except one at $(r,k)=(4,6)$, at $1.00003\times10^{-6}$).
+
+
+
+\subsection{Validation with explicit residuals and both success criteria}
+\label{sec:exp-valid}
+The methods above use different success criteria, and the normal-equation residual is inaccurate at small values (Appendix~\ref{app:repro}). We therefore reran every method at $n=24$, $r\in\{4,6,8\}$, $k\in\{r,r+1,r+2,r+4,2r\}$ with seeds 0--19 of the 40 seeds of the main runs (same tensors and initializations) and without early stopping, evaluating both criteria at rounds 1--10 and every tenth round from residuals computed explicitly from the reconstructed tensor (evaluation half-updates by SVD least squares, relative cutoff $10^{-12}$). In Table~\ref{tab:valid}, ``H'' is the best half-update and ``W'' the full iterate with unit-normalized columns and least-squares optimal weights, for every method (for raw relaxed ALS the unweighted $\Phi(p_t)$ is reported in Section~\ref{sec:exp-relax}). For parallel ALS the H counts agree within 2, in every cell, with the main runs on the same seeds 0--19 (at $k=r+1$: 5, 13 and 14 there, 7, 13 and 16 here). Both criteria agree except for parallel ALS at $k=r+1$ (and one run at $k=r+2$), where W is lower. All 60 two-round fits at $k=r^2$ ($r\in\{4,6,8\}$, 20 seeds each) have explicit residual at most $3.2\times10^{-14}$. Iterating parallel ALS with SVD solves instead of the Gram pseudo-inverse changes the counts at $k=r+1$ (from 7, 13, 16 to 3, 8, 18 of 20). The solvers truncate differently (Appendix~\ref{app:repro}); we did not test if this explains it.
+
+\begin{table}[t]
+\centering
+\caption{Validation runs: successes out of 20 with explicitly computed residuals, written H/W. H is the best half-update, and W is the full iterate (optimal weights). $n=24$; main-run budgets, no early stopping.}
+\label{tab:valid}
+\footnotesize
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+$r$ & method & $k=r$ & $r+1$ & $r+2$ & $r+4$ & $2r$\\
+\midrule
+\multirow{5}{*}{4} & parallel & 19/19 & 7/5 & 0/0 & 0/0 & $=r{+}4$\\
+ & parallel (SVD solves) & 19/19 & 3/2 & 0/0 & 0/0 & $=r{+}4$\\
+ & sequential & 19/19 & 20/20 & 20/20 & 19/19 & $=r{+}4$\\
+ & raw relaxed $w=\tfrac12$ & 19/19 & 20/20 & 20/20 & 19/19 & $=r{+}4$\\
+ & normalized relaxed $w=\tfrac12$ & 20/20 & 20/20 & 20/20 & 18/18 & $=r{+}4$\\
+\midrule
+\multirow{5}{*}{6} & parallel & 20/20 & 13/10 & 0/0 & 0/0 & 0/0\\
+ & parallel (SVD solves) & 20/20 & 8/7 & 0/0 & 0/0 & 0/0\\
+ & sequential & 20/20 & 20/20 & 20/20 & 20/20 & 13/13\\
+ & raw relaxed $w=\tfrac12$ & 20/20 & 20/20 & 20/20 & 19/19 & 17/17\\
+ & normalized relaxed $w=\tfrac12$ & 19/19 & 20/20 & 20/20 & 19/19 & 14/14\\
+\midrule
+\multirow{5}{*}{8} & parallel & 20/20 & 16/13 & 0/0 & 0/0 & 0/0\\
+ & parallel (SVD solves) & 20/20 & 18/11 & 1/0 & 0/0 & 0/0\\
+ & sequential & 17/17 & 20/20 & 20/20 & 20/20 & 8/8\\
+ & raw relaxed $w=\tfrac12$ & 18/18 & 20/20 & 20/20 & 20/20 & 8/8\\
+ & normalized relaxed $w=\tfrac12$ & 17/17 & 20/20 & 20/20 & 20/20 & 8/8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Why $k=r+1$ partly works: degenerate points}
+\label{sec:exp-ghost}
+We reran 40 parallel runs at $(r,k)\in\{(4,5),(6,7)\}$ (the seeds of Table~\ref{tab:valid}, at most 3000 rounds, stopped at residual $10^{-10}$) with explicit residuals checked every round. In 23 of them the best half-update reaches $10^{-6}$ (20 in Table~\ref{tab:valid}, which checks every tenth round). At that moment the half-update is close to a degenerate exact decomposition: in 19 runs one ``ghost'' column of the updated factor has norm at most $10^{-4}$ times the largest and the other $r$ columns align with the true components (cosine $\ge0.9999$ in every mode); in 2 runs two columns align with the same true component (cosine $\ge0.9996$); in the remaining 2 ($r=4$) the Khatri--Rao matrices are nearly singular (singular-value ratio $\le2.4\times10^{-9}$). Theorem~\ref{thm:instability} covers none of them. In an exploratory continuation to round 3000, 11 of the 23 reach $10^{-10}$, but only 4 stay there: the 2 nearly singular runs, one duplicate-column and one ghost-column run, all with Khatri--Rao singular-value ratio $\le1.6\times10^{-7}$, i.e.\ numerically near degenerate exact points, below the Gram-solve truncation level, so they may be fixed points of the truncated map. In the other 19 the residual grows again (to $1.5\times10^{-3}$--$0.53$); the 17 runs that never reach $10^{-6}$ end at $1.6\times10^{-3}$--$0.39$. A planted test points the same way (Appendix~\ref{app:planted}). In these two settings, partial success at $k=r+1$ thus arises mainly because the stopping rule fires while the iterates pass near degenerate points (not examined for $r=8$; predictions G1--G3 failed, Appendix~\ref{app:prereg}).
+
+\section{Conclusion and open questions}
+\label{sec:conclusion}
+For $r<k\le r^2$ every nondegenerate exact decomposition is an unstable fixed point of normalized parallel ALS. In our runs, successes come from the round-two half-update at $k=r^2$ and, where examined, mainly from passes near degenerate points at $k=r+1$; the few at $k=r+2$ are unexplained. Damping with $0<w<2/3$ restores local convergence. Open questions: global convergence at $k=r+O(1)$ \citep{asv26open}, genericity of clean fibers, global instability, and dynamics near ghost points.
+
+\bibliography{refs}
+\bibliographystyle{tmlr}
+
+\appendix
+\input{appendix.tex}
+\end{document}
