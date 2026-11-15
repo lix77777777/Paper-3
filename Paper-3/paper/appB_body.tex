@@ -1,0 +1,440 @@
+\paragraph{Notation.}
+Let $\mathcal P=(\R^{n\times k})^3$, with its Euclidean/Frobenius metric,
+and let
+\[
+ \Phi(X,Y,Z)=\sum_{j=1}^k x_j\otimes y_j\otimes z_j,
+ \qquad F(p)=\tfrac12\|\Phi(p)-T\|_F^2.
+\]
+Let $\Omega\subset\mathcal P$ be the open set where all three
+Khatri--Rao matrices have rank $k$. Write $J_i=D_i\Phi$ and
+$\mathcal J=D\Phi=[J_1\ J_2\ J_3]$. Define
+\[
+ \mathcal B(p)=\diag(J_1^*J_1,J_2^*J_2,J_3^*J_3),
+ \qquad f_w(p)=(1-w)p+w g(p),
+\]
+where $g$ performs three least-squares updates using the old factors.
+The symbol $\mathcal B$ avoids confusion with a true factor matrix $B$.
+Put $S_i=\Ran J_i$ and let
+\[
+ \mathcal C_p(v)=(J_1v_1,J_2v_2,J_3v_3),\qquad
+ M_p(e_1,e_2,e_3)=e_1+e_2+e_3.
+\]
+On $\Omega$, $\mathcal C_p$ is an isomorphism onto the external direct
+sum $S_1\oplus S_2\oplus S_3$, and $\mathcal J=M_p\mathcal C_p$.
+
+\begin{proposition}[Gradient identity; Proposition~\ref{prop:grad}]
+On $\Omega$, $\mathcal B$ is positive definite and
+\[
+ \boxed{\ f_w(p)=p-w\mathcal B(p)^{-1}\nabla F(p).\ }
+\]
+For $w\ne0$,
+\[
+ \operatorname{Fix}(f_w)\cap\Omega
+ =\{p\in\Omega:\nabla F(p)=0\}.
+\]
+Every exact point in $\Omega$ is fixed. The converse is false globally,
+even under $r<k\le r^2$ and full-column-rank true factors. It is true
+in a sufficiently small neighborhood of each exact point.
+\end{proposition}
+\begin{proof}
+For $K_X=Y\odot Z$, using a consistent matricization convention,
+\[
+ \nabla_XF=(XK_X^\top-T_{(1)})K_X,
+ \qquad (J_1^*J_1)U=U(K_X^\top K_X).
+\]
+Consequently $X-(J_1^*J_1)^{-1}\nabla_XF=g_X(p)$.
+The other blocks give the identity and the stationary-point equivalence.
+The local converse follows from the analytic gradient inequality used
+below: $\|\nabla F(p)\|\ge\gamma F(p)^\theta$ near an exact point.
+\end{proof}
+
+\begin{proposition}[A nonexact fixed point; Proposition~\ref{prop:grad}]
+Take $n=r=3$, $k=4$, and $T=\sum_{i=1}^3e_i^{\otimes3}$.
+For $(s,t)\in\{-1,1\}^2$, set
+\[
+ x_{st}=\tfrac14(e_1+st e_2),\qquad
+ y_{st}=e_1+s e_2,\qquad z_{st}=e_1+t e_2.
+\]
+This point belongs to $\Omega$ and satisfies $\nabla F=0$, but $F=1/2$.
+It is fixed by every $f_w$.
+\end{proposition}
+\begin{proof}
+Summing over the two independent signs gives
+$\Phi(p)=e_1^{\otimes3}+e_2^{\otimes3}$.
+The four $y_{st}\otimes z_{st}$ form a basis of
+$\Span(e_1,e_2)^{\otimes2}$. For fixed $t$, the two $x_{st}$ are
+independent; the two $z_t$ are independent as $t$ varies. Thus the
+four $x_{st}\otimes z_{st}$ are independent. The remaining
+Khatri--Rao matrix is handled by fixing $s$ instead.
+The residual is $-e_3^{\otimes3}$. Every block derivative fixes two
+factors in $\Span(e_1,e_2)$, so it is orthogonal to this residual.
+Hence all three gradient blocks vanish.
+\end{proof}
+
+\begin{lemma}[Sharp local descent bound]
+Let $p_*\in\Omega$ satisfy $\Phi(p_*)=T$, and let $0<w<2/3$.
+There are neighborhoods on which every sufficiently local step
+$s=f_w(p)-p$ satisfies
+\begin{align}
+ F(p)-F(f_w(p))&\ge a\|\nabla F(p)\|^2,\label{eq:graddec}\\
+ F(p)-F(f_w(p))&\ge b\|s\|^2,\label{eq:stepdec}\\
+ F(p)-F(f_w(p))&\ge\sigma\|\nabla F(p)\|\|s\|,\label{eq:angledec}
+\end{align}
+for constants $a,b,\sigma>0$. The estimates apply to every starting
+point in a fixed small ball, including the step that would first exit
+that ball.
+\end{lemma}
+\begin{proof}
+At an exact point,
+$\nabla^2F(p_*)=\mathcal J_*^*\mathcal J_*$.
+For every $v=(v_1,v_2,v_3)$,
+\[
+ \|\mathcal J_*v\|^2=\Big\|\sum_iJ_{i,*}v_i\Big\|^2
+ \le3\sum_i\|J_{i,*}v_i\|^2
+ =3\langle v,\mathcal B_*v\rangle.
+\]
+Choose $\epsilon>0$ such that $w(3+\epsilon)<2$, and put
+$\delta=1-w(3+\epsilon)/2>0$.
+Continuity and positive definiteness of $\mathcal B_*$ give a convex
+ball $V$ about $p_*$ and $0<m\le L<\infty$ such that, for all $p,q\in V$,
+\[
+ mI\preceq\mathcal B(p)\preceq LI,\qquad
+ \nabla^2F(q)\preceq(3+\epsilon)\mathcal B(p).
+\]
+Indeed, at $(p_*,p_*)$ the latter inequality has positive-definite
+slack at least $\epsilon\mathcal B_*$.
+Choose $R>0$ so that the closed ball of radius $R$ lies in $V$ and
+$f_w(B_R(p_*))\subset V$. This is possible because $f_w(p_*)=p_*$.
+Thus the entire step segment lies in $V$ whenever $p\in B_R(p_*)$.
+
+Set $v=\nabla F(p)$ and $s=-w\mathcal B(p)^{-1}v$. Taylor's formula
+with integral remainder yields
+\begin{align*}
+ F(p+s)&\le F(p)+\langle v,s\rangle
+       +\tfrac{3+\epsilon}{2}\langle s,\mathcal B(p)s\rangle,\\
+ F(p)-F(p+s)&\ge w\delta\langle v,\mathcal B(p)^{-1}v\rangle.
+\end{align*}
+We may therefore take
+\[
+ a=\frac{w\delta}{L},\qquad
+ b=\frac{\delta m}{w},\qquad
+ \sigma=\frac{\delta m}{L},
+\]
+using $\|s\|\le(w/m)\|v\|$ for the last estimate.
+\end{proof}
+
+\begin{theorem}[Local convergence; Theorem~\ref{thm:relaxed}, first part]
+Let $T$ be any fixed real third-order tensor, and let
+$p_*\in\Omega$ be exact. For every $0<w<2/3$, there is an open
+neighborhood $U$ of $p_*$ such that every sequence
+$p_{t+1}=f_w(p_t)$ with $p_0\in U$ is defined for all $t$, remains in
+a larger neighborhood with closure in $\Omega$, and satisfies
+\[
+ \sum_{t=0}^{\infty}\|p_{t+1}-p_t\|<\infty,
+ \qquad p_t\longrightarrow p_\infty\in\Omega,
+ \qquad \Phi(p_\infty)=T.
+\]
+There exist $\gamma>0$ and $\theta\in[1/2,1)$ such that
+$\|\nabla F(p)\|\ge\gamma F(p)^\theta$ in the neighborhood used
+in the proof. With $F_t=F(p_t)$:
+\begin{itemize}
+\item if $\theta=1/2$, there is $q\in(0,1)$ such that
+$F_t=O(q^t)$ and $\|p_t-p_\infty\|=O(q^{t/2})$;
+\item if $1/2<\theta<1$, then
+\[
+ F_t=O\bigl(t^{-1/(2\theta-1)}\bigr),\qquad
+ \|p_t-p_\infty\|
+ =O\bigl(t^{-(1-\theta)/(2\theta-1)}\bigr).
+\]
+\end{itemize}
+The tensor residual is $\sqrt{2F_t}$. No genericity, constant-rank,
+isolated-minimizer, or Morse--Bott assumption is required.
+\end{theorem}
+\begin{proof}
+The analytic gradient inequality gives $\gamma>0$ and an exponent
+$\theta<1$ near $p_*$. Increase the exponent to at least $1/2$ and
+shrink to $F<1$ if necessary. Since $F(p_*)=0$, it reads
+\[
+ \|\nabla F(p)\|\ge\gamma F(p)^\theta.                 \tag{B.1}
+\]
+This standard analytic input is stated in \citet[Lemma~2.1]{absil05}.
+Shrink the ball $B_R(p_*)$ from the descent lemma so that (B.1) holds
+there and on its closure. Set
+\[
+ \psi(u)=\frac{u^{1-\theta}}{\gamma(1-\theta)},\quad u\ge0.
+\]
+For a step starting in $B_R(p_*)$ with $F_t>0$, concavity gives
+\begin{align*}
+ \psi(F_t)-\psi(F_{t+1})
+ &\ge\psi'(F_t)(F_t-F_{t+1})\\
+ &\ge\sigma\psi'(F_t)\|\nabla F(p_t)\|\|p_{t+1}-p_t\|\\
+ &\ge\sigma\|p_{t+1}-p_t\|.                         \tag{B.2}
+\end{align*}
+If $F_t=0$, the point is fixed and no further argument is needed.
+
+Choose an open $U$ about $p_*$ such that
+\[
+ \|p_0-p_*\|+\sigma^{-1}\psi(F(p_0))<R/2
+ \quad(p_0\in U).
+\]
+The descent lemma applies even to a hypothetical first exiting step.
+Summing (B.2) through that step places its endpoint strictly inside
+$B_{R/2}(p_*)$, a contradiction. Induction proves that every iterate
+remains in this ball. Summing (B.2) to infinity gives finite length and
+therefore a limit $p_\infty\in\overline{B_{R/2}(p_*)}\subset\Omega$.
+Summing \eqref{eq:graddec} shows $\nabla F(p_t)\to0$.
+Equation (B.1), or its limit, then gives $F(p_\infty)=0$.
+This last step does not use any global characterization of fixed points.
+
+More precisely, (B.2) gives the tail estimate
+\[
+ \|p_t-p_\infty\|
+ \le\frac{F_t^{1-\theta}}{\sigma\gamma(1-\theta)},
+                                                               \tag{B.3}
+\]
+and \eqref{eq:graddec} gives
+\[
+ F_t-F_{t+1}\ge a\gamma^2 F_t^{2\theta}.             \tag{B.4}
+\]
+For $\theta=1/2$, weaken $a\gamma^2$ if necessary to lie in $(0,1)$;
+(B.4) gives geometric decay. For $\theta>1/2$, put $\beta=2\theta-1$.
+Unless the sequence reaches zero in finite time,
+\[
+ F_{t+1}^{-\beta}-F_t^{-\beta}
+ =\beta\int_{F_{t+1}}^{F_t}u^{-\beta-1}\,du
+ \ge\beta a\gamma^2.
+\]
+Summation gives the asserted power law; (B.3) gives the parameter rate.
+\end{proof}
+
+\begin{theorem}[Spectral rate under a clean fiber; Theorem~\ref{thm:relaxed}, second part]
+Suppose, additionally, that the local exact fiber $\mathcal Z$ is a
+$C^2$ embedded manifold and
+\[
+ T_p\mathcal Z=\ker\mathcal J_p
+ \quad\text{for every }p\in\mathcal Z\text{ sufficiently near }p_*.
+                                                               \tag{B.5}
+\]
+(For the root-rate statement below it suffices that (B.5) hold for $p\in\mathcal Z$ near $p_\infty$, as in Theorem~\ref{thm:relaxed}: the argument is then repeated around $p_\infty$.) This holds if $\mathcal J$ has constant rank in a neighborhood of
+$p_*$; in that case $\mathcal Z$ is real analytic. It also holds if
+$F$ is Morse--Bott at its exact minimum manifold.
+Define
+\[
+ \rho_*=\max\{|1-w\lambda|:
+                   \lambda\in\spec(M_{p_*}^*M_{p_*}),\ \lambda>0\}<1.
+\]
+For each $\eta\in(\rho_*,1)$, a sufficiently small initial neighborhood
+has
+\[
+ \|p_t-p_\infty\|\le C\eta^t\operatorname{dist}(p_0,\mathcal Z),
+ \qquad
+ F(p_t)\le C\eta^{2t}\operatorname{dist}(p_0,\mathcal Z)^2.
+\]
+For each convergent orbit in this neighborhood,
+\[
+ \limsup_{t\to\infty}\|p_t-p_\infty\|^{1/t}\le\rho(p_\infty),
+ \qquad
+ \limsup_{t\to\infty}F(p_t)^{1/t}\le\rho(p_\infty)^2,
+\]
+where $\rho(p_\infty)$ is defined by the same positive-spectrum formula.
+The exact value $\rho_*$ is a linearized transverse spectral radius;
+it is not asserted to be a uniform one-step nonlinear contraction
+factor, or an equality for every observed trajectory.
+\end{theorem}
+\begin{proof}
+At an exact point, differentiation of the gradient identity gives
+\[
+ Df_w=I-w\mathcal B^{-1}\mathcal J^*\mathcal J,
+ \qquad
+ \mathcal C_pDf_w(p)\mathcal C_p^{-1}=I-wM_p^*M_p.
+                                                               \tag{B.6}
+\]
+In particular $Df_w(p_*)$ is self-adjoint in the $\mathcal B_*$ metric,
+is the identity on $K=\ker\mathcal J_*$, and preserves the
+$\mathcal B_*$-orthogonal complement $E$ of $K$. Its operator norm on
+$E$, in the $\mathcal B_*$ inner product, is $\rho_*$. All positive eigenvalues of $M^*M$ lie in $(0,3]$.
+
+Flatten $\mathcal Z$ in a $C^2$ chart $(u,v)$ whose differential at
+$p_*$ identifies the coordinate axes with $K,E$. Thus
+$\mathcal Z=\{v=0\}$ locally. The iteration has the form
+\[
+ u'=u+a(u,v),\qquad v'=b(u,v),\qquad
+ a(u,0)=b(u,0)=0.
+\]
+Choose the chart so that its differential at $p_*$ restricted to $E$ is an isometry for the $\mathcal B_*$ inner product. In the norm induced by the splitting at $p_*$,
+$\|D_vb(0,0)\|=\rho_*$. Shrink the coordinate box so that
+$\|D_vb(u,v)\|\le\eta$ and $\|D_va(u,v)\|\le C_0$ throughout it.
+Integration along $(u,sv)$, $0\le s\le1$, gives
+\[
+ \|v'\|\le\eta\|v\|,
+ \qquad \|u'-u\|\le C_0\|v\|.
+\]
+Choose a smaller initial box so that
+$\|u_0\|+C_0\|v_0\|/(1-\eta)$ and $\|v_0\|$ stay inside the
+larger box. Induction proves trapping, $\|v_t\|\le\eta^t\|v_0\|$,
+and convergence of $u_t$ with the same geometric tail bound.
+The chart is locally bi-Lipschitz and $\|v_0\|$ is comparable to
+$\operatorname{dist}(p_0,\mathcal Z)$. Also
+$\|\Phi(u,v)-T\|\le C_1\|v\|$ because $\Phi(u,0)=T$.
+These observations give both estimates.
+Repeat the same argument around the actual limit with any
+$\eta>\rho(p_\infty)$ to obtain the root-rate bounds.
+The analytic constant-rank theorem proves (B.5) under constant rank;
+the Morse--Bott condition gives it because at an exact point
+$\ker\nabla^2F=\ker\mathcal J$.
+\end{proof}
+
+\begin{proposition}[Raw sharpness; Proposition~\ref{prop:sharp}]
+At every nondegenerate exact point of positive width, the raw derivative
+has the eigenvalue $1-3w$ with multiplicity at least $k$.
+Consequently every such point is linearly and Lyapunov unstable for
+$w>2/3$, including $k=r$. More precisely, for $w\neq0$ its $1-3w$ eigenspace in
+$\mathcal C_p$ coordinates is
+\[
+ \{(h,h,h):h\in S_1\cap S_2\cap S_3\}.
+\]
+By Theorem~\ref{thm:instability} and Lemma~\ref{lem:common}, the
+subspace with $h\in(S_1\cap S_2\cap S_3)\ominus P$ is nonzero when
+$k>r$, where $P=\Span\{x_j\otimes y_j\otimes z_j\}$.
+\end{proposition}
+\begin{proof}
+The identity
+\[
+ 3\sum_i\|e_i\|^2-\Big\|\sum_i e_i\Big\|^2
+ =\sum_{i<j}\|e_i-e_j\|^2
+\]
+identifies the eigenvalue-$3$ eigenspace of $M^*M$ exactly as stated.
+Each $\tau_j=x_j\otimes y_j\otimes z_j$ lies in all three $S_i$.
+These $\tau_j$ are independent: matricization of a linear dependence,
+followed by multiplication by a right inverse of $K_X^\top$, gives
+$X\diag(t)=0$, hence $t=0$ because all columns are nonzero.
+Thus $\dim P=k$.
+
+There is also a direct nonlinear instability proof. The curve
+$p(s)=(sX,sY,sZ)$ satisfies $g(p(s))=s^{-2}p$ and hence
+\[
+ f_w(p(s))=p(H_w(s)),\qquad H_w(s)=(1-w)s+ws^{-2}.
+\]
+Here $H_w(1)=1$ and $H_w'(1)=1-3w$. For $w>2/3$, continuity of
+$H_w'$ gives a small interval in which distance from $1$ expands
+by a fixed factor greater than one until it exits. This disproves
+Lyapunov stability. Raw simultaneous component scalings are not
+quotiented out.
+
+For the trapped-set statement, note that $\mathcal C_p\,\mathrm Df_w(p)\,\mathcal C_p^{-1}=(1-w)I+wL=I-wM^*M$ is self-adjoint and, for $w>2/3$, has the eigenvalue $1-3w<-1$. Lemma~\ref{lem:cone} (cone lemma) therefore applies to $f_w$, so the set of points whose forward $f_w$-orbit stays in a small neighbourhood of $p$ is contained in a Lipschitz graph of positive codimension and is null.
+\end{proof}
+
+
+
+\begin{proposition}[Exact fibers need not be clean; Proposition~\ref{prop:nonmb}]
+Let $n=r=3$, $k=6$, and
+\[
+ V=\begin{pmatrix}2&2&-1&2&3&5\\1&2&-1&3&4&7\\0&1&1&1&2&3\end{pmatrix},
+ \qquad d=(1,-1,1,6,3,-1),
+\]
+\[
+ X=V\diag(d),\qquad Y=Z=V,\qquad
+ T=3(e_1^{\otimes3}+e_2^{\otimes3}+e_3^{\otimes3}).
+\]
+This is a nondegenerate exact decomposition. At this point
+$\rank\mathcal J=26$ and $\dim\ker\mathcal J=28$, but the exact
+fiber is not a $C^2$ manifold with tangent $\ker\mathcal J$.
+In particular $F$ is not Morse--Bott and $\mathcal J$ does not have
+constant rank in any neighborhood of this point.
+\end{proposition}
+\begin{proof}
+Direct integer expansion gives
+$\sum_{j=1}^6d_jv_j^{\otimes3}=3\sum_{i=1}^3e_i^{\otimes3}$.
+The matrix with columns
+$(v_{1j}^2,v_{2j}^2,v_{3j}^2,v_{1j}v_{2j},v_{1j}v_{3j},v_{2j}v_{3j})^\top$
+has determinant $-18$. Hence the $v_j\otimes v_j$ form a basis of
+$\operatorname{Sym}^2(\R^3)$. Since every $d_j\ne0$, all three
+Khatri--Rao matrices have rank six.
+
+The range of $J_1$ is all tensors symmetric in modes $2,3$;
+the other blocks give the analogous spaces. A tensor orthogonal to
+all three is antisymmetric under every transposition, hence fully
+alternating. That space has dimension one in $(\R^3)^{\otimes3}$.
+Therefore $\rank\mathcal J=27-1=26$.
+
+Let $\mathcal A$ be the alternating linear functional characterized by
+$\mathcal A(a\otimes b\otimes c)=\det[a\ b\ c]$.
+In particular $\mathcal A\mathcal J=0$. Define $h=(H_X,H_Y,H_Z)$ by
+\[
+ H_X=\begin{pmatrix}
+ -16/3&12&0&-18&-15&22/3\\
+ 1/3&4&-1&-12&-6&11/3\\
+ 3&0&0&0&0&0
+ \end{pmatrix},
+\]
+\[
+ H_Y=\begin{pmatrix}6&14&2&0&1&0\\0&5&2&1/2&0&0\\-2&0&0&0&0&0\end{pmatrix},
+ \qquad
+ H_Z=\begin{pmatrix}0&0&0&0&0&0\\0&0&0&0&0&0\\1&0&0&0&0&0\end{pmatrix}.
+\]
+Exact multiplication gives the following independently checkable
+rational identities:
+\[
+ \mathcal J h=0,\qquad
+ \mathcal A\Phi(p_*+th)=3t^2-2t^3.                 \tag{B.7}
+\]
+Thus $\mathcal A D^2\Phi(p_*)[h,h]=6$.
+If a $C^2$ exact-decomposition curve had $p(0)=p_*$ and $p'(0)=h$,
+twice differentiating $\Phi(p(t))=T$ would give
+\[
+ \mathcal J p''(0)+D^2\Phi(p_*)[h,h]=0.
+\]
+Applying $\mathcal A$ yields $6=0$, a contradiction. A $C^2$
+manifold with tangent $\ker\mathcal J$ would supply such a curve
+for every $h$ in that kernel. At an exact point,
+$\ker\nabla^2F=\ker\mathcal J$, so the Morse--Bott conclusion fails.
+Constant rank would imply precisely the excluded fiber manifold.
+\end{proof}
+
+\begin{remark}[What the dimension computation says]
+In the counterexample, project the residual onto $\Ran\mathcal J$.
+The resulting 26 equations define an analytic 28-dimensional manifold
+$W$ by the implicit function theorem. In a chart $u\in\ker\mathcal J$
+on $W$, the remaining equation is a scalar analytic equation
+$a(u)=0$ with $a(0)=Da(0)=0$ and a nonzero quadratic term, by (B.7).
+Consequently the fiber cannot contain a 28-dimensional submanifold
+through $p_*$. In fact its local real-analytic dimension is 27:
+the quadratic term is indefinite because swapping modes $Y,Z$ fixes
+$p_*$ and reverses $\mathcal A$. An indefinite quadratic form has
+a nonzero regular null vector $v$. The analytic equation
+$t^{-2}a(tv)=0$, extended to $t=0$, and the implicit function theorem
+give regular zeros tending to the origin, and hence 27-dimensional
+regular fiber pieces arbitrarily close to it. The reverse dimension
+bound follows from the fact that the zero locus of a nonzero scalar
+analytic germ on a 28-dimensional manifold has dimension at most 27
+(equivalently, apply Weierstrass preparation in a nonvanishing
+derivative direction). No fiber-dimension assertion is needed for
+the obstruction proof itself.
+
+Constant rank is stronger than Morse--Bott geometry. For example,
+$\Phi(x,y)=(x,xy)$ has rank one at $(0,0)$ and rank two when $x\ne0$,
+but $\tfrac12\|\Phi(x,y)\|^2=\tfrac12x^2(1+y^2)$ is Morse--Bott
+along $x=0$. A numerical rank jump alone would therefore not prove
+the stronger conclusion established by (B.7).
+\end{remark}
+
+\begin{lemma}[Ambient versus core kernel dimensions]
+Under the full-column-rank assumptions on $A,B,C$,
+let $\mathcal J_c$ be the derivative restricted to perturbations in
+the three true $r$-dimensional factor spans. At every nondegenerate
+exact point,
+\[
+ \rank\mathcal J=3(n-r)k+\rank\mathcal J_c,
+ \qquad \dim\ker\mathcal J=3rk-\rank\mathcal J_c.
+\]
+\end{lemma}
+\begin{proof}
+Exactness and Khatri--Rao injectivity imply that the factor spans equal
+the true factor spans. Split each parameter perturbation into its
+core part and its orthogonal complement. The three off-core derivative
+images have dimensions $(n-r)k$ each, by block injectivity. They lie
+in mutually orthogonal tensor sectors, each with exactly one mode
+outside the core, and are orthogonal to the all-core image.
+Their dimensions therefore add.
+\end{proof}
+

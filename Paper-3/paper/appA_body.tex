@@ -1,0 +1,969 @@
+\noindent
+\paragraph{Setting and conventions.}
+Let
+\[
+ T=\sum_{i=1}^r a_i\otimes b_i\otimes c_i,
+ \qquad A,B,C\in\mathbb R^{n\times r},
+ \qquad \rank A=\rank B=\rank C=r.
+\]
+For width $k$, put
+\[
+ \Phi(X,Y,Z)=\sum_{j=1}^k x_j\otimes y_j\otimes z_j.
+\]
+Write $K_X=Y\odot Z$, with analogous definitions for $K_Y,K_Z$.
+On the open set where these matrices have full column rank, define
+\[
+ g_X(X,Y,Z)=T_{(1)}K_X(K_X^\top K_X)^{-1},
+\]
+and define $g_Y,g_Z$ analogously. All three updates use the old factors.
+
+A nondegenerate exact point is a parameter triple $p=(X,Y,Z)$ satisfying
+$\Phi(p)=T$ and $\rank K_X=\rank K_Y=\rank K_Z=k$.
+
+Let $N$ normalize every factor column to unit Euclidean norm.
+The normalized iteration is
+\[
+ f=N\circ g\big|_{\Sigma},
+ \qquad
+ \Sigma=(S^{n-1})^{3k},
+\]
+on the open subset where the required ranks hold and the updated columns
+are nonzero. An exact point $p$ need not belong to $\Sigma$.
+Its normalized representative $q=N(p)$ is a fixed point of $f$.
+
+Throughout, all quotient statements use independent \emph{positive}
+column scalings. This retains column orientations and avoids identifying
+antipodal points. Permutations and permissible sign changes are discrete
+and do not affect the local arguments.
+
+\begin{lemma}[Elementary consequences of nondegeneracy]\label{lem:elem}
+At a nondegenerate exact point:
+\begin{enumerate}
+\item every factor column is nonzero and $g(p)=p$;
+\item
+\[
+ \Ran X=\Ran A,\qquad \Ran Y=\Ran B,\qquad \Ran Z=\Ran C;
+\]
+\item the tensors $\tau_j=x_j\otimes y_j\otimes z_j$ are linearly
+independent;
+\item $k\le r^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A zero factor column would give a zero column in two Khatri--Rao
+matrices. Exactness gives
+\[
+ T_{(1)}=XK_X^\top,
+ \qquad
+ g_X(p)=XK_X^\top K_X(K_X^\top K_X)^{-1}=X.
+\]
+The other modes are identical.
+
+The matricization $T_{(1)}=A(B\odot C)^\top$ has rank $r$ and column
+space $\Ran A$: the columns of $B\odot C$ are independent, as follows
+by contracting with a dual basis of either full-column-rank factor.
+Since $X=T_{(1)}K_X(K_X^\top K_X)^{-1}$ and $T_{(1)}=XK_X^\top$,
+the column spaces of $X$ and $T_{(1)}$ coincide. This proves the
+column-space assertions.
+
+If $\sum_j t_j\tau_j=0$, then
+\[
+ X\operatorname{diag}(t)K_X^\top=0.
+\]
+Multiplying on the right by $K_X(K_X^\top K_X)^{-1}$ gives
+$X\operatorname{diag}(t)=0$. Since every $x_j$ is nonzero, $t=0$.
+
+Finally, all columns of $K_X$ lie in
+$\Ran B\otimes\Ran C$, a space of dimension $r^2$.
+\end{proof}
+
+\begin{theorem}[Exact Jacobi linearization; Theorem~\ref{thm:linearization}]
+Fix a nondegenerate exact point $p$. Define
+\[
+ J_1(\dot X)=\sum_j\dot x_j\otimes y_j\otimes z_j,
+\]
+and define $J_2,J_3$ analogously. Let $S_i=\Ran J_i$, and equip
+\[
+ \mathcal E=S_1\oplus S_2\oplus S_3
+\]
+with the external direct-sum Frobenius inner product.
+
+The map (denoted $\mathcal C_p$ in the main text; in this proof we also write it $J$, and $\mathcal J=D\Phi(p)$ as in the main text)
+\[
+ J:(\dot X,\dot Y,\dot Z)\longmapsto
+ (J_1\dot X,J_2\dot Y,J_3\dot Z)
+\]
+is a linear bijection. Under this bijection,
+\[
+ J\,\mathrm Dg(p)\,J^{-1}=L:=I-M^*M,
+ \qquad M(e_1,e_2,e_3)=e_1+e_2+e_3.
+\]
+Equivalently,
+\[
+ (Le)_i=-\Pi_i\sum_{\ell\ne i}e_\ell,
+ \qquad
+ M^*h=(\Pi_1h,\Pi_2h,\Pi_3h).
+\]
+Consequently, $L$ is self-adjoint and diagonalizable,
+\[
+ \spec L\subset[-2,1],
+\]
+and
+\[
+ \ker(L+2I)=
+ \{(h,h,h):h\in S_1\cap S_2\cap S_3\},
+ \qquad
+ \ker(L-I)=\ker M.
+\]
+In parameter coordinates, $\mathrm Dg(p)$ is self-adjoint for the
+positive-definite inner product
+\[
+ \langle \dot p,\widetilde p\rangle_p
+ =\sum_{i=1}^3\langle J_i\dot p_i,J_i\widetilde p_i\rangle_F.
+\]
+\end{theorem}
+
+\begin{proof}
+Surjectivity of $J_i$ onto $S_i$ is its definition.
+If $J_1\dot X=0$, then $\dot X K_X^\top=0$; multiplication by
+$K_X(K_X^\top K_X)^{-1}$ gives $\dot X=0$.
+The same argument proves injectivity of $J_2,J_3$.
+
+Set $K=K_X$ and $G=K^\top K$. Differentiating
+$g_X=T_{(1)}KG^{-1}$, with $T$ fixed and
+$T_{(1)}=XK^\top$ at the base point, gives
+\begin{align*}
+ \dot g_X
+ &=XK^\top\dot K G^{-1}
+   -X(\dot K^\top K+K^\top\dot K)G^{-1}\\
+ &=-X\dot K^\top K G^{-1}.
+\end{align*}
+Thus
+\[
+ \dot g_XK^\top
+ =-(X\dot K^\top)P_K,
+ \qquad
+ P_K=K(K^\top K)^{-1}K^\top.
+\]
+In mode-1 matricization, $X\dot K^\top$ is $e_2+e_3$, and right
+multiplication by $P_K$ is precisely orthogonal projection onto $S_1$.
+This proves the first block formula; the others follow by exchanging
+modes.
+
+The adjoint formula for $M$ follows directly from the Frobenius inner
+product. Moreover,
+\[
+ 0\le \langle e,M^*Me\rangle
+   =\|e_1+e_2+e_3\|_F^2
+   \le 3\sum_i\|e_i\|_F^2.
+\]
+Therefore $0\le M^*M\le3I$, proving the spectral interval.
+
+The identity
+\[
+ 3\sum_i\|e_i\|_F^2-\Big\|\sum_i e_i\Big\|_F^2
+ =\sum_{i<j}\|e_i-e_j\|_F^2
+\]
+shows that the eigenvalue $3$ of $M^*M$ occurs exactly on triples
+$(h,h,h)$ with $h$ in all three spaces.
+Finally, $M^*Me=0$ if and only if $Me=0$.
+All multiplicities are algebraic as well as geometric, by
+self-adjointness.
+\end{proof}
+
+\begin{proposition}[Sequential ALS]\label{prop:seq}
+At the same point, sequential ALS has the block Gauss--Seidel
+linearization
+\[
+ e_1'=-\Pi_1(e_2+e_3),\quad
+ e_2'=-\Pi_2(e_1'+e_3),\quad
+ e_3'=-\Pi_3(e_1'+e_2').
+\]
+Its powers converge to a projection onto $\ker M$.
+In particular, its spectral radius is at most one; its only possible
+unit-modulus eigenvalue is the semisimple eigenvalue $1$.
+\end{proposition}
+
+\begin{proof}
+The displayed formulas follow from the chain rule applied to the
+successive block updates.
+
+Let $H=S_1+S_2+S_3$, and let $h=Me$ be the current linearized residual.
+A block-$i$ update changes this residual to $(I-\Pi_i)h$.
+Hence a full sweep changes it to
+\[
+ Rh=(I-\Pi_3)(I-\Pi_2)(I-\Pi_1)h.
+\]
+Each factor preserves $H$ and is nonexpansive. If a nonzero $h\in H$
+satisfied $\|Rh\|=\|h\|$, equality at every projection step would imply
+$\Pi_1h=\Pi_2h=\Pi_3h=0$, contradicting $h\in H$.
+Compactness of the unit sphere in $H$ therefore gives
+$\|R|_H\|<1$.
+
+Each coordinate correction is bounded by the residual norm before that
+correction. Thus the corrections over successive sweeps are absolutely
+summable. Every linearized parameter trajectory converges, and its limit
+belongs to $\ker M$. Vectors in $\ker M$ are fixed by every block update.
+The assertions about the powers and spectrum follow.
+\end{proof}
+
+\begin{theorem}[Normalization is the scaling quotient; Theorem~\ref{thm:quotient}]
+Put $P=\Span\{\tau_1,\ldots,\tau_k\}$ and
+\[
+ V=P\oplus P\oplus P\subset\mathcal E.
+\]
+The parameter subspace of independent column scalings is carried
+bijectively by $J$ onto $V$. It has dimension $3k$ and is $L$-invariant.
+On $V$ the eigenvalues are
+\[
+ -2\quad\text{with multiplicity }k,
+ \qquad
+ +1\quad\text{with multiplicity }2k.
+\]
+
+At $q=N(p)$, the derivative $\mathrm Df(q)$ is similar to the map
+induced by $L$ on $\mathcal E/V$. Equivalently, it is similar to
+\[
+ L_Q:=L|_Q,
+ \qquad
+ Q=V^\perp=(S_1\ominus P)\oplus(S_2\ominus P)
+                    \oplus(S_3\ominus P).
+\]
+In particular, $\mathrm Df(q)$ is diagonalizable over $\mathbb R$.
+If $d=\dim(S_1\cap S_2\cap S_3)$, then
+\[
+ \operatorname{mult}_{-2}\mathrm Df(q)=d-k,
+ \qquad
+ \operatorname{mult}_{1}\mathrm Df(q)=\dim\ker M-2k.
+\]
+\end{theorem}
+
+\begin{proof}
+For diagonal matrices $D_x,D_y,D_z$ with positive entries,
+\[
+ g_X(XD_x,YD_y,ZD_z)=g_X(X,Y,Z)(D_yD_z)^{-1},
+\]
+and cyclically. This follows by substituting
+$K_X\mapsto K_XD_yD_z$ into the full-rank least-squares formula.
+Thus $g$ maps positive scaling orbits to positive scaling orbits.
+
+The positive scaling group acts freely on triples with nonzero columns,
+and every orbit meets $\Sigma$ exactly once. Normalization identifies
+the orbit space smoothly with $\Sigma$. Since $g(p)=p$, its induced
+orbit map fixes $[p]$ and is represented on $\Sigma$ by $f$.
+In particular, $f(Np)=Np$.
+
+The differential of the orbit projection has kernel
+\[
+ \dot x_j=\alpha_jx_j,\quad
+ \dot y_j=\beta_jy_j,\quad
+ \dot z_j=\gamma_jz_j.
+\]
+Under $J$, these directions are precisely $V$, because the $\tau_j$
+are independent.
+
+Every $\Pi_i$ acts as the identity on $P$. Hence, for $u_i\in P$,
+\[
+ L(u_1,u_2,u_3)=(-u_2-u_3,-u_1-u_3,-u_1-u_2).
+\]
+Its $-2$ eigenspace is $\{(u,u,u):u\in P\}$, of dimension $k$.
+Its $+1$ eigenspace is
+$\{(u_1,u_2,u_3):u_1+u_2+u_3=0\}$, of dimension $2k$.
+
+By scaling covariance $N\circ g\circ N=N\circ g$, so
+$f\circ N=N\circ g$ on a neighbourhood of $p$ in the parameter space.
+Differentiating at $p$ gives
+\[
+ \mathrm Df(q)\,\mathrm DN(p)=\mathrm DN(p)\,\mathrm Dg(p).
+\]
+Here $\mathrm DN(p)$ maps the parameter space onto $T_q\Sigma$, and its
+kernel consists of the scaling directions, which $\mathcal C_p$ carries
+onto $V$. Hence $\mathrm Df(q)$ is conjugate, via $\mathrm DN(p)$, to
+the map induced by $\mathrm Dg(p)$ on the quotient by these directions,
+that is, to the map induced by $L$ on $\mathcal E/V$. Since $L$ is self-adjoint and $V$ is invariant,
+$V^\perp$ is also invariant and represents that quotient.
+The multiplicity formulas follow by subtracting the multiplicities on
+$V$ from those on $\mathcal E$.
+\end{proof}
+
+\begin{remark}
+Normalized columns do not by themselves represent $T$: for $T=8u^{\otimes3}$ and $p=(2u,2u,2u)$ with $\|u\|=1$, $\Phi(Np)=u^{\otimes3}$. This is why the full-iterate criterion of Section~\ref{sec:exp} uses least-squares optimal weights. Also, $\ker M$ consists of infinitesimal fiber directions; whether they are velocities of curves of exact points is the question of Proposition~\ref{prop:nonmb}.
+\end{remark}
+
+\begin{lemma}[The two common subspaces]\label{lem:common}
+Let
+\[
+ D=\Span\{a_i\otimes b_i\otimes c_i:1\le i\le r\}.
+\]
+At every exact decomposition,
+\[
+ P+D\subseteq S_1\cap S_2\cap S_3.
+\]
+At a nondegenerate exact decomposition with $k>r$,
+\[
+ D\not\subseteq P.
+\]
+\end{lemma}
+
+\begin{proof}
+Clearly $\tau_j$ belongs to every $S_i$.
+
+For arbitrary numbers $\lambda_i$, choose a linear map $L_A$ satisfying
+$L_Aa_i=\lambda_i a_i$; such a map exists because the $a_i$ are
+independent. Then
+\[
+ T\times_1L_A
+ =\sum_j(L_Ax_j)\otimes y_j\otimes z_j
+ =\sum_i\lambda_i a_i\otimes b_i\otimes c_i.
+\]
+Thus $D\subseteq S_1$. The analogous maps on the other modes prove
+$D\subseteq S_2\cap S_3$.
+
+For the second assertion, first suppose one true component satisfies
+\[
+ a_i\otimes b_i\otimes c_i=\sum_j t_j\tau_j.
+\]
+Multiplying the mode-1 unfolding on the right by
+$K_X(K_X^\top K_X)^{-1}$ shows
+\[
+ X\operatorname{diag}(t)=a_i s^\top
+\]
+for some $s$. Therefore $t_j\ne0$ implies $x_j\parallel a_i$.
+The other two modes similarly imply
+$y_j\parallel b_i$ and $z_j\parallel c_i$.
+There cannot be two such indices: their columns in $K_X$, for example,
+would be parallel. Consequently,
+\[
+ a_i\otimes b_i\otimes c_i=d_i\tau_{j(i)}
+\]
+for a unique index $j(i)$ and a nonzero scalar $d_i$.
+
+If $D\subseteq P$, this holds for every $i$. The indices $j(i)$ are
+distinct because the true components are independent. Exactness gives
+\[
+ \sum_{j=1}^k\tau_j=\sum_{i=1}^r d_i\tau_{j(i)}.
+\]
+Independence of the $\tau_j$ forces every index $j$ to occur among the
+$j(i)$, hence $k=r$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Instability; first part of Theorem~\ref{thm:instability}]
+Suppose $k>r$ and a nondegenerate exact point $p$ exists.
+The normalized Jacobi map at $N(p)$ has eigenvalue $-2$, with
+multiplicity
+\[
+ m_{-2}
+ =\dim(S_1\cap S_2\cap S_3)-k
+ \ge r-\dim(P\cap D)\ge1.
+\]
+It also satisfies
+\[
+ m_{-2}\ge (3r-1)k-2r^3.
+\]
+Thus
+\[
+ m_{-2}\ge
+ \max\{r-\dim(P\cap D),\ (3r-1)k-2r^3\}.
+\]
+In particular, every such normalized fixed point is linearly unstable.
+\end{theorem}
+
+\begin{proof}
+The first bound follows from the preceding results:
+\[
+ \dim(S_1\cap S_2\cap S_3)
+ \ge\dim(P+D)=k+r-\dim(P\cap D).
+\]
+Since $D\not\subseteq P$, the last difference is positive.
+
+Let
+\[
+ \mathcal H_c=\Ran A\otimes\Ran B\otimes\Ran C,
+ \qquad \dim\mathcal H_c=r^3.
+\]
+The subspace $S_1^c=S_1\cap\mathcal H_c$ consists exactly of those
+$J_1\dot X$ for which the columns of $\dot X$ belong to $\Ran A$.
+Indeed, projecting the first mode onto $(\Ran A)^\perp$ and using
+injectivity of the Khatri--Rao coordinate map proves the reverse
+inclusion. Therefore $\dim S_1^c=rk$, and similarly for the other modes.
+
+The codimension inequality for three subspaces of $\mathcal H_c$ gives
+\[
+ \dim(S_1^c\cap S_2^c\cap S_3^c)\ge3rk-2r^3.
+\]
+Subtracting the $k$ scaling eigenvectors proves the second bound.
+\end{proof}
+
+\begin{remark}
+The second lower bound is positive when
+$k>2r^3/(3r-1)$, but the first bound already proves instability
+throughout the nondegenerate regime $k>r$. An eigenvalue $-2$ of the
+linearization does not by itself imply a period-two orbit.
+\end{remark}
+
+\begin{proposition}[Existence of nondegenerate exact points]\label{prop:exist}
+Call $(r,k)$ \emph{admissible} if $I_r=\sum_{i=1}^re_i^{\otimes3}\in\R^{r\times r\times r}$ has a nondegenerate exact width-$k$ decomposition.
+\begin{enumerate}
+\item If $(r,k)$ is admissible, then every $T$ with linearly independent factors $A,B,C\in\R^{n\times r}$ has a nondegenerate exact width-$k$ decomposition.
+\item If $(r_1,k_1)$ and $(r_2,k_2)$ are admissible, so is $(r_1+r_2,k_1+k_2)$.
+\item $(r,r)$ and $(2,3)$ are admissible, and $(r,r^2)$ is admissible for every $r\le10$.
+\end{enumerate}
+Consequently, every rank-$r$ tensor with linearly independent factors has nondegenerate exact width-$k$ decompositions for every $r\le k\le r+2\lfloor r/2\rfloor$, for $k=r^2$ when $r\le10$, and at every width obtained from these by block sums (for example $(6,18)$ from two $(3,9)$ blocks).
+\end{proposition}
+\begin{proof}
+(1) If $(U,V,W)$ is a nondegenerate exact decomposition of $I_r$, then $(AU,BV,CW)$ is exact for $T=\sum_i(Ae_i)\otimes(Be_i)\otimes(Ce_i)$, and $(BV)\odot(CW)=(B\otimes C)(V\odot W)$ has full column rank because $B\otimes C$ is injective; the other modes are identical.
+(2) Place a decomposition of $I_{r_1}$ in the coordinates $1,\dots,r_1$ and one of $I_{r_2}$ in the coordinates $r_1+1,\dots,r_1+r_2$. The sum is exact for $I_{r_1+r_2}$. The Khatri--Rao columns of the two blocks are supported on disjoint sets of index pairs, so their ranks add.
+(3) $(I_r,I_r,I_r)$ is nondegenerate. For $(2,3)$, take $x_j=d_jv_j$, $y_j=z_j=v_j$ with $v_j=e_1+t_je_2$, $(t_j)=(1,2,\tfrac12)$, $(d_j)=(-2,\tfrac13,\tfrac83)$, as in the proof of the core-reduction proposition below: the decomposition is exact, and every Khatri--Rao matrix has columns proportional to $v_j\otimes v_j$, which are independent by the Vandermonde argument given there. For $(r,r^2)$, choose integer matrices $Y,Z\in\mathbb Z^{r\times r^2}$ with $K_X=Y\odot Z$ invertible and put $X=(I_r)_{(1)}K_X^{-\top}$. Then $XK_X^\top=(I_r)_{(1)}$, so $\Phi(X,Y,Z)=I_r$ exactly, and $X$ is rational. The script \texttt{certificates.py} finds such $Y,Z$ for every $2\le r\le10$ and computes the ranks of $K_X$, $K_Y=X\odot Z$ and $K_Z=X\odot Y$ in exact arithmetic modulo the prime $p=2^{61}-1$; all three equal $r^2$. Since the denominators involved are prime to $p$ and the rank modulo $p$ of such a matrix is at most its rank over $\mathbb Q$, all three Khatri--Rao matrices have full rank $r^2$.
+For the consequence, write $k=r+m$ with $0\le m\le2\lfloor r/2\rfloor$ and combine $\lfloor r/2\rfloor$ blocks of size two, of widths in $\{2,3,4\}$ adding up to $2\lfloor r/2\rfloor+m$ (width 4 is the certified case $(2,4)$), with singletons $(1,1)$.
+\end{proof}
+At other widths, in particular $k=r^2-1$, we know nondegenerate exact points only numerically (Section~\ref{sec:exp-spectra}).
+
+\begin{lemma}[Half-update residuals near an exact point]\label{lem:halfres}
+Let $p$ be a nondegenerate exact point, $\delta p$ a parameter perturbation and $e=\mathcal C_p\,\delta p\in\mathcal E$. As $t\to0$, the residual $T-\Phi\bigl(g_X(p+t\delta p),Y+t\delta Y,Z+t\delta Z\bigr)$ of the mode-1 half-update equals $-t(I-\Pi_1)Me+O(t^2)$, and similarly for the other modes, while $\Phi(p+t\delta p)-T=tMe+O(t^2)$. If $M^*Me=\lambda e$, then
+\[
+ \sum_{i=1}^3\|(I-\Pi_i)Me\|^2=\lambda(3-\lambda)\|e\|^2,\qquad \|Me\|^2=\lambda\|e\|^2 .
+\]
+In particular, on $\ker(L+2I)$ all three half-update residuals are $O(t^2)$, whereas the norm of the full residual is $\sqrt3\,|t|\,\|e\|+O(t^2)$.
+\end{lemma}
+\begin{proof}
+Write $K=K_X(p)$ and $K'=K_X(p+t\delta p)=K+t\dot K+O(t^2)$. In the mode-1 unfolding, the half-update reconstructs $T_{(1)}P_{K'}$, where $P_{K'}$ is the orthogonal projector onto $\Ran K'$, so its residual is $T_{(1)}(I-P_{K'})$. Since $T_{(1)}=XK^\top$ and $K'^\top(I-P_{K'})=0$,
+\[
+ T_{(1)}(I-P_{K'})=X(K-K')^\top(I-P_{K'})=-tX\dot K^\top(I-P_K)+O(t^2).
+\]
+Here $X\dot K^\top$ is the mode-1 unfolding of $J_2\delta Y+J_3\delta Z=e_2+e_3$, and right multiplication by $I-P_K$ is the projection $I-\Pi_1$ onto $S_1^\perp$. Since $e_1\in S_1$, the residual is $-t(I-\Pi_1)Me+O(t^2)$. The full residual is $\mathcal J\delta p\,t+O(t^2)=tMe+O(t^2)$. Finally, $\sum_i\|(I-\Pi_i)Me\|^2=3\|Me\|^2-\sum_i\|\Pi_iMe\|^2=3\|Me\|^2-\|M^*Me\|^2$, and $\|Me\|^2=\langle e,M^*Me\rangle$; substituting $M^*Me=\lambda e$ gives the formulas, and $\lambda=3$ on $\ker(L+2I)$.
+\end{proof}
+
+\begin{theorem}[Exact-width intersection and kernel; Theorem~\ref{thm:exactwidth}]
+At the true width-$r$ decomposition,
+\[
+ S_1\cap S_2=S_1\cap S_2\cap S_3=P=D,
+\]
+and
+\[
+ \ker M=\{(p_1,p_2,p_3)\in P^3:p_1+p_2+p_3=0\}.
+\]
+In particular, $\dim\ker M=2r$ and $M|_Q$ is injective.
+
+The same conclusions hold at every exact width-$r$ decomposition:
+its rank-one summands agree with the true summands up to permutation.
+\end{theorem}
+
+\begin{proof}
+At the true decomposition, suppose
+\[
+ \sum_i u_i\otimes b_i\otimes c_i
+ =\sum_i a_i\otimes v_i\otimes c_i.
+\]
+Contracting the third mode with the dual vector to $c_i$ gives
+$u_i\otimes b_i=a_i\otimes v_i$.
+Since $a_i,b_i$ are nonzero, this implies
+$u_i=\alpha_i a_i$ and $v_i=\alpha_i b_i$, including the case
+$\alpha_i=0$. Hence $S_1\cap S_2=P=D$.
+Since $P\subseteq S_3$, the triple-intersection statement follows.
+
+Now suppose $e_1+e_2+e_3=0$.
+Projecting the first mode onto $(\Ran A)^\perp$ annihilates $e_2,e_3$,
+so injectivity of the mode-1 coordinate map shows that every $u_i$
+in $e_1$ belongs to $\Ran A$. The corresponding statements hold in
+the other modes.
+
+Apply the inverse coordinate maps associated with $A,B,C$ on their
+ranges. In these coordinates,
+\[
+ e_1=\sum_i U_{:i}\otimes e_i\otimes e_i,\quad
+ e_2=\sum_i e_i\otimes V_{:i}\otimes e_i,\quad
+ e_3=\sum_i e_i\otimes e_i\otimes W_{:i}.
+\]
+For $j\ne i$, the coordinate $(j,i,i)$ occurs only in $e_1$;
+therefore $U_{ji}=0$. The other off-diagonal coefficients vanish in
+the same way. On $(i,i,i)$ the equation is
+$U_{ii}+V_{ii}+W_{ii}=0$.
+This proves the kernel formula and injectivity on $Q$.
+
+Finally, consider any exact width-$r$ decomposition $(X,Y,Z)$.
+Each factor has rank $r$, because the corresponding unfolding of $T$
+has rank $r$. Equality of the row spaces in
+\[
+ T_{(1)}=X(Y\odot Z)^\top=A(B\odot C)^\top
+\]
+implies
+\[
+ \Span\{y_j\otimes z_j\}
+ =\Span\{b_i\otimes c_i\}.
+\]
+In $B,C$ coordinates, the space on the right consists of diagonal
+matrices. A nonzero rank-one diagonal matrix has exactly one nonzero
+diagonal entry. Thus each pair $y_j,z_j$ aligns with a common pair
+$b_i,c_i$. Independence of the Khatri--Rao columns makes this assignment
+a permutation. Exactness then determines $x_j$ and makes the complete
+rank-one summand equal to the corresponding true summand.
+\end{proof}
+
+\begin{proposition}[The precise angle criterion]
+Set $Q_i=S_i\ominus P$ and define
+\[
+ c_{ij}=\sup_{\substack{u\in Q_i,\ v\in Q_j\\
+                       \|u\|=\|v\|=1}}
+             |\langle u,v\rangle|,
+ \qquad
+ C_*=\begin{pmatrix}
+ 0&c_{12}&c_{13}\\
+ c_{12}&0&c_{23}\\
+ c_{13}&c_{23}&0
+ \end{pmatrix}.
+\]
+A supremum involving a zero-dimensional space is understood as zero.
+Then
+\[
+ \rho(\mathrm Df(Np))\le \rho(C_*).
+\]
+In particular, $\rho(C_*)<1$ implies local linear convergence.
+The simpler condition $\max_{i<j}c_{ij}<1/2$ is sufficient.
+\end{proposition}
+
+\begin{proof}
+For $e=(e_1,e_2,e_3)\in Q$,
+\[
+ |\langle e,L_Qe\rangle|
+ =\left|-\sum_{i\ne j}\langle e_i,e_j\rangle\right|
+ \le\sum_{i\ne j}c_{ij}\|e_i\|\|e_j\|.
+\]
+The right-hand side is at most $\rho(C_*)\sum_i\|e_i\|^2$.
+Here the largest eigenvalue of the symmetric nonnegative matrix $C_*$
+equals its spectral radius. Self-adjointness of $L_Q$ proves the bound.
+
+If the derivative has spectral radius less than one, choose local
+coordinates and an equivalent norm in which its operator norm is less
+than one. Continuity of the derivative makes $f$ a contraction on a
+sufficiently small ball around its fixed point.
+More precisely, for every
+$\eta\in(\rho(\mathrm Df(Np)),1)$, a sufficiently small neighborhood
+admits a norm with error contraction factor at most $\eta$.
+\end{proof}
+
+
+
+\begin{theorem}[An explicit coherence condition]
+Let $k=r$ and let $p$ be the exact width-$r$ decomposition. For this theorem, use unit direction columns $a_i,b_i,c_i$ and write
+\[
+ T=\sum_i\omega_i a_i\otimes b_i\otimes c_i,
+ \qquad \omega_i>0.
+\]
+Signs can be included in the direction columns. The spaces $S_i,P,Q_i$
+depend only on these directions, not on the nonzero weights.
+
+Let $m=r-1$ and define
+\[
+ \mu_A=\max_{i\ne j}|a_i^\top a_j|,
+ \quad \mu_B=\max_{i\ne j}|b_i^\top b_j|,
+ \quad \mu_C=\max_{i\ne j}|c_i^\top c_j|.
+\]
+For $r=1$, set all three coherences to zero. Put
+\[
+ h_A=1+m\mu_A,\quad h_B=1+m\mu_B,\quad h_C=1+m\mu_C,
+\]
+\[
+ \ell_{AB}=1-m\mu_A\mu_B,\quad
+ \ell_{AC}=1-m\mu_A\mu_C,\quad
+ \ell_{BC}=1-m\mu_B\mu_C,
+\]
+and
+\[
+ \theta_A=\mu_B\mu_C\min\{m,\sqrt{mh_A}\},
+\]
+with $\theta_B,\theta_C$ defined by cycling $A,B,C$.
+Assume all three $\ell$'s are positive. Define
+\[
+ \gamma_{12}
+ =\frac{\mu_C\sqrt{h_Ah_B}+\theta_A\theta_B}
+        {\sqrt{\ell_{BC}\ell_{AC}}},
+\]
+\[
+ \gamma_{13}
+ =\frac{\mu_B\sqrt{h_Ah_C}+\theta_A\theta_C}
+        {\sqrt{\ell_{BC}\ell_{AB}}},
+ \qquad
+ \gamma_{23}
+ =\frac{\mu_A\sqrt{h_Bh_C}+\theta_B\theta_C}
+        {\sqrt{\ell_{AC}\ell_{AB}}},
+\]
+and
+\[
+ \Gamma=
+ \begin{pmatrix}
+ 0&\gamma_{12}&\gamma_{13}\\
+ \gamma_{12}&0&\gamma_{23}\\
+ \gamma_{13}&\gamma_{23}&0
+ \end{pmatrix}.
+\]
+Then
+\[
+ \rho(\mathrm Df(Np))\le\rho(\Gamma).
+\]
+Consequently, either of the following explicit conditions is sufficient
+for local linear convergence:
+\[
+ \rho(\Gamma)<1,
+\]
+or, equivalently,
+\[
+ \gamma_{12}^2+\gamma_{13}^2+\gamma_{23}^2
+       +2\gamma_{12}\gamma_{13}\gamma_{23}<1.
+\]
+
+A simpler uniform version is the following. If all coherences are at
+most $\mu$, with $m\mu^2<1$, then
+\[
+ \rho(\mathrm Df(Np))
+ \le 2b_r(\mu),
+ \qquad
+ b_r(\mu)=
+ \frac{\mu(1+m\mu)+m\mu^4\min\{m,1+m\mu\}}
+      {1-m\mu^2}.
+\]
+Thus $2b_r(\mu)<1$ suffices. In particular, for $r\ge2$,
+\[
+ \boxed{\quad
+ \max\{\mu_A,\mu_B,\mu_C\}
+ \le \frac{1}{\sqrt{10(r-1)}}
+ \quad}
+\]
+is sufficient.
+\end{theorem}
+
+\begin{proof}
+We prove $c_{12}\le\gamma_{12}$; the other estimates follow by
+permuting modes.
+
+Write
+\[
+ e=\sum_i u_i\otimes b_i\otimes c_i\in Q_1,\qquad
+ f=\sum_j a_j\otimes v_j\otimes c_j\in Q_2,
+\]
+and let $U=[u_i]$, $V=[v_i]$.
+Gershgorin's theorem gives
+\[
+ \|A\|_2^2\le h_A,\quad \|B\|_2^2\le h_B,
+\]
+and
+\[
+ \|e\|_F^2
+ =\operatorname{tr}\bigl(U(G_B\circ G_C)U^\top\bigr)
+ \ge\ell_{BC}\|U\|_F^2,
+\]
+\[
+ \|f\|_F^2\ge\ell_{AC}\|V\|_F^2,
+\]
+where $G_A=A^\top A$, and similarly for $G_B,G_C$.
+
+Define $\alpha_i=\langle u_i,a_i\rangle$.
+Since $e\perp P$,
+\[
+ \alpha_i
+ =-\sum_{j\ne i}
+   \langle u_j,a_i\rangle
+   \langle b_j,b_i\rangle
+   \langle c_j,c_i\rangle.
+\]
+One estimate is
+\[
+ \|\alpha\|_2\le m\mu_B\mu_C\|U\|_F:
+\]
+indeed, componentwise absolute values are bounded by
+$\mu_B\mu_C(\mathbf1\mathbf1^\top-I)
+(\|u_1\|,\ldots,\|u_r\|)^\top$, and that matrix has operator norm $m$.
+
+A second estimate follows from Cauchy--Schwarz:
+\begin{align*}
+ \sum_i|\alpha_i|^2
+ &\le m\mu_B^2\mu_C^2
+       \sum_i\sum_{j\ne i}|\langle a_i,u_j\rangle|^2\\
+ &\le m\mu_B^2\mu_C^2\|A^\top U\|_F^2\\
+ &\le mh_A\mu_B^2\mu_C^2\|U\|_F^2.
+\end{align*}
+Thus $\|\alpha\|_2\le\theta_A\|U\|_F$.
+Likewise, if $\beta_i=\langle b_i,v_i\rangle$, then
+$\|\beta\|_2\le\theta_B\|V\|_F$.
+
+Expand the cross inner product:
+\[
+ \langle e,f\rangle
+ =\sum_{i,j}
+  \langle u_i,a_j\rangle
+  \langle b_i,v_j\rangle
+  \langle c_i,c_j\rangle.
+\]
+The diagonal contribution is bounded by
+$\theta_A\theta_B\|U\|_F\|V\|_F$.
+The off-diagonal contribution is bounded by
+\begin{align*}
+ &\mu_C
+ \left(\sum_{i\ne j}|\langle u_i,a_j\rangle|^2\right)^{1/2}
+ \left(\sum_{i\ne j}|\langle b_i,v_j\rangle|^2\right)^{1/2}\\
+ &\hspace{1cm}\le
+ \mu_C\|U^\top A\|_F\|B^\top V\|_F
+ \le\mu_C\sqrt{h_Ah_B}\|U\|_F\|V\|_F.
+\end{align*}
+Division by the lower bounds for $\|e\|_F\|f\|_F$ proves the claim.
+The preceding proposition, applied directly with these upper bounds,
+gives the spectral bound.
+
+For a symmetric nonnegative $3\times3$ matrix with zero diagonal,
+$\rho(\Gamma)<1$ is equivalent to positive definiteness of $I-\Gamma$.
+The stated scalar inequality implies that each $\gamma_{ij}<1$ and that
+\[
+ \det(I-\Gamma)
+ =1-\gamma_{12}^2-\gamma_{13}^2-\gamma_{23}^2
+      -2\gamma_{12}\gamma_{13}\gamma_{23}>0.
+\]
+The principal-minor criterion proves the equivalence.
+
+Under the uniform coherence bound, every $\gamma_{ij}\le b_r(\mu)$,
+so $\rho(\Gamma)\le2b_r(\mu)$.
+For the simple displayed sufficient condition, use the weaker estimate
+\[
+ b_r(\mu)\le
+ \frac{\mu(1+m\mu)+m^2\mu^4}{1-m\mu^2}.
+\]
+The condition $2b_r(\mu)<1$ follows from
+\[
+ 2\mu+3m\mu^2+2m^2\mu^4<1.
+\]
+For $\mu\le1/\sqrt{10m}$ and $m\ge1$, its left-hand side is at most
+\[
+ \frac{2}{\sqrt{10}}+\frac3{10}+\frac2{100}<1.
+\]
+\end{proof}
+
+\begin{remark}
+The sharper bound can also use the actual quantities
+$\lambda_{\max}(G_A)$ and
+$\lambda_{\min}(G_B\circ G_C)$, and their permutations, in place of
+the Gershgorin bounds $h_A,\ell_{BC}$.
+
+No weight condition number is needed for the asymptotic spectral
+criterion. The neighborhood in parameter or direction coordinates,
+and constants comparing its norm with Euclidean error, can depend on
+the weights and conditioning.
+
+These are sufficient conditions, not necessary ones. They do not
+prove the numerical spectral-radius range quoted for Gaussian factors.
+\end{remark}
+
+\begin{corollary}[Orthonormal factors]
+Let $k=r$. If the normalized columns of each of $A,B,C$ are orthonormal, then
+\[
+ L_Q=0,\qquad \mathrm Df(Np)=0.
+\]
+The normalized Jacobi iteration converges locally at least quadratically:
+in local coordinates,
+\[
+ \|z_{t+1}-z_*\|\le C\|z_t-z_*\|^2
+\]
+for all sufficiently close initializations.
+\end{corollary}
+
+\begin{proof}
+All three coherences vanish, so the preceding cross-inner-product
+bounds give $Q_i\perp Q_j$ for $i\ne j$. Therefore $M^*M|_Q=I$
+and $L_Q=0$.
+
+The map is smooth, indeed real analytic, near the fixed point:
+the Gram matrices remain invertible and the updated columns remain
+nonzero. Taylor's theorem with zero first derivative gives the stated
+quadratic estimate. A sufficiently small ball is invariant and the
+iterates converge.
+\end{proof}
+
+
+
+\begin{lemma}[Cone lemma]\label{lem:cone}
+Let $h$ be a $C^1$ map from an open subset of an $m$-dimensional $C^1$ manifold into the manifold, with a fixed point $q$ at which $\mathrm Dh(q)$ is diagonalizable over $\R$ and has $s\ge1$ eigenvalues (counted with multiplicity) of modulus greater than one, all others having modulus at most one. Then there is a neighbourhood $U$ of $q$ such that the forward trapped set $K_U=\{z\in U:h^t(z)\in U\text{ for every }t\ge0\}$ is contained, in a $C^1$ chart, in the graph of a $1$-Lipschitz function over a subset of $\R^{m-s}$. Consequently $K_U$ has measure zero and empty interior, and $q$ is Lyapunov unstable. Neither isolation of $q$ nor invertibility of $\mathrm Dh(q)$ is required.
+\end{lemma}
+\begin{proof}
+Take a $C^1$ chart centred at $q$ and compose it with the linear map that sends an eigenbasis of the derivative at $0$ to the standard basis. In these coordinates $(u,v)\in\R^s\times\R^{m-s}$ the derivative at $0$ is $\diag(A_u,B)$ with diagonal $A_u$, $B$, so that, for the Euclidean norms on each block, $\|A_uu\|\ge a\|u\|$ with $a>1$ the smallest modulus of an expanding eigenvalue, and $\|Bv\|\le\|v\|$. Use the norm $\max\{\|u\|,\|v\|\}$ built from these block norms. Fix $0<\varepsilon<(a-1)/2$ and a convex coordinate ball (in this norm) on which the map is $(u,v)\mapsto(A_uu,Bv)+R(u,v)$ with $R$ $\varepsilon$-Lipschitz in this norm, which is possible because $R$ is $C^1$ with $DR(0)=0$; let $U$ be its preimage.
+For two points of $U$ whose images lie in the ball, suppose their difference satisfies $\|\Delta u\|\ge\|\Delta v\|$. Then
+\[
+ \|\Delta u'\|\ge(a-\varepsilon)\|\Delta u\|,
+ \qquad
+ \|\Delta v'\|\le\|\Delta v\|+\varepsilon\|\Delta u\|\le(1+\varepsilon)\|\Delta u\|\le\|\Delta u'\|,
+\]
+so this difference cone is forward invariant and $\|\Delta u\|$ grows by the factor $a-\varepsilon>1$ at every step. Two distinct points of $K_U$ therefore cannot have their difference in the cone, since their iterates stay in a bounded set; hence $\|\Delta u\|<\|\Delta v\|$ for every two distinct points of $K_U$. Projection onto $v$ is thus injective on $K_U$ with a $1$-Lipschitz inverse, so $K_U$ lies in a Lipschitz graph over a subset of $\R^{m-s}$; this graph is the image of a subset of $\R^{m-s}$ under a Lipschitz map into $\R^m$, so it has measure zero and empty interior because $s\ge1$; charts preserve both properties. If $q$ were Lyapunov stable, some neighbourhood of $q$ would lie in $K_U$.
+\end{proof}
+
+\begin{theorem}[Trapped sets; second part of Theorem~\ref{thm:instability}]
+Let $q$ be any normalized fixed point arising from a nondegenerate
+exact width-$k$ decomposition with $k>r$.
+Let $s(q)$ denote the number of eigenvalues of $\mathrm Df(q)$
+with modulus greater than one, counted with multiplicity. Then
+\[
+ s(q)\ge \dim(S_1\cap S_2\cap S_3)-k\ge1.
+\]
+There is a neighborhood $U$ of $q$ such that the forward trapped set
+\[
+ K_U=\{z\in U:f^t(z)\in U\text{ for every }t\ge0\}
+\]
+is contained, in suitable local coordinates, in the graph of a
+Lipschitz function over a subset of a space of dimension
+$\dim\Sigma-s(q)$.
+
+Consequently, $K_U$ has measure zero and empty interior.
+In particular, the fixed point is Lyapunov unstable.
+Neither isolation of the fixed point nor nonsingularity of its
+Jacobian is required for this conclusion.
+\end{theorem}
+
+\begin{proof}
+By the quotient theorem, $\mathrm Df(q)$ is similar to the self-adjoint operator $L_Q$, hence diagonalizable over $\R$, and by the instability theorem it has at least $\dim(S_1\cap S_2\cap S_3)-k\ge1$ eigenvalues equal to $-2$. Apply Lemma~\ref{lem:cone} to $h=f$ on $\Sigma$.
+\end{proof}
+
+\begin{remark}[The same statement inside the core manifold]\label{rem:core}
+Let $n>r$ and let $\Sigma_c\subset\Sigma$ be the set of unit-column parameters whose columns lie in $\Ran A$, $\Ran B$ and $\Ran C$, respectively. Every update $g_X=T_{(1)}K_X(K_X^\top K_X)^{-1}$ has columns in $\Ran T_{(1)}=\Ran A$, so $f$ maps its domain into $\Sigma_c$, and every iterate after the first lies in $\Sigma_c$. A normalized nondegenerate exact point $q$ lies in $\Sigma_c$ by the lemma on elementary consequences. Since $f$ maps a neighbourhood of $q$ into $\Sigma_c$, $\mathrm Df(q)$ maps $T_q\Sigma$ into $T_q\Sigma_c$. Hence every eigenvector $v$ for an eigenvalue $\lambda\neq0$ satisfies $v=\lambda^{-1}\mathrm Df(q)v\in T_q\Sigma_c$. The restriction of $\mathrm Df(q)$ to the invariant subspace $T_q\Sigma_c$ is again diagonalizable with real eigenvalues, and it has at least $s(q)$ eigenvalues of modulus greater than one. The proof above, applied to $f|_{\Sigma_c}$, shows that the trapped set within $\Sigma_c$ is contained in a Lipschitz graph of codimension at least $s(q)$ in $\Sigma_c$. It is therefore null with respect to the volume of $\Sigma_c$.
+\end{remark}
+
+\begin{theorem}[Conditional global measure-zero statement]
+Let $\mathcal U$ be a forward-invariant open subset of the normalized
+state manifold, or of its core reduction, on which $f$ is $C^1$.
+Let $\mathcal F$ be the set of its fixed points arising from
+nondegenerate exact decompositions with $k>r$.
+
+Assume that inverse images of measure-zero sets under $f$ have
+measure zero. Then
+\[
+ \{z\in\mathcal U:\lim_{t\to\infty}f^t(z)\text{ exists and belongs to }
+                  \mathcal F\}
+\]
+has measure zero.
+
+A sufficient hypothesis is that $f$ is a local $C^1$ diffeomorphism
+throughout $\mathcal U$. More generally, it suffices that
+$\det\mathrm Df\ne0$ almost everywhere in local coordinates.
+No assumption that $\mathcal F$ is discrete or a smooth manifold is
+needed.
+\end{theorem}
+
+\begin{proof}
+For each $q\in\mathcal F$, choose a trapping neighborhood $U_q$
+from the preceding theorem and a smaller open neighborhood
+$V_q$ whose closure lies inside $U_q$.
+Second countability gives a countable subcollection $V_{q_j}$
+covering $\mathcal F$.
+
+If $f^t(z)\to q\in\mathcal F$, choose $j$ with $q\in V_{q_j}$.
+All sufficiently late iterates then stay in $U_{q_j}$.
+Thus, for some integer $t_0$,
+$f^{t_0}(z)\in K_{U_{q_j}}$, and the basin is contained in
+\[
+ \bigcup_{j=1}^\infty\ \bigcup_{t=0}^\infty
+       f^{-t}(K_{U_{q_j}}).
+\]
+Every trapped set is null, and the inverse-image assumption makes this
+countable union null.
+
+For the last sufficient condition, discard the null critical set.
+Every remaining point has a neighborhood on which $f$ is a $C^1$
+diffeomorphism, by the inverse function theorem.
+Choose a countable cover by such neighborhoods.
+Their inverse maps are locally Lipschitz and therefore preserve null
+sets. Adding the critical set proves the required inverse-image
+property.
+\end{proof}
+
+\begin{proposition}[Core reduction does not guarantee invertibility]
+Every Jacobi update has
+\[
+ g_X(p)\in(\Ran A)^k,\quad
+ g_Y(p)\in(\Ran B)^k,\quad
+ g_Z(p)\in(\Ran C)^k.
+\]
+Thus for $n>r$, the normalized map has image in a manifold of dimension
+$3k(r-1)$ and cannot be a local diffeomorphism on the ambient
+$3k(n-1)$-dimensional state manifold.
+
+Even when $n=r$, a nondegenerate exact point with $k>r$ can have a
+singular normalized Jacobian.
+\end{proposition}
+
+\begin{proof}
+The first assertion follows directly from
+$g_X=T_{(1)}K_X(K_X^\top K_X)^{-1}$ and $\Ran T_{(1)}=\Ran A$.
+
+For an explicit core counterexample, take $n=r=3$, $k=4$, and
+\[
+ T=e_1^{\otimes3}+e_2^{\otimes3}+e_3^{\otimes3}.
+\]
+Set
+\[
+ v_1=e_1+e_2,\quad
+ v_2=e_1+2e_2,\quad
+ v_3=e_1+\tfrac12e_2,
+\]
+\[
+ d_1=-2,\qquad d_2=\tfrac13,\qquad d_3=\tfrac83.
+\]
+For $j=1,2,3$, let
+\[
+ x_j=d_jv_j,\qquad y_j=z_j=v_j,
+\]
+and let $x_4=y_4=z_4=e_3$.
+The moment identities
+\[
+ \sum_jd_j=1,\qquad
+ \sum_jd_jt_j=\sum_jd_jt_j^2=0,\qquad
+ \sum_jd_jt_j^3=1,
+ \quad (t_1,t_2,t_3)=(1,2,\tfrac12),
+\]
+prove
+\[
+ \sum_{j=1}^3d_jv_j^{\otimes3}
+ =e_1^{\otimes3}+e_2^{\otimes3}.
+\]
+Hence the decomposition is exact.
+
+The three vectors $v_j\otimes v_j$ are independent: their coordinates
+in the symmetric square are proportional to $(1,t_j,t_j^2)$, a
+Vandermonde system with distinct nodes. Adding $e_3\otimes e_3$
+preserves independence. Nonzero scalings by $d_j$ do not change this.
+Thus all three Khatri--Rao matrices have rank four.
+
+Now take
+\[
+ h=e_1\otimes e_3\otimes e_3\in S_1.
+\]
+It is orthogonal to $P$, to $S_2$, and to $S_3$.
+For the first three columns this follows from their support in
+$\Span\{e_1,e_2\}$; for the fourth it follows from
+$\langle e_1,e_3\rangle=0$.
+Therefore $(h,0,0)\in Q$ is nonzero and
+\[
+ L_Q(h,0,0)=0.
+\]
+The normalized core Jacobian is singular.
+\end{proof}
+
+\begin{remark}[What remains unproved globally]
+At an exact point, core nonsingularity is equivalent to
+\[
+ 1\notin\spec(M^*M|_{Q_c}),
+\]
+where $Q_c$ is the part of $Q$ tangent to the core manifold (for $n>r$ the off-core part of $Q$ always carries the eigenvalue $1$; see the ambient-versus-core lemma in Appendix~\ref{app:proofs2}).
+Nondegeneracy of the Khatri--Rao matrices does not imply this condition.
+
+The explicit example disproves an automatic local-diffeomorphism
+claim; it does not disprove possible almost-everywhere nonsingularity.
+That weaker property, or another inverse-null-set property, still
+requires proof on the relevant domain.
+
+For random initialization in the original ambient factor space,
+a core-based measure-zero theorem additionally requires an appropriate
+absolute-continuity statement for the distribution after entering the
+core. A sufficient condition is that the ambient-to-core map be a
+submersion almost everywhere. This has not been established here.
+
+Accordingly, an unconditional assertion that random initialization
+almost surely avoids \emph{all} nondegenerate exact limits is not a
+consequence of the instability theorem alone. The theorem also says
+nothing about degenerate limits, vanishing columns, rank-changing
+pseudoinverses, or success defined by stopping at a good half-update.
+\end{remark}

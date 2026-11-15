@@ -1,0 +1,45 @@
+A r 4 succ<=1e-10 4 /20; reached 1e-6: 9 ; emin of non-succ: ['1.1e-04', '1.2e-05', '1.3e-06', '1.8e-05', '1.9e-05', '1.9e-08', '2.0e-04', '2.6e-07', '2.7e-04', '2.8e-05', '2.8e-09', '2.9e-05', '4.1e-07', '4.2e-06', '4.6e-04', '9.0e-07']
+   succ 1 it 783 krmin 2.5e-07 ghost False dup True mincos 1.0000 ratio 4.8e-01
+   succ 7 it 1578 krmin 1.1e-11 ghost False dup False mincos 0.6579 ratio 2.3e-01
+   succ 9 it 1478 krmin 8.6e-11 ghost False dup False mincos 0.9600 ratio 3.1e-01
+   succ 16 it 1447 krmin 8.4e-02 ghost True dup False mincos 1.0000 ratio 1.5e-10
+   at1e-6 1 it6 750 krmin 1.7e-07 ghost False dup True mincos 0.9996 ratio 8.3e-02 maxcoef 8.1e+00
+   at1e-6 2 it6 692 krmin 4.8e-03 ghost False dup False mincos 1.0000 ratio 1.3e-05 maxcoef 1.4e+00
+   at1e-6 6 it6 2348 krmin 2.0e-02 ghost False dup False mincos 1.0000 ratio 1.3e-05 maxcoef 1.7e+00
+   at1e-6 7 it6 1570 krmin 2.2e-10 ghost False dup False mincos 0.5141 ratio 1.2e-03 maxcoef 9.7e+02
+   at1e-6 9 it6 1467 krmin 2.4e-09 ghost False dup False mincos 0.4103 ratio 5.4e-03 maxcoef 9.9e+01
+   at1e-6 8 it6 2791 krmin 5.9e-02 ghost False dup False mincos 1.0000 ratio 1.5e-05 maxcoef 1.2e+00
+   at1e-6 13 it6 1629 krmin 1.6e-01 ghost False dup False mincos 1.0000 ratio 1.1e-05 maxcoef 8.8e-01
+   at1e-6 16 it6 518 krmin 1.2e-02 ghost False dup True mincos 1.0000 ratio 2.5e-03 maxcoef 1.1e+00
+   at1e-6 17 it6 1177 krmin 3.2e-01 ghost True dup False mincos 1.0000 ratio 1.9e-06 maxcoef 1.2e+00
+A r 6 succ<=1e-10 7 /20; reached 1e-6: 14 ; emin of non-succ: ['1.1e-08', '1.2e-09', '1.2e-09', '1.3e-06', '1.3e-06', '1.4e-07', '1.5e-07', '2.0e-09', '4.3e-06', '4.7e-10', '5.1e-05', '5.5e-06', '6.6e-06']
+   succ 2 it 930 krmin 6.8e-10 ghost False dup False mincos 0.9962 ratio 4.8e-01
+   succ 1 it 2598 krmin 2.7e-01 ghost True dup False mincos 1.0000 ratio 1.1e-10
+   succ 7 it 949 krmin 1.4e-01 ghost True dup False mincos 1.0000 ratio 3.5e-11
+   succ 12 it 1280 krmin 5.1e-02 ghost True dup False mincos 1.0000 ratio 3.3e-09
+   succ 11 it 2369 krmin 2.5e-01 ghost True dup False mincos 1.0000 ratio 8.2e-11
+   succ 15 it 59 krmin 1.5e-01 ghost True dup False mincos 1.0000 ratio 4.4e-10
+   succ 19 it 2297 krmin 4.3e-01 ghost True dup False mincos 1.0000 ratio 6.6e-11
+   at1e-6 2 it6 501 krmin 9.6e-02 ghost True dup False mincos 1.0000 ratio 5.8e-06 maxcoef 1.1e+00
+   at1e-6 1 it6 741 krmin 4.4e-01 ghost True dup False mincos 1.0000 ratio 3.3e-07 maxcoef 1.2e+00
+   at1e-6 3 it6 316 krmin 4.4e-02 ghost True dup False mincos 1.0000 ratio 9.7e-07 maxcoef 1.1e+00
+   at1e-6 7 it6 89 krmin 3.4e-01 ghost True dup False mincos 1.0000 ratio 5.7e-07 maxcoef 1.3e+00
+   at1e-6 6 it6 1251 krmin 1.9e-01 ghost True dup False mincos 1.0000 ratio 7.0e-07 maxcoef 1.2e+00
+   at1e-6 8 it6 577 krmin 3.9e-01 ghost False dup False mincos 1.0000 ratio 4.8e-05 maxcoef 1.5e+00
+   at1e-6 9 it6 251 krmin 1.5e-01 ghost True dup False mincos 1.0000 ratio 1.8e-06 maxcoef 1.3e+00
+   at1e-6 12 it6 401 krmin 4.1e-01 ghost True dup False mincos 1.0000 ratio 8.8e-07 maxcoef 1.1e+00
+   at1e-6 10 it6 332 krmin 5.4e-02 ghost True dup False mincos 1.0000 ratio 3.1e-06 maxcoef 1.1e+00
+   at1e-6 11 it6 219 krmin 2.4e-01 ghost True dup False mincos 1.0000 ratio 2.9e-06 maxcoef 1.2e+00
+   at1e-6 15 it6 44 krmin 2.6e-01 ghost True dup False mincos 1.0000 ratio 6.2e-07 maxcoef 1.4e+00
+   at1e-6 14 it6 748 krmin 3.0e-01 ghost True dup False mincos 1.0000 ratio 3.6e-07 maxcoef 1.3e+00
+   at1e-6 17 it6 141 krmin 4.7e-01 ghost True dup False mincos 1.0000 ratio 1.2e-06 maxcoef 1.3e+00
+   at1e-6 19 it6 2246 krmin 2.4e-01 ghost True dup False mincos 1.0000 ratio 9.1e-07 maxcoef 1.2e+00
+G1 succ total 11 vs 17 -> FAIL
+G2 False
+G3 False
+B g 1 succ 4 /10; emin of fails ['1.1e-08', '1.7e-08', '3.8e-09', '6.6e-08', '8.7e-09', '9.1e-09'] e0 median 6.4e-06
+B g 2 succ 0 /10; emin of fails ['1.0e-07', '1.3e-07', '1.6e-08', '4.4e-09', '4.5e-08', '5.0e-08', '5.6e-09', '6.3e-08', '9.5e-08', '9.8e-09'] e0 median 6.5e-06
+B g 3 succ 0 /10; emin of fails ['1.3e-07', '1.3e-07', '1.4e-08', '1.5e-07', '1.7e-07', '3.3e-08', '3.7e-08', '6.2e-08', '7.3e-09', '8.8e-09'] e0 median 6.6e-06
+B PASS? [False, False, False]
+C r 4 noise-free tol1.5e-3 succ 31 / 40 FAIL
+C r 6 noise-free tol1.5e-3 succ 30 / 40 FAIL

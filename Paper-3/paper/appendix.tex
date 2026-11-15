@@ -1,0 +1,210 @@
+\section{Proofs for Section~\ref{sec:theory}}
+\label{app:proofs1}
+Throughout this appendix the notation is that of Section~\ref{sec:setting}. The results are restated in full, with the main-text counterpart indicated in brackets.
+
+\input{appA_body.tex}
+
+\begin{corollary}[Spectral consequences at exact width; Theorem~\ref{thm:exactwidth}]\label{cor:exactspec}
+Let $k=r$ and $Q\neq\{0\}$. Then $0<\lambda_{\min}(M^*M|_Q)\le\lambda_{\max}(M^*M|_Q)<3$. The normalized parallel map is locally linearly convergent at $N(p)$ if $\lambda_{\max}(M^*M|_Q)<2$, and linearly unstable if $\lambda_{\max}(M^*M|_Q)>2$.
+\end{corollary}
+\begin{proof}
+$M^*M$ preserves $V=P\oplus P\oplus P$ (each $\Pi_i$ is the identity on $P$), hence also $Q=V^\perp$. Injectivity of $M|_Q$ gives $\lambda_{\min}>0$. The eigenvalue $3$ of $M^*M$ occurs exactly on triples $(h,h,h)$ with $h\in S_1\cap S_2\cap S_3=P$, which lie in $V$, so $\lambda_{\max}(M^*M|_Q)<3$. By the quotient theorem, $Df(N(p))$ is similar to $L_Q=I-M^*M|_Q$, whose eigenvalues are $1-\lambda$ for $\lambda\in\spec(M^*M|_Q)\subset(0,3)$. They lie in $(-1,1)$ if and only if $\lambda_{\max}<2$. In that case the contraction argument in the proof of the angle criterion gives local linear convergence. If $\lambda_{\max}>2$, there is an eigenvalue below $-1$, and the cone lemma (Lemma~\ref{lem:cone}) gives instability.
+\end{proof}
+
+\section{Proofs for Section~\ref{sec:relax}}
+\label{app:proofs2}
+\input{appB_body.tex}
+
+\begin{theorem}[Normalized relaxed map; Theorem~\ref{thm:window}]
+Let $q=N(p)$ for a nondegenerate exact point $p$ and $\hat f_w(q)=N((1-w)q+wN(g(q)))$. Then $D\hat f_w(q)$ on $T_q\Sigma$ is similar to $(I-wM^*M)|_Q$. If $k=r$ and $n\ge2$, then $0<\lambda_{\min}\le\lambda_{\max}<3$ for $M^*M|_Q$; for $0<w<2/\lambda_{\max}$ the spectrum of $D\hat f_w(q)$ lies in $(-1,1)$ and $\hat f_w$ converges locally and linearly to $q$, and for $w>2/\lambda_{\max}$ the fixed point is linearly unstable. If $r<k\le r^2$, then $\lambda_{\max}(M^*M|_Q)=3$, the fixed point is linearly unstable for $w>2/3$, and for $0<w<2/3$ the spectrum lies in $(-1,1]$, with eigenvalue $1$ exactly on the image of $\ker M\cap Q$, which is nonzero.
+\end{theorem}
+\begin{proof}
+At the fixed point $N(g(q))=q$, so the argument of the outer $N$ equals $q$. For a parameter $s$ with unit columns, $DN(s)$ restricted to the tangent space of the product of spheres at $s$ is the identity. Hence $D\hat f_w(q)=(1-w)I+w\,Df(q)$ on the tangent space, and by the quotient theorem this is similar to $(1-w)I+wL_Q=(I-wM^*M)|_Q$. For $k=r$, Corollary~\ref{cor:exactspec} gives $\spec(M^*M|_Q)\subset(0,3)$. The eigenvalues $1-w\lambda$ lie in $(-1,1)$ if and only if $w\lambda_{\max}<2$, and the contraction argument and the cone lemma (Lemma~\ref{lem:cone}) give the stability and instability claims. For $k=r$ we have $Q\neq\{0\}$ when $n\ge2$, and if $0<w<2/\lambda_{\max}$ then $1-w\lambda\in[1-w\lambda_{\max},1-w\lambda_{\min}]\subset(-1,1)$ for every $\lambda\in\spec(M^*M|_Q)$; a $C^1$ map whose derivative at a fixed point has spectral radius below one converges locally and linearly to it. For $r<k\le r^2$, the instability theorem gives an eigenvalue $-2$ of $L_Q=I-M^*M|_Q$, that is, the eigenvalue $3$ of $M^*M|_Q$. Since $M^*M\preceq3I$, $\lambda_{\max}=3$. For $w>2/3$ the eigenvalue $1-3w<-1$ gives instability by Lemma~\ref{lem:cone}. For $0<w<2/3$, $\spec\subset[1-3w,1]\subset(-1,1]$, and $1-w\lambda=1$ if and only if $\lambda=0$, that is, on $\ker M\cap Q$. This kernel is nonzero: for $0\neq h\in(S_1\cap S_2\cap S_3)\ominus P$, which exists by the instability theorem, $(h,-h,0)\in Q$ and $M(h,-h,0)=0$.
+\end{proof}
+
+\input{appB_norm.tex}
+
+\section{Proof of Proposition~\ref{prop:r2}}
+\label{app:r2}
+Throughout, $T_{(1)}=A(B\odot C)^\top$, $T_{(2)}=B(A\odot C)^\top$ and $T_{(3)}=C(A\odot B)^\top$, consistent with $K_X=Y\odot Z$, $K_Y=X\odot Z$ and $K_Z=X\odot Y$.
+\begin{proof}
+Let $k=r^2\le n^2$. The first-round updates are $Y_1=T_{(2)}K_Y(K_Y^\top K_Y)^{-1}$ with $K_Y=X_0\odot Z_0$, and $Z_1$ analogously. Since $\Ran T_{(2)}=\Ran B$ and $\Ran T_{(3)}=\Ran C$, we have $Y_1=B\hat Y$ and $Z_1=C\hat Z$ with $\hat Y,\hat Z\in\R^{r\times r^2}$. The second-round $X$-update uses $K=Y_1\odot Z_1=(B\otimes C)(\hat Y\odot\hat Z)$, where $\hat Y\odot\hat Z$ is $r^2\times r^2$. Normalization rescales columns and does not change $\Ran K$. If $\hat Y\odot\hat Z$ is invertible, then $K$ has full column rank and $\Ran K=\Ran(B\otimes C)$, which contains every $b_i\otimes c_i$. The rows of $T_{(1)}=A(B\odot C)^\top$ lie in $\Ran K$, so the least-squares update fits $T_{(1)}$ exactly.
+Explicitly, since $T_{(2)}=B(A\odot C)^\top$ and $(A\odot C)^\top(X_0\odot Z_0)=(A^\top X_0)\circ(C^\top Z_0)$,
+\[
+\hat Y=[(A^\top X_0)\circ(C^\top Z_0)]\,G_Y^{-1},\quad G_Y=(X_0^\top X_0)\circ(Z_0^\top Z_0)=K_Y^\top K_Y,
+\]
+and $\hat Z$ is analogous with $G_Z=K_Z^\top K_Z$; neither depends on the other factor ($\hat Y$ not on $B$, $\hat Z$ not on $C$). By Cramer's rule, every column of $\hat Y\odot\hat Z$ is $(\det G_Y\det G_Z)^{-1}$ times a polynomial vector, so
+\[
+\pi=\det(G_Y)\det(G_Z)\det(B^\top B)\det(C^\top C)\,\det\bigl((\det G_Y\,\hat Y)\odot(\det G_Z\,\hat Z)\bigr)
+\]
+is a polynomial in the entries of $(A,B,C,X_0,Y_0,Z_0)$. Where $\pi\neq0$, the first-round $Y$ and $Z$ updates are defined, $B\otimes C$ is injective and $\hat Y\odot\hat Z$ is invertible, so the conclusion holds for the unnormalized iteration (the round-two $X$ half-update uses only $Y_1,Z_1$). The normalized iteration uses $N(X_1),N(Y_1),N(Z_1)$, which have the same half-update residual, so it also needs $\det G_X\neq0$ and nonzero columns of $X_1=A\hat X$, with $\hat X$ defined like $\hat Y$; this holds where the polynomial $\pi'=\pi\,\det(A^\top A)\det(G_X)\prod_j\|(\det G_X\,\hat X)_{:j}\|^2$ is nonzero (the columns of $Y_1,Z_1$ are nonzero because $\hat Y\odot\hat Z$ is invertible). A polynomial that is nonzero at one point vanishes only on a null set. The script \texttt{certificates.py} evaluates all factors of $\pi'$ (and checks that the columns of $X_1$ are nonzero) at integer points with $n=r$, for every $2\le r\le10$, in exact arithmetic modulo the prime $p=2^{61}-1$, and finds them nonzero; it tries the random seeds $0,1,\dots$ in order and reports the first that passes (seed 1 for $r=3$, seed 0 otherwise). A rational number whose reduction modulo $p$ is nonzero is nonzero, and the reductions are well defined because the inverted matrices are invertible modulo $p$. For $r\le3$ the script also evaluates $\det(\hat Y\odot\hat Z)$ in exact rational arithmetic and checks that it reduces to the same residue. Independently, \texttt{witness\_r2.py} evaluates $\det(\hat Y\odot\hat Z)$ in exact rational arithmetic at rational points with $(r,n)\in\{(2,3),(3,4),(4,5)\}$. Padding a witness with zero rows leaves all Gram matrices and $\hat Y,\hat Z$ unchanged, so a witness at $n$ gives one at every $n'\ge n$.
+\end{proof}
+\paragraph{A rational witness for $r=2$, $n=3$, $k=4$} (different from the modular one at $n=2$). With
+\[
+A=\begin{pmatrix}-8&-\tfrac73\\-\tfrac43&-\tfrac15\\-\tfrac35&-\tfrac85\end{pmatrix},\quad
+B=\begin{pmatrix}-1&\tfrac35\\\tfrac25&1\\-1&-3\end{pmatrix},\quad
+C=\begin{pmatrix}\tfrac53&\tfrac34\\\tfrac72&4\\-1&-\tfrac92\end{pmatrix},
+\]
+\[
+X_0=\begin{pmatrix}\tfrac12&-1&\tfrac73&\tfrac75\\-1&\tfrac45&\tfrac25&\tfrac23\\\tfrac52&\tfrac34&\tfrac72&2\end{pmatrix},\quad
+Y_0=\begin{pmatrix}\tfrac65&\tfrac73&\tfrac54&\tfrac25\\2&3&\tfrac12&-\tfrac14\\0&\tfrac75&\tfrac75&\tfrac94\end{pmatrix},\quad
+Z_0=\begin{pmatrix}0&\tfrac65&\tfrac25&-\tfrac73\\-\tfrac92&-6&9&-\tfrac15\\-2&\tfrac72&-\tfrac12&-3\end{pmatrix},
+\]
+exact arithmetic gives $\det(\hat Y\odot\hat Z)\approx0.0397\neq0$ (the exact rational value has an 82-digit numerator and is printed by the script). The $r=3$ and $r=4$ witnesses are written to \texttt{data/witness\_matrices.txt} by \texttt{witness\_dump.py}. They give determinants of approximately $5.1\times10^{-10}$ and $4.9\times10^{-15}$, again exact nonzero rationals. For $r>10$ we have no certificate and no numerical evidence. For $r\in\{6,8\}$ (the case $r=4$ is in Table~\ref{tab:sweep}), the second-round half-update also fits $T$ numerically to an explicit residual of $10^{-8}$ in all 80 runs at $r\in\{6,8\}$, $n=24$, and in 39 of 40 at $n=48$ (the remaining one at $1.9\times10^{-8}$; Table~\ref{tab:sweep}); the explicit residuals of Section~\ref{sec:exp-valid} are at most $3.2\times10^{-14}$.
+
+\section{Advance predictions and outcomes}
+\label{app:prereg}
+Each prediction file was hashed (SHA-256) and time-stamped before the corresponding runs. The hashes and time stamps were recorded locally, not with a third-party registry. Table~\ref{tab:prereg} lists every prediction and its outcome. Prediction labels are local to their batch. In E4--E6, ``window'' means $k\in\{r+2,2r\}$, as in the prediction file. Batch 1 was written from the linearization (Theorem~\ref{thm:linearization}) before we had proved Theorem~\ref{thm:instability}; its prediction T5, that $k=r+1$ might be exempt, is incompatible with that theorem at nondegenerate limits, and all examined limits were degenerate. ``Relaxed (balanced)'' refers to an earlier implementation that rebalanced column norms across modes after relaxation. That is a different map from the analyzed $f_w$, and it was replaced by the exact map in the third batch.
+
+\begin{table}[h]
+\centering
+\small
+\caption{All advance predictions. Hash prefixes identify the files in the supplementary material.}
+\label{tab:prereg}
+\begin{tabular}{@{}p{0.13\linewidth}p{0.6\linewidth}p{0.2\linewidth}@{}}
+\toprule
+Batch & Prediction & Outcome\\
+\midrule
+1 (\texttt{4ee4a9eb}) & E1: parallel, $k=r$ success $\ge0.9$ in all 6 cells & pass\\
+ & E2: parallel, $k\in\{r+2,r+4,2r,r^2-1\}$ success $\le0.05$ & fail in one cell, $n=48$, $r=4$, $k=6$ (5/20)\\
+ & E3: two-round exactness at $k=r^2$ $\ge0.95$ & pass\\
+ & E4: order 4, $k=r$ $\ge0.8$; window $\le0.1$; two rounds at $r^3$ only & pass; fail (12/20); pass\\
+ & E5: noise, $k=r$ $\ge0.8$; window $\le0.1$ & pass; fail (23/40, 25/40)\\
+ & E6: weights, $k=r$ $\ge0.7$; window $\le0.1$ & pass; pass\\
+ & E7: sequential, $k\in\{r+1,r+2\}$ $\ge0.9$ & pass\\
+ & T1--T4, T6: spectrum in $[-2,1]$; $k=r$ stable; extra $-2$ at window points; sequential nonexpansive & pass\\
+ & T5: limits of successful $k=r+1$ runs linearly stable & fail: all examined limits are near degenerate points\\
+2 (\texttt{af59ac9e}) & R1: relaxed (balanced), $w=1/2$ success $\ge0.8$ in $\ge10$ of 12 listed cells & pass (10/12; 9 of 11 distinct cells, as $(4,8)$ was listed twice)\\
+ & R2: relaxed (balanced), $w=0.8$ fails & fail (succeeds via near-degenerate limits)\\
+ & L1/L2: TensorLy, earlier setting fails at $k=r$; long budget with $\mathcal N(0,1)$ initialization succeeds & pass; fail (6/10 at $k=2r$)\\
+3 (\texttt{8ea3420e}) & F1: raw $f_{1/2}$ success $\ge0.8$ in $\ge9/11$ cells, nondegenerate limits & pass\\
+ & F2: threshold, $w=0.6$ succeeds $\ge0.7$, $w\ge0.75$ fails & fail (0.525 at $r=6,k=12$); second half pass\\
+ & F3: observed rate within 15\% of $\rho$ & pass (max 3.7\%)\\
+ & F4: constant rank of $D\Phi$ at limits & fail$^{a}$\\
+ & F5: raw $f_{1/2}$ at $k=r$ $\ge0.9$ & pass\\
+4 (\texttt{16bf500c}) & N1a: $k=r$, $\lambda_{\max}<3$, stable below $w^*$, unstable above & pass; ``above'' not scorable ($w^*>1$)\\
+ & N1b: $k>r$, $\lambda_{\max}=3$, $\hat f_{0.7}$ unstable, $\hat f_{0.5}$ stable & pass (57/57)\\
+ & N2: obstruction vanishes; nearby exact ranks equal & pass (56/56); inconclusive$^{b}$\\
+ & N3: long budget rescues $\ge80\%$ of slow runs & fail (25/35)\\
+ & N4: raw $w\in\{0.75,0.9\}$ at $k=r$ fails & pass (0/160)\\
+ & N5: $\hat f_{1/2}$ success $\ge0.8$ at $k\le r+2$ & pass\\
+5 (\texttt{1bad5173}) & V1: explicit H counts of parallel ALS within 2 of the main runs & pass\\
+ & V2: $\ge80\%$ of normal-equation successes at $k=r+1$ confirmed & pass (36/40)\\
+ & V3: SVD solves change $k=r+1$ counts by $\le4$ & fail (3, 8, 18 vs.\ 7, 13, 16)\\
+ & V4, V5: criteria W and H agree (parallel at $k=r$; normalized relaxed) & pass\\
+ & V6: explicit two-round residual $\le10^{-8}$ at $k=r^2$ & pass (max $3.2\times10^{-14}$)\\
+ & V7: raw relaxed W counts not below the main runs minus 2$^\ddagger$ & pass\\
+6 (\texttt{a4b8a620}) & P1--P3: $n=200$, $r=8$: $k=r$ $\ge8/10$; $\le5/10$ within 20 rounds; $k=r+2$ 0/10 & pass; pass; fail (2/10)\\
+7 (\texttt{5e4a7a51}) & G1--G3: explicit rerun of $k=r+1$ runs stopped at $10^{-10}$ (count within 2 of 17; all ghost or duplicate, with $r$ aligned columns) & fail (11 reach $10^{-10}$, not all ghost or duplicate; the continuation in Section~\ref{sec:exp-ghost} is exploratory)\\
+ & B: planted ghosts, counts within 1 of 9, 4, 2 at $10^{-10}$ & fail (4, 0, 0)\\
+ & C: noise-free control at tolerance $1.5\times10^{-3}$, $k=r+2$, $\le10/40$ & fail (31/40, 30/40)\\
+8 (\texttt{8413fe22}) & B1--B3: budget 12{,}000: $k=r+1$ $\ge16/40$ ($r=4$), $\ge26/40$ ($r=6$); $k=r+2$ $\le8/40$ & pass (32, 36; 1, 4)\\
+ & B4: 3000-round counts within 3 of Table~\ref{tab:sweep} & fail (15 vs.\ 8 at $r=4$ and 25 vs.\ 21 at $r=6$; early-stopping rule)\\
+ & B5, B6: $k=r^2$: round-2 half-update exact $\ge19/20$; full iterate fits $\le2/20$ & pass (20/20, 20/20; 0, 0)\\
+ & B7: $k=r^2$: half-update residual at round 3000 $>10^{-3}$ in $\ge15/20$ & fail (3/20, 4/20)\\
+9 (\texttt{5ef6b929}) & T1, T3: TensorLy, $\mathcal N(0,1)$ init., 100 iterations: $k=r$ $\le4/10$; $k=2r$ 0/10 & fail (6/10); pass\\
+ & T2: TensorLy random init., 3000 iterations, $k=r$ $\ge3/10$ & pass (4/10)\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize $^{a}$At every limit, $\rank D\Phi$ was lower than at random points within distance $10^{-3}$ (deficits 4 to 22). Such points are generically off the exact set, so this does not bear on cleanness, which concerns the rank along the exact set. $^{b}$Comparing $\rank\cJ$ at nearby exact points was inconclusive because the damped Gauss--Newton projection converged in only 57 of 280 attempts.}\par
+{\footnotesize $^\ddagger$The prediction file describes the raw relaxed runs as starting from balanced initial factors; the runs used the unbalanced initialization of the main raw relaxed runs, which the comparison requires.}
+\end{table}
+
+\section{Robustness experiments}
+\label{app:robust}
+The order-four, noise and weight runs use normalized parallel ALS with the protocol of Table~\ref{tab:sweep} (3000 rounds, early-stopping rule, best half-update with the normal-equation residual). \emph{Order four} ($n=10$, 20 seeds, tolerance $10^{-6}$; the analogue of $r^2$ is $r^3$). For $r=2$, success at $k=2,3,4,7,8$ is 20, 19, 12, 1 and 20 (two rounds) out of 20. For $r=3$, at $k=3,4,5,6,26,27$ it is 20, 16, 1, 0, 0 and 20 (two rounds). For $r=2$ the partial-success window extends to $k=r+2$, against our advance prediction (12/20, of which 11 are confirmed by an exploratory explicit check; the single success at $k=7$ is not, explicit residual $2.0\times10^{-4}$); for $r=3$ it does not (1/20).
+\par\emph{Noise} ($T+\sigma\|T\|_F E/\|E\|_F$ with $E$ i.i.d.\ Gaussian, $\sigma=10^{-3}$, success at residual $1.5\times10^{-3}$). Success at $k=r,r+1,r+2,2r$ is 40, 39, 23, 0 out of 40 for $r=4$, and 40, 40, 25, 0 out of 40 for $r=6$. The advance prediction of failure at $k=r+2$ was wrong. A noise-free control at the same loose tolerance gives 31/40 and 30/40 at $k=r+2$, so the higher success comes from the looser tolerance, not from the noise. For Gaussian $E$ the noisy tensor almost surely has no exact decomposition of any tested width $k\le2r$ (tensors of rank at most $k$ form a set of dimension at most $k(3n-2)<n^3$), so the exact fixed points of Theorem~\ref{thm:instability} do not exist.
+\par\emph{Ill-conditioned weights} (the columns of $A$ multiplied by factors log-uniform on $[1,100]$; 40 seeds). Success at $k=r$ is 32/40 and 33/40 for $r=4,6$, at $k=r+1$ it is 9/40 (8 confirmed explicitly) and 17/40, and at $k\in\{r+2,2r\}$ it is 0/40. In these robustness runs, the exploratory explicit check confirmed every other flagged success, including all noisy ones at tolerance $1.5\times10^{-3}$.
+
+\par\emph{Raw relaxed runs in detail.} With $w=1/2$ and 40 seeds per cell, full-iterate success for $r=4,6,8$ is 39, 40 and 37 out of 40 at $k=r$, 40/40 at $k=r+1$, and 39, 40 and 40 at $k=r+2$. At $k=r+4$ it is 35, 38 and 40 out of 40. At $k=2r$ it is 35, 29 and 16 out of 40. These counts use the explicit residual; the normal-equation residual also flagged one run at $(r,k)=(4,8)$, whose explicit residual is $1.00008\times10^{-6}$. Every successful run ends at a nondegenerate terminal iterate (Khatri--Rao singular-value ratio $\ge10^{-4}$). Every failure at $k>r$ ended at a nondegenerate iterate with residual between $1.1\times10^{-6}$ and $1.9\times10^{-4}$ (normal-equation residual; the reclassified run above ends at $1.00008\times10^{-6}$). We reran the 35 failed runs at $(r,k)\in\{(6,12),(8,16)\}$ for $10^5$ rounds. Of these, 25 reach $10^{-6}$ (after up to $3.1\times10^4$ rounds), and the other 10 end between $1.2\times10^{-6}$ and $2.0\times10^{-5}$. Our advance prediction of $\ge80\%$ was wrong. In contrast, the 4 failures at $k=r$ stall at residuals between $0.18$ and $0.32$; we did not check whether they are critical points.
+
+\section{Planted ghost columns}
+\label{app:planted}
+We take the unit-normalized true columns for $r=6$, $n=24$, add $10^{-6}$ times a standard Gaussian matrix to each factor, and append $g$ random unit columns in each mode. Because a half-update re-solves one factor, it can nearly cancel the ghost terms, and the initial best half-update residual is about $6\times10^{-6}$. For $g=1$, 4 of 10 runs reach $10^{-10}$ (these runs were stopped there); for $g=2,3$ none do. In the 26 runs that do not reach $10^{-10}$, the residual first falls to between $3.8\times10^{-9}$ and $1.7\times10^{-7}$, in 24 of them within 30 rounds, and then grows, ending between $6.7\times10^{-6}$ and $0.51$.
+
+\section{Experimental details and reproduction}
+\label{app:repro}
+\paragraph{Rates (Section~\ref{sec:exp-relax}).} For 47 runs with $w=1/2$ and $(r,k)\in\{(4,5),(4,6),(4,8),(5,7),(6,8),(6,10)\}$, we fitted the linear rate of $\|\Phi(p_t)-T\|$ by least squares on the logarithm over the window $[10^{-10},10^{-8}]$. We compared it with $\rho(p_\infty)$ from Theorem~\ref{thm:relaxed}, computed at the limit (Figure~\ref{fig:rate}, left). The error $|\rho_{\rm obs}-\rho|$ is at most $3.7\%$ of $\rho$ and at most $0.12$ of $1-\rho$ (median $1.8\times10^{-4}$ of $1-\rho$). The largest observed $\rho$ was $0.998$, at $(4,8)$. We did not measure rates at $(6,12)$ or $(8,16)$.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.72\linewidth]{rate_window.pdf}
+\caption{Left: observed linear convergence rate of raw relaxed ALS ($w=1/2$) against $\rho(p_\infty)$ from Theorem~\ref{thm:relaxed}; 47 runs. Right: $\lambda_{\max}(M^*M|_Q)$ at exact points. It is below 3 at $k=r$ (20 instances; the threshold $2/\lambda_{\max}$ exceeds 1) and equal to 3 at all 57 points with $k>r$ (threshold $2/3$).}
+\label{fig:rate}
+\end{figure}
+\paragraph{TensorLy design (Section~\ref{sec:exp-budget}).} Ten tensors with $n=200$, $r=8$ and i.i.d.\ $\mathcal N(0,1)$ factors; \texttt{parafac} (TensorLy 0.10.0, NumPy 2.5.4 backend) with TensorLy defaults otherwise, its convergence tolerance disabled in the 3000-iteration arms; success at relative error $\le10^{-6}$. At $k=r$, sequential ALS succeeds in 2/10 runs with TensorLy's random initialization and 100 iterations, 4/10 with 3000 iterations, 6/10 with $\mathcal N(0,1)$ initialization and 100 iterations, and 8/10 with both changes. At $k=2r$ the counts are 0, 3, 0 and 6 of 10. Our advance prediction that the initialization alone would not help within 100 iterations was wrong (T1 in Table~\ref{tab:prereg}). TensorLy's \texttt{random} initialization draws i.i.d.\ uniform $[0,1)$ factor entries with unit weights (TensorLy 0.10.0 source); ours draws i.i.d.\ $\mathcal N(0,1)$ factor matrices with unit weights. The parallel-ALS rerun at $n=200$ uses true factors with i.i.d.\ $\mathcal N(0,1/n)$ entries, $\mathcal N(0,1)$ initialization, 300 rounds without early stopping, the normal-equation stopping rule, and an explicit residual at the stopping round.
+\begin{table}[h]
+\centering
+\small
+\caption{Multiplicity $m_{-2}$ of the eigenvalue $-2$ of $Df(N(p))$ at the 322 nondegenerate exact points of Section~\ref{sec:exp-spectra}, against the two lower bounds of Theorem~\ref{thm:instability}: $b_1=r-\dim(P\cap D)$ and $b_2=(3r-1)k-2r^3$. ``$=$'' and ``$>$'' count points with $m_{-2}=\max\{b_1,b_2\}$ and $m_{-2}>\max\{b_1,b_2\}$. No point violates the bound.}
+\label{tab:mult}
+\begin{tabular}{@{}rrrcccrr@{}}
+\toprule
+$r$ & $k$ & points & $m_{-2}$ & $b_1$ & $b_2$ & $=$ & $>$\\
+\midrule
+3 & 4 & 12 & 1 & 1 & -22 & 12 & 0\\
+3 & 5 & 10 & 2--4 & 1--2 & -14 & 9 & 1\\
+3 & 6 & 12 & 3 & 2 & -6 & 0 & 12\\
+3 & 7 & 12 & 2--4 & 2 & 2 & 11 & 1\\
+3 & 8 & 12 & 10 & 2 & 10 & 12 & 0\\
+4 & 5 & 12 & 1 & 1 & -73 & 12 & 0\\
+4 & 6 & 12 & 2--4 & 1--2 & -62 & 10 & 2\\
+4 & 7 & 12 & 3 & 2--3 & -51 & 8 & 4\\
+4 & 8 & 9 & 4 & 3 & -40 & 0 & 9\\
+4 & 9 & 2 & 3 & 3 & -29 & 2 & 0\\
+4 & 12 & 12 & 4--5 & 3 & 4 & 9 & 3\\
+4 & 14 & 12 & 26 & 3 & 26 & 12 & 0\\
+4 & 15 & 12 & 37 & 3 & 37 & 12 & 0\\
+5 & 6 & 12 & 1 & 1 & -166 & 12 & 0\\
+5 & 7 & 12 & 2 & 2 & -152 & 12 & 0\\
+5 & 8 & 12 & 3--5 & 2--3 & -138 & 7 & 5\\
+5 & 9 & 12 & 2--4 & 2--4 & -124 & 7 & 5\\
+5 & 10 & 6 & 5 & 3--4 & -110 & 0 & 6\\
+5 & 11 & 6 & 3--6 & 3--4 & -96 & 2 & 4\\
+5 & 15 & 10 & 4 & 4 & -40 & 10 & 0\\
+5 & 23 & 12 & 72 & 4 & 72 & 12 & 0\\
+5 & 24 & 12 & 86 & 4 & 86 & 12 & 0\\
+6 & 7 & 12 & 1 & 1 & -313 & 12 & 0\\
+6 & 8 & 12 & 2 & 2 & -296 & 12 & 0\\
+6 & 9 & 12 & 3 & 2--3 & -279 & 10 & 2\\
+6 & 10 & 12 & 2--4 & 2--4 & -262 & 9 & 3\\
+6 & 12 & 6 & 6 & 4--5 & -228 & 0 & 6\\
+6 & 13 & 6 & 7 & 5 & -211 & 0 & 6\\
+6 & 18 & 3 & 5 & 5 & -126 & 3 & 0\\
+6 & 34 & 12 & 146 & 5 & 146 & 12 & 0\\
+6 & 35 & 12 & 163 & 5 & 163 & 12 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Implementation.} Least-squares updates solve $G s=m$ with $G=K^\top K$ formed as a Hadamard product of factor Gram matrices. An eigendecomposition is truncated at relative eigenvalue $10^{-12}$, which yields minimum-norm solutions at rank-deficient points. Parallel ALS normalizes every updated column to unit norm. We do not run the unnormalized iteration: in exact arithmetic it has the same half-update residuals, but the eigenvalue $-2$ on joint scalings (Theorem~\ref{thm:quotient}) amplifies any mismatch between the scales of the initialization and of $T$; from our initialization, some column norm left $[10^{-8},10^8]$ by round 3 in all 60 runs we tried ($n=24$, $k=r+1$, $r\in\{4,6,8\}$, seeds 0--19; \texttt{unnorm\_drift.py}), and iterating further overflows. The relative cutoff $10^{-12}$ on the eigenvalues of $K^\top K$ discards singular values of $K$ below $10^{-6}$ times the largest, whereas the SVD solves of Section~\ref{sec:exp-valid} discard those below $10^{-12}$ times the largest; Khatri--Rao singular-value ratios in this range occur near the degenerate points of Section~\ref{sec:exp-ghost}. In the main runs, residuals of half-updates are computed from the normal equations as $\|T\|^2-2\langle S,M\rangle+\langle S^\top S,G\rangle$, clipped at zero. Its rounding error scales with the sizes of the three terms, which can far exceed $\|T\|^2$ when the solve $S$ is large near degenerate points; for well-scaled problems it is accurate to about $10^{-8}$ relative, but it produced false successes (one at $n=200$, three at $n=48$, $(r,k)=(4,6)$, and three in the robustness runs, the last three with explicit residuals from $1.8\times10^{-4}$ to $7.5\times10^{-4}$; two further runs, in the relaxed experiments, have explicit residual just above the tolerance, $1.00003\times10^{-6}$ and $1.00008\times10^{-6}$). We therefore reran the $n=24$ settings with explicitly computed residuals (Section~\ref{sec:exp-valid}), and in an exploratory check (\texttt{explicit\_check.py}) recomputed explicitly the residual of every flagged half-update of the $n=48$ runs of Table~\ref{tab:sweep} (parallel and sequential) and of the $n=12$ runs of Section~\ref{sec:exp-spectra}; all were confirmed except the three above. The robustness runs (Appendix~\ref{app:robust}) and the random-initialization runs of $\hat f_{1/2}$ (Section~\ref{sec:exp-relax}) were checked in the same way (\texttt{explicit\_check2.py}); the unconfirmed cases are stated where the counts appear. Of the 514 full-iterate successes of raw relaxed ALS with $w=1/2$ (Section~\ref{sec:exp-relax}), 513 are confirmed by the explicit residual of $\Phi(p_t)$ and one, at $(r,k)=(4,8)$, has explicit residual $1.00008\times10^{-6}$ (\texttt{explicit\_check3.py}). In the validation reruns of parallel ALS at $n=24$, $k=r+1$ (60 runs), the normal-equation residual, tracked every round, fell below $10^{-6}$ in 40 runs; the explicit residual, evaluated only at rounds 1--10 and every tenth round, confirmed 36 of them, so part of the difference may be sampling (Section~\ref{sec:exp-ghost}). The ``2r.'' entries of Table~\ref{tab:sweep} use the explicit residual of the mode-1 half-update at round two. Residuals of full iterates are computed by explicit reconstruction, except for the raw relaxed runs (Table~\ref{tab:criteria}). Degeneracy is measured by the smallest ratio $\sigma_{\min}/\sigma_{\max}$ over the three Khatri--Rao matrices.
+
+\begin{table}[h]
+\centering
+\caption{Success criterion behind each reported count. H: best of the three half-updates; W: full iterate. ``Normal eq.'': residual from the normal equations; every flagged success of these runs was rechecked with the explicit residual (exploratory), with the exceptions stated in the text. The early-stopping rule of Section~\ref{sec:exp-setup} applies only to Table~\ref{tab:sweep}, the sequential runs and the robustness runs; sequential ALS uses the residual of its last (mode-3) update. All other runs stop only at success or at the budget.}
+\label{tab:criteria}
+\footnotesize
+\begin{tabular}{@{}p{0.35\linewidth}p{0.42\linewidth}p{0.17\linewidth}@{}}
+\toprule
+Counts & criterion and residual & checked\\
+\midrule
+Table~\ref{tab:sweep}, robustness, $n=12$, $n=200$, $\hat f_{1/2}$ & H, normal eq., $10^{-6}$ ($1.5\times10^{-3}$ with noise) & every round\\
+``2r.'' entries, two-round fits & mode-1 half-update at round 2, explicit, $10^{-8}$ & round 2\\
+Table~\ref{tab:budget}, Section~\ref{sec:exp-ghost} & H, explicit, $10^{-6}$ & every round\\
+Table~\ref{tab:valid}, Figure~\ref{fig:sweep} & H and W (optimal weights), explicit, $10^{-6}$ & rounds 1--10, every 10th\\
+Raw relaxed (Section~\ref{sec:exp-relax}) & W unweighted ($\Phi(p_t)$), normal eq., $10^{-6}$ & every round\\
+$k=r^2$ full iterate (Section~\ref{sec:exp-budget}) & W (optimal weights), explicit, $10^{-6}$ & every round\\
+Window tests (Section~\ref{sec:exp-relax}) & H, explicit, decay or growth (below) & every 25 rounds\\
+\bottomrule
+\end{tabular}
+\end{table}
+\paragraph{Exact points for the spectra.} The 322 points with $r<k<r^2$ come from sequential ALS at $n=24$, $r\in\{3,4,5,6\}$, $k\in\{r+1,r+2,r+3,r+4,2r,2r+1,3r,r^2-2,r^2-1\}\cap(r,r^2)$ and 12 seeds per width (372 runs, of which 50 did not reach a mode-1 half-update residual of $10^{-7}$, checked every 10 rounds, within 3000 rounds); each of the other 322 limits was refined by undamped Gauss--Newton in core coordinates (least squares with relative cutoff $10^{-10}$, at most 50 steps) to relative residual at most $5.7\times10^{-15}$, and all 322 have smallest Khatri--Rao singular-value ratio at least $1.9\times10^{-4}$. No point was discarded after refinement. The 40 points with $k=r$ are the true decompositions of 10 tensors per $r$ at $n=24$. An eigenvalue of $L_Q$ is counted as $-2$ if it lies within $10^{-6}$ of $-2$, and $\lambda_{\max}=3$ means agreement within $10^{-8}$. Other eigenvalues in $(-2,-1)$ occur at some points, so the multiplicity count depends on this tolerance.
+\paragraph{Finite-difference check.} The 29 points have $n=8$ and $(r,k)\in\{(3,3),(3,4),(3,5),(3,6),(4,4),(4,5),(4,6),(4,8),(5,6),(5,7)\}$; they are limits of raw relaxed ALS ($w=1/2$) iterated to residual $10^{-14}$ (one of 30 attempts did not converge). For an orthonormal basis $\{d_c\}$ of $T_q\Sigma$ we form $(f(N(q+hd_c))-f(N(q-hd_c)))/(2h)$ with $h=10^{-6}$, project onto the basis, and compare the eigenvalues of the resulting matrix with $1-\spec(M^*M|_Q)$; eigenvalues within $10^{-4}$ of $-2$ are counted for the multiplicity and compared with the number of eigenvalues of $M^*M|_Q$ within $10^{-8}$ of $3$ (script \texttt{prover2/fd\_check.py}). The looser tolerance allows for finite-difference error; the observed eigenvalue error is at most $2.2\times10^{-8}$, and the multiplicity of $-2$ agrees with $\dim(S_1\cap S_2\cap S_3)-k$ at all 29 points.
+\paragraph{Spectral quantities.} At a limit $p_\infty$ we project the factors onto the true factor ranges (core coordinates). This loses nothing. The off-core part of $S_1$ consists of tensors whose mode-1 fibers lie in $(\Ran A)^\perp$, while $S_2$, $S_3$ and $P$ have mode-1 fibers in $\Ran A$; so for $h$ in the off-core part of $S_1$, $(h,0,0)\in Q$ and $M^*M(h,0,0)=(\Pi_1h,\Pi_2h,\Pi_3h)=(h,0,0)$, and similarly in the other modes (see also the ambient-versus-core lemma in Appendix~\ref{app:proofs2}). The off-core parts therefore contribute only the eigenvalue $1$ to $M^*M|_Q$ (eigenvalue $0$ of $L_Q$) and are orthogonal to the core part, so all other eigenvalues, in particular $-2$ and $\lambda_{\max}$, are computed exactly in the core. Since the diagonal blocks of $M^*M$ act as the identity, the trace of $M^*M$ on the core part of $Q$ equals its dimension, so its largest eigenvalue is at least $1$ whenever that part is nonzero. We form orthonormal bases of $S_i$ and of $P$, compute $Q_i=S_i\ominus P$, and obtain $M^*M|_Q$ as the Gram matrix of the concatenated bases. The second-order obstruction is $\max\|\Pi_{(\Ran\cJ)^\perp}D^2\Phi[h,h']\|/\|D^2\Phi[h,h']\|$ over pairs of an orthonormal basis of $\ker\cJ$; pairs with $\|D^2\Phi[h,h']\|\le10^{-12}$ are skipped.
+\paragraph{Clean fibers at reached limits (Section~\ref{sec:exp-relax}).} At 56 limits of raw relaxed ALS ($r\in\{4,5\}$, $k\in\{r+1,r+2,2r\}$, 10 seeds each; 56 of 60 runs converged) the second-order obstruction $\Pi_{(\Ran\cJ)^\perp}D^2\Phi[h,h']$, $h,h'\in\ker\cJ$, vanished to within $5.1\times10^{-10}$ relative. This necessary condition for a clean fiber holds, in contrast to Proposition~\ref{prop:nonmb}; it is not vacuous, since $\rank\cJ<r^3$ in core coordinates at all 56 limits.
+\paragraph{Coherence.} The sufficient condition of Theorem~\ref{thm:exactwidth} holds for none of the Gaussian tensors at $n=24$ that we checked (40 each for $r=4$ and $r=8$): the median of $\max\{\mu_A,\mu_B,\mu_C\}$ is $0.46$ and $0.49$, against thresholds $0.18$ and $0.12$.
+\paragraph{Local window tests.} Each factor matrix is perturbed by $10^{-6}G/\sqrt{nk}$ with $G$ a standard Gaussian $n\times k$ matrix (Frobenius norm about $10^{-6}$) and is followed by renormalization. We then run 3000 iterations and evaluate the explicitly computed best half-update residual every 25 iterations. ``Stable'' means that its final value is below $10^{-3}$ times its first value, the value after the first iteration. ``Unstable'' means that it exceeds $10^{-2}$ at some check or that its final value exceeds its first value. Because the fixed points are not isolated for $k>r$, the test measures the residual, not the distance to the original point. By Lemma~\ref{lem:halfres}, the half-update residual is of second order along the $-2$ directions, so this test underweights exactly those directions; the growth it detected at $w=0.7$ arises nonetheless.
+
+\paragraph{Further settings.} All runs below use $n=24$, true factors with i.i.d.\ $\mathcal N(0,1/n)$ entries and initial factors with i.i.d.\ $\mathcal N(0,1)$ entries; $\hat f_w$ is started from the normalized initialization. \emph{Validation runs (Section~\ref{sec:exp-valid}).} SVD solves and evaluation half-updates use least squares with relative singular-value cutoff $10^{-12}$. The full-iterate criterion, for every method including raw relaxed ALS, normalizes the columns of the current iterate and computes the weights by least squares (same cutoff); for every method the half-update criterion takes the best of the three parallel half-updates from the current iterate. \emph{Exact limits (Section~\ref{sec:exp-relax}).} Limits are obtained by raw relaxed ALS with $w=1/2$, stopped when the explicit relative residual falls below $10^{-13}$ (at most 20{,}000 iterations). Window tests use $r\in\{4,6\}$, $k\in\{r,r+1,r+2,2r\}$ and 10 seeds each; 57 of the 60 runs with $k>r$ converged. Clean-fiber tests use $r\in\{4,5\}$, $k\in\{r+1,r+2,2r\}$ and 10 seeds each; 56 of 60 converged. Ranks of $\cJ$ count singular values above $10^{-9}$ times the largest. \emph{Rates.} Six pairs $(r,k)\in\{(4,5),(4,6),(4,8),(5,7),(6,8),(6,10)\}$ with 8 seeds each; 47 of 48 runs reached explicit relative residual $10^{-11}$ within 20{,}000 iterations, and the observed rate is the slope of a log-linear fit of the relative residual over the iterations at which it lies in $[10^{-10},10^{-8}]$; $\rho$ is evaluated at the final iterate. \emph{Random initialization of $\hat f_{1/2}$.} $r\in\{4,6\}$, 40 seeds, at most 5000 iterations, best half-update criterion with the normal-equation residual.
+\paragraph{Code.} The supplementary archive contains every script, every raw result file (JSON lines), the nine prediction files with their hashes, and the scoring scripts. \texttt{python3 reproduce.py} recomputes every number and table in the paper from the raw results in about a minute. \texttt{python3 reproduce.py --rerun} reruns all experiments.
