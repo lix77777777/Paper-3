@@ -1,0 +1,551 @@
+\RequirePackage{xr-hyper}
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+\usepackage{amsmath,amsfonts,amssymb,graphicx,booktabs,array,xcolor}
+\usepackage[capitalise,noabbrev,nameinlink]{cleveref}
+
+\theoremstyle{thmstyleone}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{thmstyletwo}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{remark}{Remark}{Remarks}
+\numberwithin{equation}{section}
+% Keep the XeTeX driver's remote-link page fallback local to each link.
+\makeatletter
+\let\alsRemoteLink\hyper@linkfile
+\def\hyper@linkfile#1#2#3{\begingroup\alsRemoteLink{#1}{#2}{#3}\endgroup}
+\makeatother
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\blockGram}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\relaxOp}{\mathcal{R}}
+\newcommand{\lmax}{\lambda_{\max}}
+\newcommand{\lmin}{\lambda_{\min}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Ran}{Ran}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Fix}{Fix}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\externaldocument[][nocite]{article}
+\hypersetup{pdfauthor={Xiang Li},pdftitle={Supplementary Information - Overparameterization Can Destabilize Parallel Alternating Least Squares},hidelinks,bookmarksdepth=2}
+\begin{document}
+\title{Supplementary Information for Overparameterization Can Destabilize Parallel Alternating Least Squares}
+\author*[1]{\fnm{Xiang} \sur{Li}}\email{kkwanan77@gmail.com}
+\affil*[1]{\orgname{Hanyang University ERICA}, \orgaddress{\street{55 Hanyangdaehak-ro, Sangnok-gu}, \city{Ansan}, \state{Gyeonggi-do}, \country{South Korea}}}
+
+\maketitle
+\noindent Online Resource~1. Sections~S1--S3 give proofs and exact certificates. Section~S4 describes the experiments and advance predictions. Unprefixed section and result numbers refer to the article. Notation follows \cref{sec:prelim}.
+
+\section{Half-update residuals and the core manifold}
+\label{app:proofs-prelim}
+Throughout the supplementary proofs, quotient statements use independent \emph{positive} column scalings; permutations and sign changes are discrete and do not affect the local arguments.
+
+\subsection{Proof of \texorpdfstring{\cref{lem:halfres}}{the half-update lemma}}\label{sm:pf-half}
+\begin{proof}
+Write $K=K_X(p)$ and $K'=K_X(p+\sigma\delta p)=K+\sigma\dot K+O(\sigma^2)$. In mode-$1$ unfolding the half-update reconstructs $T_{(1)}\Pi_{\Ran K'}$, so its residual is $T_{(1)}(I-\Pi_{\Ran K'})$. Since $T_{(1)}=XK^\top$ and $K'^\top(I-\Pi_{\Ran K'})=0$,
+\[
+T_{(1)}(I-\Pi_{\Ran K'})=X(K-K')^\top(I-\Pi_{\Ran K'})=-\sigma X\dot K^\top(I-\Pi_{\Ran K})+O(\sigma^2).
+\]
+Here $X\dot K^\top$ is the unfolding of $e_2+e_3$, and right multiplication by $I-\Pi_{\Ran K}$ is $I-\Pi_1$. Since $e_1\in S_1$, the residual is $-\sigma(I-\Pi_1)Me+O(\sigma^2)$. The full reconstruction minus the target is $\sigma\cJ\delta p+O(\sigma^2)=\sigma Me+O(\sigma^2)$. Finally $\sum_i\|(I-\Pi_i)Me\|^2=3\|Me\|^2-\sum_i\|\Pi_iMe\|^2=3\|Me\|^2-\|M^*Me\|^2$ and $\|Me\|^2=\langle e,M^*Me\rangle$; substitute $M^*Me=\lambda e$.
+\end{proof}
+
+\subsection{The core manifold and a conditional global statement}
+
+\begin{remark}[trapped sets inside the core manifold]\label{sm:rem-core}
+Let $n>r$ and let $\Sigma_c\subset\Sigma$ be the set of unit-column parameters whose columns lie in $\Ran A$, $\Ran B$, and $\Ran C$, respectively. The first-mode update \eqref{eq:g} has columns in $\Ran T_{(1)}=\Ran A$, and the other modes satisfy the corresponding inclusions. Thus $f$ maps its domain into $\Sigma_c$ and every iterate after the first lies in $\Sigma_c$. A normalized nondegenerate exact point $q$ lies in $\Sigma_c$ by \cref{lem:elem}. Since $f$ maps a neighborhood of $q$ into $\Sigma_c$, every eigenvector of $Df(q)$ for a nonzero eigenvalue lies in $T_q\Sigma_c$, and the restriction of $Df(q)$ to $T_q\Sigma_c$ is diagonalizable with at least $m_{-2}$ eigenvalues equal to $-2$. \Cref{lem:cone} applied to $f|_{\Sigma_c}$ shows that the trapped set within $\Sigma_c$ lies in a Lipschitz graph of codimension at least $m_{-2}$ in $\Sigma_c$.
+\end{remark}
+
+\begin{proposition}[the normalized map is not a local diffeomorphism]\label{sm:prop-core}
+For $n>r$, $f$ has image in the manifold $\Sigma_c$ of dimension $3k(r-1)<\dim\Sigma$. Even for $n=r$, a nondegenerate exact point with $k>r$ can have a singular normalized Jacobian.
+\end{proposition}
+
+\begin{proof}
+The first claim is Remark~\ref{sm:rem-core}. For the second, take $n=r=3$, $k=4$, $T=\sum_{i=1}^3\mathbf e_i^{\otimes3}$, the $(2,3)$ block of \cref{prop:exist} in coordinates $1,2$, and $x_4=y_4=z_4=\mathbf e_3$. The tensor $h=\mathbf e_1\otimes \mathbf e_3\otimes \mathbf e_3$ lies in $S_1$ and is orthogonal to $P$, $S_2$, and $S_3$: for the first three columns by their support in $\Span\{\mathbf e_1,\mathbf e_2\}$, for the fourth because $\langle \mathbf e_1,\mathbf e_3\rangle=0$. Therefore $(h,0,0)\in Q$ is nonzero and $L_Q(h,0,0)=-(\Pi_1\cdot0,\Pi_2h,\Pi_3h)=0$.
+\end{proof}
+
+\begin{theorem}[conditional global statement]\label{sm:thm-conditional}
+Let $\mathcal U$ be a forward-invariant open subset of $\Sigma$, or of $\Sigma_c$, on which $f$ is $C^1$, and let $\mathcal F$ be the set of its fixed points arising from nondegenerate exact decompositions with $k>r$. Assume that preimages under $f$ of null sets are null. Then the set of $z\in\mathcal U$ for which $\lim_tf^t(z)$ exists and lies in $\mathcal F$ is null. The assumption holds if $\det Df\ne0$ almost everywhere in local coordinates.
+\end{theorem}
+
+\begin{proof}
+For each $q\in\mathcal F$ choose a neighborhood $U_q$ from \cref{thm:instability} (from Remark~\ref{sm:rem-core} on $\Sigma_c$) and an open $V_q\ni q$ with closure in $U_q$. By second countability, countably many $V_{q_j}$ cover $\mathcal F$. If $f^t(z)\to q\in V_{q_j}$, all late iterates lie in $U_{q_j}$, so $f^{t_0}(z)\in \mathcal K_{U_{q_j}}$ for some $t_0$. The basin lies in $\bigcup_j\bigcup_tf^{-t}(\mathcal K_{U_{q_j}})$, a countable union of null sets under the assumption. If $\det Df\ne0$ almost everywhere, discard the null critical set; the remainder is covered by countably many open sets on which $f$ is a $C^1$ diffeomorphism with locally Lipschitz inverse, and these inverses preserve null sets.
+\end{proof}
+
+At an exact point, nonsingularity of the derivative of $f$ restricted to $\Sigma_c$ is equivalent to $1\notin\spec(M^*M|_{Q_c})$, where $Q_c$ is the part of $Q$ tangent to $\Sigma_c$. The singular point in \cref{sm:prop-core} leaves almost-everywhere nonsingularity open. For a fixed tensor, let $\mu_1$ be the law of the first normalized iterate from an ambient random start. Under the theorem's hypotheses on the core, $\mu_1$ assigns the basin in $\mathcal U$ probability zero if its restriction to $\mathcal U$ is absolutely continuous with respect to core volume.
+
+%=====================================================================
+\section{Proofs for \texorpdfstring{\cref{sec:regimes}}{Section 4}}
+\label{app:proofs-regimes}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:exactwidth}}{the exact-width theorem}}\label{sm:pf-width}
+
+\paragraph{Uniqueness and the intersection}
+Let $(X,Y,Z)$ be an exact width-$r$ decomposition. Each factor has rank $r$ since the corresponding unfolding of $T$ has rank $r$, and equality of row spaces in $X(Y\odot Z)^\top=A(B\odot C)^\top$ gives $\Span\{y_j\otimes z_j\}=\Span\{b_i\otimes c_i\}$. In the coordinates of $B,C$ the right-hand side consists of diagonal matrices, and a nonzero rank-one diagonal matrix has exactly one nonzero entry, so each pair $(y_j,z_j)$ is parallel to some $(b_i,c_i)$; independence of the Khatri--Rao columns makes this a permutation, and exactness determines $x_j$. Hence it suffices to work at the true decomposition. Suppose $\sum_iu_i\otimes b_i\otimes c_i=\sum_ia_i\otimes v_i\otimes c_i$. Contracting the third mode with the dual vector to $c_i$ gives $u_i\otimes b_i=a_i\otimes v_i$, so $u_i=\alpha_ia_i$ and $v_i=\alpha_ib_i$. Thus $S_1\cap S_2=P=P_\star$, and $P\subseteq S_3$ gives $S_1\cap S_2\cap S_3=P$.
+
+\paragraph{The kernel of $M$}
+Suppose $e_1+e_2+e_3=0$. Projecting the first mode onto $(\Ran A)^\perp$ annihilates $e_2,e_3$, so the columns $u_i$ in $e_1$ lie in $\Ran A$; similarly in the other modes. In the coordinates of $A,B,C$, $e_1=\sum_i\dot X_{:i}\otimes \mathbf e_i\otimes \mathbf e_i$, $e_2=\sum_i\mathbf e_i\otimes \dot Y_{:i}\otimes \mathbf e_i$, $e_3=\sum_i\mathbf e_i\otimes \mathbf e_i\otimes \dot Z_{:i}$. For $j\ne i$ the coordinate $(j,i,i)$ occurs only in $e_1$, so $\dot X_{ji}=0$, and similarly for $\dot Y,\dot Z$; on $(i,i,i)$ the equation is $\dot X_{ii}+\dot Y_{ii}+\dot Z_{ii}=0$. This gives the kernel formula, $\dim\ker M=2r$, and injectivity of $M$ on $Q$.
+
+\paragraph{Spectral consequences}
+$M^*M$ preserves $V$, hence $Q=V^\perp$. Injectivity on $Q$ gives $\lmin(M^*M|_Q)>0$, and $Q\ne\{0\}$ for $n\ge2$. The eigenvalue $3$ of $M^*M$ occurs exactly on $(h,h,h)$ with $h\in S_1\cap S_2\cap S_3=P$, which lies in $V$, so $\lmax<3$. By \cref{thm:quotient}, $Df(N(p))$ is similar to $I-M^*M|_Q$, with eigenvalues in $(-1,1)$ if and only if $\lmax<2$. A $C^1$ map whose derivative at a fixed point has spectral radius $\rho<1$ is, for every $\eta\in(\rho,1)$, a contraction with factor $\eta$ in a suitable norm on a small neighborhood; this gives local linear convergence. If $\lmax>2$, \cref{lem:cone} gives instability.
+
+\paragraph{Orthogonal factors}
+If the columns of each of $A,B,C$ are orthogonal, terms from different components in an inner product between $Q_1$ and $Q_2$, where $Q_i=S_i\ominus P$, vanish by orthogonality in mode three. For the same component $i$, orthogonality to its fitted term forces the first-mode variation in $Q_1$ to be perpendicular to $a_i$. Hence this contribution also vanishes, including for $r=1$. By symmetry $Q_i\perp Q_j$ for $i\ne j$, so $M^*M|_Q=I$, $L_Q=0$, and $Df(N(p))=0$. Since $f$ is real-analytic near the fixed point, Taylor's theorem gives $\|z_{t+1}-z_*\|\le c_0\|z_t-z_*\|^2$ in local coordinates.
+
+The remaining assertion of \cref{thm:exactwidth} is the sufficient coherence bound. We obtain it by estimating the angles between the three scaling-free subspaces.
+
+\begin{proposition}[angle criterion]\label{sm:prop-angle}
+Let $Q_i=S_i\ominus P$, $c_{ij}=\sup\{|\langle u,v\rangle|:u\in Q_i,\ v\in Q_j,\ \|u\|=\|v\|=1\}$ (zero if a space is trivial), and let $C_*$ be the symmetric $3\times3$ matrix with zero diagonal and off-diagonal entries $c_{ij}$. Then $\rho(Df(N(p)))\le\rho(C_*)$. In particular, $\rho(C_*)<1$, or the simpler $\max_{i<j}c_{ij}<\frac12$, implies local linear convergence.
+\end{proposition}
+
+\begin{proof}
+For $e\in Q$, $|\langle e,L_Qe\rangle|=|\sum_{i\ne j}\langle e_i,e_j\rangle|\le\sum_{i\ne j}c_{ij}\|e_i\|\|e_j\|\le\rho(C_*)\sum_i\|e_i\|^2$, and $L_Q$ is self-adjoint.
+\end{proof}
+
+\begin{proposition}[coherence condition]\label{sm:prop-coherence}
+Let $k=r\ge2$, normalize the true columns to unit length, $T=\sum_i\omega_ia_i\otimes b_i\otimes c_i$ with $\omega_i>0$, and put $m=r-1$. If all three coherences $\mu_A,\mu_B,\mu_C$ are at most $\mu$ with $m\mu^2<1$, then $\rho(Df(N(p)))\le2b_r(\mu)$ with
+\[
+b_r(\mu)=\frac{\mu(1+m\mu)+m\mu^4\min\{m,1+m\mu\}}{1-m\mu^2}.
+\]
+In particular $\max\{\mu_A,\mu_B,\mu_C\}\le(10(r-1))^{-1/2}$ implies $\lmax<2$.
+\end{proposition}
+
+\begin{proof}
+The spaces $S_i,P,Q_i$ depend only on the column directions, not on the weights. We bound $c_{12}$; the other entries follow by permuting modes. Write $e=\sum_iu_i\otimes b_i\otimes c_i\in Q_1$, $f=\sum_ja_j\otimes v_j\otimes c_j\in Q_2$, $\dot X=[u_i]$, $\dot Y=[v_i]$, and $G_A=A^\top A$, etc. By Gershgorin, $\|A\|_2^2\le h_A:=1+m\mu_A$ and $\|e\|^2=\operatorname{tr}(\dot X(G_B\circ G_C)\dot X^\top)\ge\ell_{BC}\|\dot X\|_F^2$ with $\ell_{BC}=1-m\mu_B\mu_C$; similarly $\|f\|^2\ge\ell_{AC}\|\dot Y\|_F^2$. Let $\alpha_i=\langle u_i,a_i\rangle$. Since $e\perp P$, $\alpha_i=-\sum_{j\ne i}\langle u_j,a_i\rangle\langle b_j,b_i\rangle\langle c_j,c_i\rangle$, which gives both $\|\alpha\|\le m\mu_B\mu_C\|\dot X\|_F$ and, by Cauchy--Schwarz, $\|\alpha\|^2\le m\mu_B^2\mu_C^2\|A^\top \dot X\|_F^2\le mh_A\mu_B^2\mu_C^2\|\dot X\|_F^2$; so $\|\alpha\|\le\theta_A\|\dot X\|_F$ with $\theta_A=\mu_B\mu_C\min\{m,\sqrt{mh_A}\}$. Likewise for $\beta_i=\langle b_i,v_i\rangle$. In $\langle e,f\rangle=\sum_{i,j}\langle u_i,a_j\rangle\langle b_i,v_j\rangle\langle c_i,c_j\rangle$ the diagonal part is at most $\theta_A\theta_B\|\dot X\|_F\|\dot Y\|_F$ and the off-diagonal part at most $\mu_C\|\dot X^\top A\|_F\|B^\top \dot Y\|_F\le\mu_C\sqrt{h_Ah_B}\|\dot X\|_F\|\dot Y\|_F$. Dividing by the lower bounds for $\|e\|\|f\|$ gives $c_{12}\le(\mu_C\sqrt{h_Ah_B}+\theta_A\theta_B)/\sqrt{\ell_{BC}\ell_{AC}}\le b_r(\mu)$ under the uniform bound, hence $\rho(C_*)\le2b_r(\mu)$ by \cref{sm:prop-angle}. Using $b_r(\mu)\le(\mu(1+m\mu)+m^2\mu^4)/(1-m\mu^2)$, the condition $2b_r(\mu)<1$ follows from $2\mu+3m\mu^2+2m^2\mu^4<1$, and for $\mu\le(10m)^{-1/2}$ the left side is at most $2/\sqrt{10}+3/10+2/100<1$.
+\end{proof}
+
+For the Gaussian tensors at $n=24$ that we checked ($40$ each for $r=4$ and $r=8$), the median of $\max\{\mu_A,\mu_B,\mu_C\}$ is $0.46$ and $0.49$, against thresholds $0.18$ and $0.12$, while $\lmax<2$ held in every instance we checked with $n\ge24$ (\cref{sec:exp-exact}).
+
+\subsection{Proof of \texorpdfstring{\cref{prop:exist}}{the existence proposition}}\label{sm:pf-exist}
+\begin{proof}
+Call $(r,k)$ \emph{admissible} if $\mathcal I_r=\sum_{i=1}^r\mathbf e_i^{\otimes3}\in\R^{r\times r\times r}$ has a nondegenerate exact width-$k$ decomposition.
+
+(i) \emph{Transfer.} If $(X_c,Y_c,Z_c)$ is a nondegenerate exact decomposition of $\mathcal I_r$, then $(AX_c,BY_c,CZ_c)$ is exact for $T$, and $(BY_c)\odot(CZ_c)=(B\otimes C)(Y_c\odot Z_c)$ has full column rank because $B\otimes C$ is injective; the other modes are identical.
+
+(ii) \emph{Block sums.} Place decompositions of $\mathcal I_{r_1}$ and $\mathcal I_{r_2}$ in the coordinates $1,\dots,r_1$ and $r_1+1,\dots,r_1+r_2$. The sum is exact for $\mathcal I_{r_1+r_2}$, and the Khatri--Rao columns of the two blocks are supported on disjoint sets of index pairs, so the ranks add.
+
+(iii) \emph{Base cases.} $(r,r)$ is admissible via $(I_r,I_r,I_r)$. For $(2,3)$ take $x_j=d_jv_j$, $y_j=z_j=v_j$ with $v_j=\mathbf e_1+\zeta_j\mathbf e_2$, $\zeta=(1,2,\frac12)$, $d=(-2,\frac13,\frac83)$. The moment identities $\sum_jd_j=1$, $\sum_jd_j\zeta_j=\sum_jd_j\zeta_j^2=0$, $\sum_jd_j\zeta_j^3=1$ give exactness, and the vectors $v_j\otimes v_j$ are independent because their coordinates in the symmetric square are proportional to $(1,\zeta_j,\zeta_j^2)$ (Vandermonde with distinct nodes), so every Khatri--Rao matrix has rank $3$. For $(r,r^2)$, choose integer $Y,Z\in\mathbb Z^{r\times r^2}$ with $K_X=Y\odot Z$ invertible and put $X=(\mathcal I_r)_{(1)}K_X^{-\top}$, so that $\Phi(X,Y,Z)=\mathcal I_r$ exactly with rational $X$. The script \texttt{certificates.py} finds such $Y,Z$ for every $2\le r\le10$ and computes the ranks of $K_X$, $K_Y=X\odot Z$, and $K_Z=X\odot Y$ modulo the prime $\ell=2^{61}-1$; all equal $r^2$. Since the denominators are prime to $\ell$ and the rank modulo $\ell$ is at most the rank over $\mathbb Q$, all three have full rank.
+
+For the consequence, write $k=r+m$ with $0\le m\le2\lfloor r/2\rfloor$ and combine $\lfloor r/2\rfloor$ blocks with $r_i=2$ and widths in $\{2,3,4\}$ summing to $2\lfloor r/2\rfloor+m$ (width $4$ is the certified case $(2,4)$) with singletons $(1,1)$.
+\end{proof}
+
+\subsection{Certificates for \texorpdfstring{\cref{prop:r2}}{the width-r squared proposition}}\label{sm:pf-cert}
+Let $G_Y=(X_0^\top X_0)\circ(Z_0^\top Z_0)=K_Y^\top K_Y$ and $G_Z=(X_0^\top X_0)\circ(Y_0^\top Y_0)$.\\
+By Cramer's rule every column of $\hat Y\odot\hat Z$ is $(\det G_Y\det G_Z)^{-1}$ times a polynomial vector, so
+\[
+\pi=\det(G_Y)\det(G_Z)\det(B^\top B)\det(C^\top C)\det\bigl((\det G_Y\,\hat Y)\odot(\det G_Z\,\hat Z)\bigr)
+\]
+is a polynomial in the entries of $(A,B,C,X_0,Y_0,Z_0)$. Where $\pi\ne0$, the round-one $Y$ and $Z$ updates are defined, $B\otimes C$ is injective, and $\hat Y\odot\hat Z$ is invertible, so the conclusion holds for the unnormalized iteration (the round-two $X$ half-update uses only $Y_1,Z_1$). The normalized iteration uses $N(X_1),N(Y_1),N(Z_1)$, which have the same half-update residual; it also needs $\det G_X\ne0$ and nonzero columns of $X_1=A\hat X$, with $\hat X$ defined like $\hat Y$. This holds where $\pi'=\pi\,\det(A^\top A)\det(G_X)\prod_j\|(\det G_X\,\hat X)_{:j}\|^2$ is nonzero; the columns of $Y_1,Z_1$ are nonzero because $\hat Y\odot\hat Z$ is invertible.
+
+The script \texttt{certificates.py} checks the required determinants at integer points with $n=r$ for every $2\le r\le10$, in exact arithmetic modulo $\ell=2^{61}-1$. It also finds a nonzero entry modulo $\ell$ in each column of $\hat X$. These entries certify positive squared column norms over $\mathbb Q$, as used in $\pi'$. For a candidate seed $s$, the driver initializes the Python \texttt{random} generator with $1000r+s$ and draws the entries of $A,B,C,X_0,Y_0,Z_0$ in that order, row by row, using \texttt{randint(-4,4)}. It tries $s=0,1,\dots$ and reports the first passing seed ($1$ for $r=3$, $0$ otherwise). The separate existence check in \cref{sm:pf-exist} uses seed $7000r+s$ and draws $Y,Z$ with \texttt{randint(-3,3)}. Both sets of witnesses can be regenerated with \texttt{python3 certificates.py 10} in the code directory of Online Resource~2. A rational number with nonzero reduction modulo $\ell$ is nonzero, and the reductions are well defined because the inverted matrices are invertible modulo $\ell$. For $r\le3$ the script also evaluates $\det(\hat Y\odot\hat Z)$ in exact rational arithmetic and checks that it reduces to the same residue. Independently, \texttt{witness\_r2.py} evaluates $\det(\hat Y\odot\hat Z)$ in exact rational arithmetic at rational points with $(r,n)\in\{(2,3),(3,4),(4,5)\}$. Padding a witness with zero rows leaves all Gram matrices and $\hat Y,\hat Z$ unchanged.
+
+\paragraph{A rational witness for $r=2$, $n=3$, $k=4$}
+With
+\[
+A=\begin{pmatrix}-8&-\frac73\\-\frac43&-\frac15\\-\frac35&-\frac85\end{pmatrix},\quad
+B=\begin{pmatrix}-1&\frac35\\\frac25&1\\-1&-3\end{pmatrix},\quad
+C=\begin{pmatrix}\frac53&\frac34\\\frac72&4\\-1&-\frac92\end{pmatrix},
+\]
+\begin{align*}
+X_0&=\begin{pmatrix}\frac12&-1&\frac73&\frac75\\-1&\frac45&\frac25&\frac23\\\frac52&\frac34&\frac72&2\end{pmatrix},\\
+Y_0&=\begin{pmatrix}\frac65&\frac73&\frac54&\frac25\\2&3&\frac12&-\frac14\\0&\frac75&\frac75&\frac94\end{pmatrix},\\
+Z_0&=\begin{pmatrix}0&\frac65&\frac25&-\frac73\\-\frac92&-6&9&-\frac15\\-2&\frac72&-\frac12&-3\end{pmatrix},
+\end{align*}
+exact arithmetic gives $\det(\hat Y\odot\hat Z)\approx0.0397\ne0$ (\texttt{witness\_r2.py} prints six significant digits; \texttt{witness\_dump.py} writes the exact rationals for all three witnesses to \texttt{data/witness\_matrices.txt}). The witnesses for $r=3$ and $r=4$ give approximately $5.1\times10^{-10}$ and $4.9\times10^{-15}$, again exact nonzero rationals. For $r>10$ we have neither a certificate nor a numerical test.
+
+%=====================================================================
+\section{Proofs for \texorpdfstring{\cref{sec:relax}}{Section 5}}
+\label{app:proofs-relax}
+
+\subsection{Proof of \texorpdfstring{\cref{prop:grad}}{the gradient-form proposition}}\label{sm:pf-grad}
+\begin{proof}
+In consistent unfoldings,
+\[
+\nabla_XF=(XK_X^\top-T_{(1)})K_X,\qquad
+(J_1^*J_1)\dot X=\dot X(K_X^\top K_X),
+\]
+so $X-(J_1^*J_1)^{-1}\nabla_XF=g_X(p)$; the other blocks are identical, and $\blockGram$ is positive definite on $\Omega$. This gives the identity and the equivalence of fixed and critical points. Near an exact point, the {\L}ojasiewicz inequality $\|\nabla F(p)\|\ge\gamma F(p)^\theta$ \cite[Lemma~2.1]{absil05} shows that critical points are exact. For the global counterexample take $n=r=3$, $k=4$, $T=\sum_{i=1}^3\mathbf e_i^{\otimes3}$, and for $(s,t)\in\{-1,1\}^2$ put $x_{st}=\frac14(\mathbf e_1+st\,\mathbf e_2)$, $y_{st}=\mathbf e_1+s\mathbf e_2$, $z_{st}=\mathbf e_1+t\mathbf e_2$. Summing over the signs gives $\Phi(p)=\mathbf e_1^{\otimes3}+\mathbf e_2^{\otimes3}$. The four $y_{st}\otimes z_{st}$ form a basis of $\Span(\mathbf e_1,\mathbf e_2)^{\otimes2}$; for fixed $t$ the two $x_{st}$ are independent and the two $z_t$ are independent as $t$ varies, so the $x_{st}\otimes z_{st}$ are independent, and the third Khatri--Rao matrix is handled by fixing $s$. The residual is $-\mathbf e_3^{\otimes3}$, and every block of the gradient pairs it with tensors having two factors in $\Span(\mathbf e_1,\mathbf e_2)$, so $\nabla F=0$ while $F=\frac12$.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:relaxed}}{the damped convergence theorem}}\label{sm:pf-raw}
+
+\begin{lemma}[local descent]\label{sm:lem-descent}
+Let $p_*\in\Omega$ be exact and $0<w<2/3$. There are $R>0$ and $a,\sigma>0$ such that for $p\in B_R(p_*)$ and $s=g_w(p)-p$,
+\begin{equation}\label{sm:eq-desc}
+F(p)-F(p+s)\ge a\|\nabla F(p)\|^2,\qquad F(p)-F(p+s)\ge\sigma\|\nabla F(p)\|\,\|s\| .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At $p_*$, $\nabla^2F=\cJ^*\cJ$ and $\|\cJ v\|^2=\|\sum_iJ_iv_i\|^2\le3\sum_i\|J_iv_i\|^2=3\langle v,\blockGram v\rangle$. Choose $\epsilon>0$ with $w(3+\epsilon)<2$ and put $\delta=1-w(3+\epsilon)/2$. By continuity there are a convex ball $\mathcal V\ni p_*$ and $0<m\le\bar m$ with $mI\preceq\blockGram(p)\preceq\bar mI$ and $\nabla^2F(q)\preceq(3+\epsilon)\blockGram(p)$ for $p,q\in\mathcal V$. Choose $R$ so that $\overline{B_R(p_*)}\subset\mathcal V$ and $g_w(B_R(p_*))\subset\mathcal V$. With $v=\nabla F(p)$ and $s=-w\blockGram(p)^{-1}v$, Taylor's formula gives $F(p+s)\le F(p)+\langle v,s\rangle+\frac{3+\epsilon}2\langle s,\blockGram(p)s\rangle$, hence $F(p)-F(p+s)\ge w\delta\langle v,\blockGram(p)^{-1}v\rangle$. Take $a=w\delta/\bar m$ and, using $\|s\|\le(w/m)\|v\|$, $\sigma=\delta m/\bar m$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:relaxed}]
+The {\L}ojasiewicz inequality for the analytic $F$ \cite{absil05} gives $\gamma>0$ and $\theta\in[\frac12,1)$ with
+\begin{equation}\label{sm:eq-loj}
+\|\nabla F(p)\|\ge\gamma F(p)^\theta
+\end{equation}
+on a neighborhood of $p_*$, which we may take to contain $B_R(p_*)$, with $F<1$ there. Let $\psi(u)=u^{1-\theta}/(\gamma(1-\theta))$. For a step from $p_t\in B_R(p_*)$ with $F_t=F(p_t)>0$, concavity, \eqref{sm:eq-desc}, and \eqref{sm:eq-loj} give
+\begin{equation}\label{sm:eq-length}
+\psi(F_t)-\psi(F_{t+1})\ge\psi'(F_t)(F_t-F_{t+1})\ge\sigma\|p_{t+1}-p_t\| .
+\end{equation}
+Choose $U$ such that $\|p_0-p_*\|+\sigma^{-1}\psi(F(p_0))<R/2$ for $p_0\in U$. \Cref{sm:lem-descent} applies also to a hypothetical first step leaving $B_{R/2}(p_*)$, and summing \eqref{sm:eq-length} up to that step places its endpoint inside $B_{R/2}(p_*)$, a contradiction. Hence all iterates stay in $B_{R/2}(p_*)$, the path has finite length, and $p_t\to p_\infty\in\overline{B_{R/2}(p_*)}\subset\Omega$. Summing the first inequality of \eqref{sm:eq-desc} gives $\nabla F(p_t)\to0$, and \eqref{sm:eq-loj} gives $F(p_\infty)=0$. For the rates, \eqref{sm:eq-length} gives $\|p_t-p_\infty\|\le F_t^{1-\theta}/(\sigma\gamma(1-\theta))$, and \eqref{sm:eq-desc} with \eqref{sm:eq-loj} gives $F_t-F_{t+1}\ge a\gamma^2F_t^{2\theta}$. For $\theta=\frac12$ this is geometric decay; for $\theta>\frac12$, with $\beta=2\theta-1$, $F_{t+1}^{-\beta}-F_t^{-\beta}\ge\beta a\gamma^2$, which sums to the power law.
+
+\emph{Spectral rate under a clean fiber.} Differentiating \cref{prop:grad} at an exact point gives $Dg_w=I-w\blockGram^{-1}\cJ^*\cJ$, so $\cC_pDg_w(p)\cC_p^{-1}=I-wM^*M$. Thus $Dg_w$ is self-adjoint in the $\blockGram$ metric, is the identity on $\ker\cJ$, and has norm $\rho$ on its $\blockGram$-orthogonal complement. Assume the exact set $\mathcal Z$ near $p_\infty$ is a $C^2$ manifold with $T_p\mathcal Z=\ker\cJ_p$. Flatten $\mathcal Z=\{v=0\}$ in a $C^2$ chart $(u,v)$ whose differential at $p_\infty$ identifies the axes with $\ker\cJ$ and its complement, isometrically for the $\blockGram$ metric on the latter. The iteration reads $u'=u+a(u,v)$, $v'=b(u,v)$ with $a(u,0)=b(u,0)=0$ and $\|D_vb(0,0)\|=\rho(p_\infty)$. For any $\rho(p_\infty)<\eta<1$ there is a box around $p_\infty$ on which $\|D_vb\|\le\eta$ and $\|D_va\|\le C_0$; integrating along $(u,sv)$, $0\le s\le1$, gives $\|v'\|\le\eta\|v\|$ and $\|u'-u\|\le C_0\|v\|$ there. Since $p_t\to p_\infty$, the iterates lie in this box for $t\ge t_0$, so $\|v_t\|=O(\eta^t)$, $\|u_t-u_\infty\|\le C_0\sum_{s\ge t}\|v_s\|=O(\eta^t)$, and, the chart being bi-Lipschitz, $\|p_t-p_\infty\|=O(\eta^t)$. Letting $\eta$ decrease to $\rho(p_\infty)$, $\limsup_t\|p_t-p_\infty\|^{1/t}\le\rho(p_\infty)$.
+\end{proof}
+
+\paragraph{Instability along the joint-scaling curve}
+The curve $p(s)=(sX,sY,sZ)$ satisfies $g(p(s))=s^{-2}p$ by \eqref{eq:scaling}, hence $g_w(p(s))=p(\chi_w(s))$ with $\chi_w(s)=(1-w)s+ws^{-2}$, $\chi_w(1)=1$, and $\chi_w'(1)=1-3w$. For $w>2/3$, distance from $1$ along this curve expands by a fixed factor greater than one until it exits a small interval.
+
+\subsection{Proof of \texorpdfstring{\cref{thm:normconv}}{the normalized damped convergence theorem}}\label{sm:pf-norm}
+Let $p^*$ be a nondegenerate exact point, $q^*=N(p^*)$, and $f_w(q)=N((1-w)q+wf(q))$. For $q$ near $q^*$ let $\tau_j(q)=x_j\otimes y_j\otimes z_j$, $P(q)=\Span\{\tau_j(q)\}$, let $\Lambda(q)\in\R^k$ be the least-squares coefficients of $T$ on $\{\tau_j(q)\}$, and put
+\[
+\beta(q)=(XD_q,YD_q,ZD_q),\qquad\hat G(q)=\tfrac12\|T-\Pi_{P(q)}T\|^2,
+\]
+where $D_q=\diag(\Lambda_j(q)^{1/3})$ uses the real cube roots. Since the $\tau_j$ are independent on $\Omega$ and $\Lambda(q^*)=(\|x_j^*\|\|y_j^*\|\|z_j^*\|)_j>0$, $\Lambda$ is real-analytic and positive on an ambient neighborhood of $q^*$, so $\beta$ and $\hat G=F\circ\beta$ are real-analytic there, $N\circ\beta=\mathrm{id}$ on $\Sigma$, and $\Phi(\beta(q))=\Pi_{P(q)}T$. The point $p_b^*=\beta(q^*)$ is obtained from $p^*$ by positive rescalings $(XD_1,YD_2,ZD_3)$ with $D_1D_2D_3=I$, which preserve $\Phi$, the Khatri--Rao ranks, and the spaces $S_i,P,Q$, so we work near $p_b^*$. Shrinking neighborhoods, $\beta(q)\in\Omega$, and every exact $\beta(q)$ is a nondegenerate exact point. Let $E$ be the set of nondegenerate exact points.
+
+\begin{lemma}[fixed points]\label{sm:lem-fix}
+For $w\ne0$ there is a neighborhood $U$ of $q^*$ in $\Sigma$ with $\Fix(f_w)\cap U=\Fix(f)\cap U=N(E)\cap U$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:scaling}, $f(N(p))=N(p)$ for $p\in E$, and $\Fix(f)\subseteq\Fix(f_w)$. If $f_w(q)=q$, then $(1-w)q_{m,j}+wf(q)_{m,j}=c_{m,j}q_{m,j}$ with $c_{m,j}>0$ for each mode $m$ and column $j$; as $f(q)_{m,j}$ is a unit vector, $f(q)_{m,j}=\pm q_{m,j}$, with sign $+$ near $q^*$ by continuity. If $f(q)=q$, then $g(q)=(XD_x,YD_y,ZD_z)$ with positive diagonal $D$'s. The mode-$1$ least-squares fit $\Pi_{S_1(q)}T=\sum_j(D_x)_{jj}\tau_j$ lies in $P(q)\subseteq S_1(q)$, hence equals $\Pi_{P(q)}T$; the same holds in the other modes, and independence of the $\tau_j$ gives $D_x=D_y=D_z=\diag\Lambda(q)$. By \eqref{eq:scaling}, $g(\beta(q))=\beta(q)$, so $\nabla F(\beta(q))=0$, and near $p_b^*$ every critical point is exact (\cref{prop:grad}). Thus $\beta(q)\in E$ and $q=N(\beta(q))\in N(E)$.
+\end{proof}
+
+\begin{lemma}[balanced lift]\label{sm:lem-lift}
+Let $0<w<1$. Near $q^*$, $f_w(q)=N\bigl(\beta(q)+\relaxOp(q)(g(\beta(q))-\beta(q))\bigr)$, where $\relaxOp(q)$ multiplies column $j$ of mode $m$ by the weight
+$w_{m,j}=w\nu_{m,j}/(1-w+w\nu_{m,j})$,
+and $\nu_{m,j}=\Lambda_j/\|g_m(q)_j\|$. These factors are real-analytic near $q^*$, and $\relaxOp(q^*)=wI$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:scaling}, $g_X(\beta(q))_j=g_X(q)_j\Lambda_j^{-2/3}$, and $\beta(q)_{X,j}=\Lambda_j^{1/3}x_j$. Direct expansion gives
+\[
+(1-w)x_j+w\frac{g_X(q)_j}{\|g_X(q)_j\|}=\Lambda_j^{-1/3}(1-w+w\nu_{X,j})\bigl[(1-w_{X,j})\beta(q)_{X,j}+w_{X,j}\,g_X(\beta(q))_j\bigr],
+\]
+with a positive prefactor that the outer $N$ removes. At $q^*$, $\|g_m(q^*)_j\|=\Lambda_j(q^*)$, so $\nu_{m,j}=1$ and $w_{m,j}=w$.
+\end{proof}
+
+\begin{lemma}[descent]\label{sm:lem-hatdesc}
+Let $0<w<2/3$. There are a neighborhood $U'$ of $q^*$ and $c>0$ such that $\hat G(f_w(q))\le\hat G(q)-c\|\nabla F(\beta(q))\|^2$ for $q\in U'$.
+\end{lemma}
+
+\begin{proof}
+Let $p=\beta(q)$, $\blockGram=\blockGram(p)$, $v=\blockGram^{-1}\nabla F(p)=p-g(p)$, $s=-\relaxOp(q)v$, and $\relaxOp=w(I+\Delta)$. Fix $\epsilon$ with $0<\epsilon<(1-\frac32w)/w$; then $1-(3+\epsilon)w/2>\frac12(1-\frac32w)$. As in \cref{sm:lem-descent} there is a convex ball around $p_b^*$ in $\Omega$ with $\nabla^2F(p')\preceq(3+\epsilon)\blockGram(p)$ for all $p,p'$ in it. On this ball choose $\kappa$ and $\bar m>0$ so that $\operatorname{cond}\blockGram\le\kappa$ and $\|\blockGram\|\le\bar m$. Fix $\eta>0$ and shrink $U'$ so that $\|\Delta\|\le\eta$ (note $\Delta_{m,j}=(1-w)(\nu_{m,j}-1)/(1-w+w\nu_{m,j})\to0$) and $p,p+s$ lie in the ball. Then $\langle\nabla F,s\rangle\le-w(1-\eta\kappa)\langle v,\blockGram v\rangle$ and $\langle s,\blockGram s\rangle\le w^2(1+2\eta\kappa+\eta^2\kappa)\langle v,\blockGram v\rangle$, and Taylor's formula gives
+\[
+F(p+s)\le F(p)-w\Bigl[1-\eta\kappa-\tfrac{(3+\epsilon)w}2(1+2\eta\kappa+\eta^2\kappa)\Bigr]\langle v,\blockGram v\rangle .
+\]
+For small $\eta$ the bracket is at least $\frac12(1-\frac32w)>0$, and $\langle v,\blockGram v\rangle\ge\|\nabla F(p)\|^2/\bar m$. Finally $N$ rescales columns by positive factors, so $\Phi(p+s)\in P(p+s)=P(N(p+s))$ and $\hat G(N(p+s))\le F(p+s)$, while $F(p)=\hat G(q)$ and $N(p+s)=f_w(q)$ by \cref{sm:lem-lift}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:normconv}]
+The fixed-point statement is \cref{sm:lem-fix}. $\hat G$ is analytic near $q^*$ and invariant under column rescalings, so on $\Sigma$ its Euclidean gradient is tangent to $\Sigma$, and the {\L}ojasiewicz inequality gives $\gamma>0$, $\theta\in[\frac12,1)$, and a neighborhood on which $\|\nabla_\Sigma\hat G(q)\|\ge\gamma\hat G(q)^\theta$. Take a closed ball $\bar B=\overline{B_R(q^*)}\cap\Sigma$ inside this neighborhood and inside $U'$. On $\bar B$: (1) $\hat G(q)-\hat G(f_wq)\ge c_1\|\nabla F(\beta q)\|^2$ by \cref{sm:lem-hatdesc}; (2) $\|f_wq-q\|\le c_2\|\nabla F(\beta q)\|$, since $N$ is Lipschitz near $p_b^*$, $q=N(\beta q)$, and $\|s\|\le w(1+\eta)\|\blockGram^{-1}\|\|\nabla F\|$; (3) $\|\nabla_\Sigma\hat G(q)\|\le c_3\|\nabla F(\beta q)\|$ from $\hat G=F\circ\beta$; (4) $\|\nabla_\Sigma\hat G(q)\|\ge\gamma\hat G(q)^\theta$. If $\hat G(q_t)=0$ the sequence is constant. Otherwise, with $\psi(u)=u^{1-\theta}/(1-\theta)$, (1)--(4) give $\psi(\hat G_t)-\psi(\hat G_{t+1})\ge\frac{c_1\gamma}{c_2c_3}\|q_{t+1}-q_t\|$ while $q_t\in\bar B$. For $q_0$ with $\|q_0-q^*\|+\frac{c_2c_3}{c_1\gamma}\psi(\hat G(q_0))<R$, induction keeps every $q_t$ in $\bar B$, the path has finite length, and $q_t\to q_\infty\in\bar B$. Summing (1) gives $\nabla F(\beta q_t)\to0$, so $\hat G(q_t)\to0$ by (3)--(4); thus $\beta(q_\infty)$ is exact, hence nondegenerate, and $q_\infty\in N(E)$. The rates follow from $\hat G_t-\hat G_{t+1}\ge(c_1\gamma^2/c_3^2)\hat G_t^{2\theta}$ as in the proof of \cref{thm:relaxed}.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{prop:nonmb}}{the non-clean fiber proposition}}\label{sm:pf-fiber}
+At $\tau_j$ the tangent space to the cone of nonzero rank-one tensors is $\{u\otimes y_j\otimes z_j+x_j\otimes v\otimes z_j+x_j\otimes y_j\otimes w\}$. Its dimension is $3n-2$ ($n_1+n_2+n_3-2$ for rectangular tensors). The $k$ spaces span $\Ran\cJ=S_1+S_2+S_3$. Since $V,Q$ are $M^*M$-invariant and $\ker M\cap V=\{(u_1,u_2,u_3)\in P^3:u_1+u_2+u_3=0\}$ has dimension $2k$, we have $\rank\cJ=k(3n-2)-\dim(\ker M\cap Q)$. At a nondegenerate exact point the tangents are therefore dependent for $k>r$ (\cref{thm:window}) and independent for $k=r$, $n\ge2$ (\cref{thm:exactwidth}).
+
+\begin{proof}
+Let
+\[
+Y=Z=\begin{pmatrix}2&2&-1&2&3&5\\1&2&-1&3&4&7\\0&1&1&1&2&3\end{pmatrix},\qquad d=(1,-1,1,6,3,-1),
+\]
+where $v_j$ denotes column $j$ of $Y$. Set $X=Y\diag(d)$ and $T=3(\mathbf e_1^{\otimes3}+\mathbf e_2^{\otimes3}+\mathbf e_3^{\otimes3})$. Direct integer expansion gives $\sum_jd_jv_j^{\otimes3}=T$. The $6\times6$ matrix with columns $(v_{1j}^2,v_{2j}^2,v_{3j}^2,v_{1j}v_{2j},v_{1j}v_{3j},v_{2j}v_{3j})^\top$ has determinant $-18$, so the $v_j\otimes v_j$ form a basis of $\operatorname{Sym}^2(\R^3)$ and, as every $d_j\ne0$, all three Khatri--Rao matrices have rank $6$. The range of $J_1$ consists of all tensors symmetric in modes $2,3$, and similarly for $J_2,J_3$. A tensor orthogonal to all three is alternating, and alternating tensors in $(\R^3)^{\otimes3}$ form a line, so $\rank\cJ=26$, and $\Delta_3\cJ=0$. Let $\xi=(\dot X,\dot Y,\dot Z)$ with
+\[
+\dot X=\begin{pmatrix}-\frac{16}3&12&0&-18&-15&\frac{22}3\\\frac13&4&-1&-12&-6&\frac{11}3\\3&0&0&0&0&0\end{pmatrix},\quad
+\dot Y=\begin{pmatrix}6&14&2&0&1&0\\0&5&2&\frac12&0&0\\-2&0&0&0&0&0\end{pmatrix},
+\]
+and $\dot Z$ zero except for the entry $(3,1)$, which equals $1$. Exact multiplication gives $\cJ\xi=0$ and $\Delta_3\Phi(p+t\xi)=3t^2-2t^3$, so $\Delta_3 D^2\Phi(p)[\xi,\xi]=6$. If a $C^2$ curve of exact points had $p(0)=p$ and $p'(0)=\xi$, differentiating $\Phi(p(t))=T$ twice would give $\cJ p''(0)+D^2\Phi(p)[\xi,\xi]=0$, and applying $\Delta_3$ would give $6=0$. A $C^2$ manifold with tangent space $\ker\cJ$ would supply such a curve, and at an exact point $\ker\nabla^2F=\ker\cJ$, so $F$ is not Morse--Bott.
+\end{proof}
+
+\begin{lemma}[ambient and core kernels]\label{sm:lem-core}
+Let $\cJ_c$ be the derivative restricted to perturbations whose columns lie in $\Ran A,\Ran B,\Ran C$. At every nondegenerate exact point, $\rank\cJ=3(n-r)k+\rank\cJ_c$.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:elem} the factor column spaces equal the true ones. The three off-core images have dimension $(n-r)k$ each by injectivity of the $J_i$, lie in mutually orthogonal tensor sectors with exactly one mode outside the core, and are orthogonal to the core image.
+\end{proof}
+
+\section{Experimental details and additional results}
+\label{sm:sec-exp}
+
+\subsection{Criteria and implementation}\label{sm:protocol}
+Unless otherwise specified, $n=24$, the true factors have independent $\mathcal N(0,1/n)$ entries and the initial factors have independent $\mathcal N(0,1)$ entries. At a fixed rank in \cref{tab:valid}, each of the seeds $0$--$19$ fixes the tensor across widths, and each method uses the same draw at a given width. Normalized damping scales its initial columns to unit norm. All runs used CPUs, with default budgets of $3000$ rounds, or $5000$ for damping. \Cref{sm:tab-prereg,sm:tab-prereg-cont} give the advance predictions and outcomes.
+\begin{table}[htbp]
+\footnotesize
+\caption{Residuals and observation schedules. $H$ is the minimum over three one-factor solves (four for order four). $W$ refits the term weights of the full iterate. The normal-equation flags and their available explicit rechecks are reported with each set of runs.}
+\label{sm:tab-criteria}
+\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.4\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}@{}}
+\toprule
+Counts & criterion and residual & checked\\
+\midrule
+\Cref{tab:valid} & $H$ and $W$ (optimal term weights), explicit, $10^{-6}$ & 1--10, every 10th, final if reached\\
+\Cref{tab:budget}, first-hit replay (\cref{sm:planted}) & $H$, explicit, $10^{-6}$ & every round\\
+Square width, validation & $H$, explicit, $10^{-8}$ & round 2\\
+Square width, original parallel sweep & mode-1 proposal, explicit, $10^{-8}$ & round 2\\
+Square width, tracking (\cref{fig:history}) & $H$ and $W$, explicit; round-two $H$ at $10^{-8}$, full-iterate $W$ at $10^{-6}$ & before every update\\
+Original parallel sweep, robustness, $n=12$, $n=200$, $f_{1/2}$ from random starts & $H$, normal eq., $10^{-6}$ ($1.5\times10^{-3}$ with noise and in its noise-free control); see the text after \cref{sm:tab-sweep} and the other subsections of \cref{sm:sec-exp} for which flags were rechecked & every round\\
+Original sequential sweep & last sequential block residual, normal eq., $10^{-6}$ & every sweep\\
+Raw damped, $w=\frac12$ & unweighted $\Phi(p_t)$, normal eq., $10^{-6}$; flags rechecked explicitly in the $5000$-round runs only & every round\\
+Raw damped, $w\in\{0.6,0.75,0.9\}$ (\cref{sm:raw}) & unweighted $\Phi(p_t)$ or $H$, normal eq.\ (not rechecked), $10^{-6}$ & every round\\
+Window tests (\cref{sec:exp-relax}) & $H$, explicit, decay or growth & after 1, 26, \ldots, and the final update\\
+\bottomrule
+\end{tabular}
+\par
+\end{table}
+
+\paragraph{Observation windows}
+In \cref{tab:valid}, $H$ and $W$ are checked on the current factors before the update, each until its first hit. A run ends when both have hit, on a nonfinite update, at the cap, or $201$ rounds after the first $H$ hit for an undamped parallel run still active then, without an additional $W$ check. The square-width tracking runs check $H$ and $W$ on the current factors before every update to the cap unless an update becomes nonfinite. $H$ uses explicit reconstructions from three SVD solves on those factors. The sweep normalizes and installs the three Gram proposals. The square-width validation replay reconstructs each round-two proposal by SVD with the two old partners. The validation records store their minimum $H$. On the $60$ validation starts with $n=24$ and $r\in\{4,6,8\}$, the largest round-two $H$ was $3.2\times10^{-14}$ or less. Retrospective SVD reconstruction of the mode-$1$ proposal alone gave a maximum of about $1.52\times10^{-12}$. A separate mode-$1$ check at $10^{-8}$ succeeded on all $120$ starts at $n=24$ and on $59/60$ at $n=48$ (\cref{sm:tab-sweep}). At $n=200$ even an unconfirmed normal-equation flag ends the run.
+
+\paragraph{Implementation}
+Our default block solver forms $G=K^\top K$ as a Hadamard product of factor Gram matrices and solves the normal equations on the eigenspace retained at relative cutoff $10^{-12}$. This corresponds to a relative singular-value cutoff of $10^{-6}$ on $K$. The direct SVD updates in \cref{tab:valid} use a relative cutoff of $10^{-12}$ on $K$. For every method in that table the explicit $H$ and $W$ checks also use direct SVD solves at relative cutoff $10^{-12}$. The sequential search in \cref{sm:spectra} also solves directly on $K$, with a dimension-dependent cutoff. In our undamped sweeps, parallel ALS normalizes every updated column, and sequential ALS rebalances the norms of each component across modes to their geometric mean after each sweep, preserving $\Phi$. With exact, untruncated solves on full-rank designs, the unnormalized parallel iteration gives the same half-update residuals. By \eqref{eq:scaling}, each componentwise product of scale factors $s>0$ changes to $s^{-2}$ in one round. In the scale-drift experiment, some column norm left $[10^{-8},10^8]$ by round $3$ in all $60$ runs tried ($n=24$, $k=r+1$, $r\in\{4,6,8\}$, seeds $0$--$19$). Continued from the same starts, $31$ runs stopped at round $7$ after a failed solve or nonfinite factors. In the other $29$ all factors were zero at round $3000$.
+
+For a block update $S$ with design $K$, Gram matrix $G=K^\top K$ and unfolding $T_{(\mathrm{mode})}$, the squared absolute half-update residual $\|SK^\top-T_{(\mathrm{mode})}\|_F^2$ equals $\|T\|^2-2\langle S,T_{(\mathrm{mode})}K\rangle+\langle S^\top S,G\rangle$. The normal-equation check clips this value at zero, takes the square root and divides by $\|T\|_F$. The rounding error in the squared expression scales with the three terms, which can far exceed $\|T\|^2$ near degenerate points. It produced false successes: one at $n=200$, three at $n=48$, $(r,k)=(4,6)$, and three in the robustness runs, with explicit residuals from $1.8\times10^{-4}$ to $7.5\times10^{-4}$ for the last three; two further runs in the damped experiments have explicit residuals just above the tolerance ($1.00003\times10^{-6}$ and $1.00008\times10^{-6}$) and are counted as failures. In the validation reruns at $k=r+1$ ($60$ runs), the normal-equation residual, tracked every round, fell below $10^{-6}$ in $40$ runs; the explicit residual, evaluated at rounds $1$--$10$ and every tenth round, confirmed $36$, so part of the difference may be due to sampling. Explicit reconstruction confirmed $513$ of the $514$ unweighted full-iterate flags in the $5000$-round raw damped runs with $w=\frac12$. Degeneracy is measured by the smallest ratio $\sigma_{\min}/\sigma_{\max}$ over the three Khatri--Rao matrices.
+
+\subsection{Widths, stagnation and round budgets}
+\label{sm:sec-sweep}
+The original normalized parallel sweep used $n\in\{24,48\}$, $r\in\{4,6,8\}$, $40$ seeds at $n=24$ and $20$ at $n=48$ (\cref{sm:tab-sweep}). It checked the normal-equation $H$ residual on every round. A run stopped at the first tolerance hit, at a nonfinite residual, or when $t-t_{\rm imp}>1000$. A new residual below $0.999$ times the preceding running minimum reset the clock $t_{\rm imp}$. At $k=r$, the normal-equation test flagged $179$ of $180$ runs. Explicit residuals confirmed success in all $179$ runs. The checks used the validation schedule for seeds $0$--$19$ at $n=24$ and the original stopping rounds for the remaining flags at this width.
+
+\begin{table}[htbp]
+\footnotesize
+\caption{First flags in the original normalized parallel sweep. The normal-equation test used $H\le10^{-6}$ every round up to $3000$, with early stopping after more than $1000$ rounds without a qualifying improvement (\cref{sm:sec-sweep}). R2 counts explicit mode-1 hits at $10^{-8}$ in round two. The widths $r+4$ and $2r$ coincide at $r=4$. Rechecks and exceptions follow the table.}
+\label{sm:tab-sweep}
+\centering
+\begin{tabular}{@{}llccccccc@{}}
+\toprule
+$n$ & $r$ & $k=r$ & $r+1$ & $r+2$ & $r+4$ & $2r$ & $r^2-1$ & $r^2$\\
+\midrule
+24 & 4 & 39/40 & 8/40 & 0/40 & 0/40 & $=r{+}4$ & 0/40 & 40/40 (R2)\\
+24 & 6 & 40/40 & 21/40 & 1/40 & 0/40 & 0/40 & 0/40 & 40/40 (R2)\\
+24 & 8 & 40/40 & 28/40 & 2/40 & 0/40 & 0/40 & 0/40 & 40/40 (R2)\\
+48 & 4 & 20/20 & 5/20 & 5/20$^\ddagger$ & 0/20 & $=r{+}4$ & 0/20 & 20/20 (R2)\\
+48 & 6 & 20/20 & 10/20 & 1/20 & 0/20 & 0/20 & 0/20 & 20/20 (R2)\\
+48 & 8 & 20/20 & 12/20 & 0/20 & 0/20 & 0/20 & 0/20 & 19/20 (R2)$^\dagger$\\
+\bottomrule
+\end{tabular}
+\par
+\end{table}
+
+For seeds $0$--$19$ at $n=24$, the Gram validation runs in \cref{tab:valid} checked explicit residuals in rounds $1$--$10$ and every tenth round thereafter. At $k=r$, both $H$ and $W$ reached tolerance on the same $59/60$ starts flagged by the original $H$ test in \cref{sm:tab-sweep}. A later CPU recheck, using the original tensors, initializations, and stopping rounds, confirmed the $60$ remaining $k=r$ flags (seeds $20$--$39$) and the three $k=r+2$ flags at $n=24$, seeds $33$ ($r=6$, explicit residual $9.77\times10^{-7}$ at round $762$), $23$, and $39$ ($r=8$, explicit residuals $5.29\times10^{-7}$ and $7.24\times10^{-7}$ at rounds $2683$ and $241$). At $n=24$ and $k=r+1$ (counts $8/40$, $21/40$, $28/40$), seeds $20$--$39$ were not rechecked at their stopping rounds; all $40$ seeds per rank at $r\in\{4,6\}$ were rerun with explicit checks until the first $H$ hit or the cap in \cref{tab:budget}. At $n=48$ every flagged success was rechecked explicitly at its stopping round (exploratory). In the cell marked $^\ddagger$, only $2$ of the $5$ flags were confirmed. In the R2 cell marked $^\dagger$, the remaining run had a round-two explicit mode-1 residual of $1.9\times10^{-8}$, above the R2 threshold.
+
+For $r+2\le k\le r^2-1$ at most $2$ runs per cell of \cref{sm:tab-sweep} succeed after the explicit check, and none in $18$ of the $22$ such cells. The one prediction about this table that failed (E2 in \cref{sm:tab-prereg}) concerns $n=48$, $r=4$, $k=6$. In the sequential runs of the same sweep, sequential ALS succeeds at $n=24$ in $38$, $38$, and $36$ of $40$ runs at $k=r$ ($r=4,6,8$) and in at least $39/40$ at $k\in\{r+1,r+2\}$; at $n=48$ in $20$, $13$, and $17$ of $20$ at $k=r$ and in all runs at $k\in\{r+1,r+2\}$. The exploratory explicit recheck confirmed every flagged sequential success at $n=48$. At $n=24$, sequential seeds $0$--$19$ were rerun in \cref{tab:valid}; seeds $20$--$39$ were not rechecked.
+
+\begin{table}[t]
+\footnotesize
+\caption{Effect of the round budget on half-update hits for normalized parallel ALS. Counts are cumulative over the same $40$ seeds at $n=24$. We checked explicit $H$ on every round until it reached $10^{-6}$, an update was nonfinite or the budget expired.}
+\label{tab:budget}
+\centering
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$(r,k)$ & 100 & 300 & 1000 & 3000 & 6000 & 12{,}000\\
+\midrule
+$(4,5)$ & 0 & 0 & 6 & 15 & 23 & 32\\
+$(6,7)$ & 2 & 7 & 19 & 25 & 34 & 36\\
+$(4,6)$ & 0 & 0 & 0 & 0 & 0 & 1\\
+$(6,8)$ & 0 & 0 & 1 & 1 & 1 & 4\\
+\bottomrule
+\end{tabular}
+\par
+\end{table}
+The budget study used the original $40$ seeds per cell at $n=24$. By round $3000$, $15/40$ and $25/40$ runs at $k=r+1$ ($r=4,6$) had met $H$, compared with $8/40$ and $21/40$ under the original residual evaluation and stagnation guard. By round $12{,}000$ the counts reached $32/40$ and $36/40$. At $k=r+2$ the corresponding final counts were $1/40$ and $4/40$. Stopping at a first $H$ hit preserves these cumulative counts.
+
+\subsection{Spectra at exact points}\label{sm:spectra}
+\paragraph{Construction}
+We ran sequential ALS at $n=24$, $r\in\{3,4,5,6\}$, and $k\in\{r+1,r+2,r+3,r+4,2r,2r+1,3r,r^2-2,r^2-1\}\cap(r,r^2)$, with $12$ seeds per width. All $372$ starts used direct least squares on the Khatri--Rao matrix for both the block updates and the mode-$1$ check (NumPy \texttt{lstsq}, \texttt{rcond=None}, with relative cutoff equal to machine precision times the larger matrix dimension). We checked the explicit mode-$1$ half-update residual every tenth round. In $322$ runs it fell below $10^{-7}$ within $3000$ rounds. We installed that proposal, projected the three factors into the true factor spans, balanced the columns, and refined the fits by undamped Gauss--Newton. Each refinement step solved least squares on the Jacobian of $\Phi$ in core coordinates with relative singular-value cutoff $10^{-10}$. All $322$ fits reached relative residual at most $5.7\times10^{-15}$. The remaining $50$ starts did not reach the mode-$1$ threshold. The $40$ points with $k=r$ are the true decompositions of $10$ tensors per $r$ at $n=24$. An eigenvalue of $L_Q$ is counted as $-2$ if it lies within $10^{-6}$ of $-2$, and $\lmax=3$ means agreement within $10^{-8}$. Other eigenvalues in $(-2,-1)$ occur at some points, so the multiplicity count depends on this tolerance. The saved counts also distinguish eigenvalues in $(-2+10^{-6},-1-10^{-6})$ from those at the endpoints. These interior eigenvalues survive column normalization because the scaling directions have eigenvalues $-2$ or $1$. At these fits and the $40$ exact-width decompositions, the numerical spectrum of $L$ lay in $[-2,1]$ to within $10^{-8}$ and the sequential spectral radius was at most $1+10^{-8}$.
+
+\paragraph{Core coordinates}
+The off-core part of $S_1$ consists of tensors whose mode-1 fibers lie in $(\Ran A)^\perp$, while $S_2$, $S_3$, and $P$ have mode-1 fibers in $\Ran A$. For $h$ in that part, $(h,0,0)\in Q$ and $M^*M(h,0,0)=(h,0,0)$, and similarly in the other modes (\cref{sm:lem-core}). The off-core parts contribute only the eigenvalue $1$ of $M^*M|_Q$, hence only zero for $L_Q$. In our tested cores the scaling-free subspace $Q_c$ is nontrivial and $M^*M|_{Q_c}$ has Rayleigh quotient one on any nonzero single-block vector. Its largest eigenvalue therefore also gives $\lmax$ in the ambient space. At the $362$ points we concatenate orthonormal bases of the three core tangent spaces. Their Gram matrix represents the core restriction of $M^*M$ before removing scalings. On $V=P^3$, $L=I-M^*M$ has eigenvalue $-2$ on $(h,h,h)$ and eigenvalue $1$ on triples with zero sum (\cref{thm:quotient}). Thus to recover the core spectrum on $Q_c$ we subtract $k$ copies of $-2$ and $2k$ copies of $1$, retaining any further copies of either eigenvalue. In particular, $m_{-2}$ is the count in the $10^{-6}$ window minus $k$. The block Gauss--Seidel matrix for the same bases gives the core sequential spectrum. Each off-core component is killed by its own block solve. For the window tests in \cref{sec:exp-relax} (histogram in \cref{fig:rate-window}), we compute $\lmax$ directly in the core by projecting each tangent basis off $P$, taking an orthonormal basis of the remainder, and forming the Gram matrix of the three resulting bases.
+
+The $80$ exact-width instances with $n\ge24$ in \cref{sec:exp-exact} comprise the $40$ generating decompositions above, $20$ with $r=8$ and $n\in\{24,100\}$, and the $20$ exact-width fits of \cref{sec:exp-relax}. In the $n=12$ comparison, the largest $\lmax$ below two was $1.993$ and the smallest above two was $2.0016$. Each of the five starts per instance was tested against $H$ with explicit confirmation of each hit.
+
+\paragraph{Finite-difference check}
+The $29$ points have $n=8$ and $(r,k)$ among $(3,3)$, $(3,4)$, $(3,5)$, $(3,6)$, $(4,4)$, $(4,5)$, $(4,6)$, $(4,8)$, $(5,6)$, and $(5,7)$. For raw damped ALS ($w=\frac12$), we took the first iterate with unweighted relative residual below $10^{-14}$ at a scheduled check as the numerical limit. We checked after updates $1,11,\ldots$ within a budget of $20{,}000$ updates. Of $30$ runs, only the one at $(r,k)=(4,8)$ with seed $1$ missed the tolerance at every check. For an orthonormal basis $\{d_c\}$ of $T_q\Sigma$ we form $(f(N(q+hd_c))-f(N(q-hd_c)))/(2h)$ with $h=10^{-6}$ and compare the eigenvalues of the projected matrix with $1-\spec(M^*M|_Q)$. The largest difference between sorted real parts and predicted eigenvalues is below $2.2\times10^{-8}$, and the largest absolute imaginary part is below $1.3\times10^{-8}$. At all $29$ points the count of real parts within $10^{-4}$ of $-2$ equals the count of scaling-free Gram eigenvalues within $10^{-8}$ of $3$.
+
+\begin{table}[htbp]
+\footnotesize
+\caption{Multiplicity $m_{-2}$ at $322$ refined fits ($n=24$). We count raw eigenvalues $\lambda$ in the window $|\lambda+2|<10^{-6}$ and subtract the $k$ joint scalings. Refinement started at mode-1 residual below $10^{-7}$ within $3000$ rounds. The bounds in \cref{thm:instability} are $b_1=r-\dim(P\cap P_\star)$ and $b_2=(3r-1)k-2r^3$. Columns ``$=$'' and ``$>$'' count points with $m_{-2}=\max\{b_1,b_2\}$ and $m_{-2}>\max\{b_1,b_2\}$. No point violates the bound.}
+\label{sm:tab-mult}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rrrcccrr@{\qquad}rrrcccrr@{}}
+\toprule
+$r$ & $k$ & pts & $m_{-2}$ & $b_1$ & $b_2$ & $=$ & $>$ & $r$ & $k$ & pts & $m_{-2}$ & $b_1$ & $b_2$ & $=$ & $>$\\
+\midrule
+3 & 4 & 12 & 1 & 1 & $-22$ & 12 & 0 & 5 & 6 & 12 & 1 & 1 & $-166$ & 12 & 0\\
+3 & 5 & 10 & 2--4 & 1--2 & $-14$ & 9 & 1 & 5 & 7 & 12 & 2 & 2 & $-152$ & 12 & 0\\
+3 & 6 & 12 & 3 & 2 & $-6$ & 0 & 12 & 5 & 8 & 12 & 3--5 & 2--3 & $-138$ & 7 & 5\\
+3 & 7 & 12 & 2--4 & 2 & 2 & 11 & 1 & 5 & 9 & 12 & 2--4 & 2--4 & $-124$ & 7 & 5\\
+3 & 8 & 12 & 10 & 2 & 10 & 12 & 0 & 5 & 10 & 6 & 5 & 3--4 & $-110$ & 0 & 6\\
+4 & 5 & 12 & 1 & 1 & $-73$ & 12 & 0 & 5 & 11 & 6 & 3--6 & 3--4 & $-96$ & 2 & 4\\
+4 & 6 & 12 & 2--4 & 1--2 & $-62$ & 10 & 2 & 5 & 15 & 10 & 4 & 4 & $-40$ & 10 & 0\\
+4 & 7 & 12 & 3 & 2--3 & $-51$ & 8 & 4 & 5 & 23 & 12 & 72 & 4 & 72 & 12 & 0\\
+4 & 8 & 9 & 4 & 3 & $-40$ & 0 & 9 & 5 & 24 & 12 & 86 & 4 & 86 & 12 & 0\\
+4 & 9 & 2 & 3 & 3 & $-29$ & 2 & 0 & 6 & 7 & 12 & 1 & 1 & $-313$ & 12 & 0\\
+4 & 12 & 12 & 4--5 & 3 & 4 & 9 & 3 & 6 & 8 & 12 & 2 & 2 & $-296$ & 12 & 0\\
+4 & 14 & 12 & 26 & 3 & 26 & 12 & 0 & 6 & 9 & 12 & 3 & 2--3 & $-279$ & 10 & 2\\
+4 & 15 & 12 & 37 & 3 & 37 & 12 & 0 & 6 & 10 & 12 & 2--4 & 2--4 & $-262$ & 9 & 3\\
+ & & & & & & & & 6 & 12 & 6 & 6 & 4--5 & $-228$ & 0 & 6\\
+ & & & & & & & & 6 & 13 & 6 & 7 & 5 & $-211$ & 0 & 6\\
+ & & & & & & & & 6 & 18 & 3 & 5 & 5 & $-126$ & 3 & 0\\
+ & & & & & & & & 6 & 34 & 12 & 146 & 5 & 146 & 12 & 0\\
+ & & & & & & & & 6 & 35 & 12 & 163 & 5 & 163 & 12 & 0\\
+\bottomrule
+\end{tabular}
+\par
+\end{table}
+
+The second bound exceeds the first only at the tested widths $k\ge3r^2/4$.
+
+\subsection{Damping experiments}\label{sm:raw}
+\paragraph{Raw damped runs}
+Each run stops at the first unweighted full-iterate normal-equation flag, a nonfinite update, or its budget. $H$ hits are recorded along the way. With $w=\frac12$ and $40$ seeds per cell, full-iterate success ($\Phi(p_t)$, explicit residual) for $r=4,6,8$ is $39$, $40$, and $37$ of $40$ at $k=r$; $40/40$ at $k=r+1$; $39$, $40$, and $40$ at $k=r+2$; $35$, $38$, and $40$ at $k=r+4$; and $35$, $29$, and $16$ at $k=2r$. Every successful run ends at a nondegenerate iterate (Khatri--Rao singular-value ratio at least $10^{-4}$), and the $k>r$ runs with no normal-equation flag end at nondegenerate iterates with normal-equation residuals from about $1.1\times10^{-6}$ to $1.9\times10^{-4}$. One further run stopped at a flag that failed its explicit recheck (\cref{sm:protocol}). The $35$ failed runs at $(r,k)\in\{(6,12),(8,16)\}$ were rerun from the same starts with a budget of $10^5$ rounds and the same unweighted full-iterate normal-equation flag, which was not rechecked explicitly for these reruns. Of them, $25$ were flagged, after $5065$ to $74{,}162$ rounds, and the other $10$ ended with normal-equation residuals from about $1.2\times10^{-6}$ to $2.0\times10^{-5}$; our advance prediction of at least $80\%$ failed. The $4$ failures at $k=r$ stall at residuals from about $0.18$ to $0.32$; we did not check whether they are critical points.
+
+With $w=0.6$, using the normal-equation residual (not rechecked explicitly), the unweighted full-iterate counts are $40$, $36$, $40$, and $21$ of $40$ at $(r,k)=(4,6),(4,8),(6,8),(6,12)$. With $w\in\{0.75,0.9\}$, again using the normal-equation residual, the unweighted full iterate succeeds in $0$ of $320$ runs at $k>r$ and $0$ of $160$ at $k=r$, consistent with the local instability in \cref{prop:sharp}, while a half-update reaches $10^{-6}$ in $158$ of the $160$ runs at $k=r$. A half-update criterion can thus report success while the full iterate has not converged.
+
+\paragraph{Rates}
+With $w=\frac12$ we used $8$ seeds at each $(r,k)\in\{(4,5),(4,6),(4,8),(5,7),(6,8),(6,10)\}$. In $47$ of the $48$ runs the explicit relative residual fell below $10^{-11}$ within $20{,}000$ iterations. For each of these runs we fitted the log residual against iteration over residuals strictly between $10^{-10}$ and $10^{-8}$. The observed rate $\rho_{\rm obs}$ is the exponential of the fitted slope. We estimated $\rho(p_\infty)$ at the last iterate using core Gram eigenvalues above $10^{-8}$, with each core basis taken from the leading $r$ left singular vectors of the final factor. With $\widehat\rho$ denoting this estimate, $|\rho_{\rm obs}-\widehat\rho|$ was below $3.72\%$ of $\widehat\rho$. The scaled error $|\rho_{\rm obs}-\widehat\rho|/(1-\widehat\rho)$ was at most $0.12$, with median $1.8\times10^{-4}$. The largest estimate was about $0.998$. F3 specified $20$ converged runs and the last decade before $10^{-9}$ (\cref{sm:tab-prereg}). In a retrospective replay of all $48$ starts, the same $47$ converged. Fitting only $10^{-9}<e<10^{-8}$ before the first crossing of $10^{-9}$ gave relative errors below $3.91\%$ against the stored $\widehat\rho$ in each of the $47$ runs.
+
+In the clean-fiber control of \cref{sec:exp-rate}, all three initial factors were $\diag(1+10^{-3},1)$. The only positive exact factors of common diagonal form are the identities. The script in \path{code/local_checks/} evaluates their Gram spectrum and records the joint factor error from initialization through round $20$.
+
+The scatter plot in \cref{fig:rate-window} compares the residual rates and spectral estimates for the $47$ overparameterized runs. The orthogonal control measures factor error directly.
+
+\paragraph{Fits for the window tests}
+For the window and clean-fiber tests we ran raw damped ALS with $w=\frac12$ for up to $20{,}000$ updates. We checked the explicit unweighted relative residual after the first update and every ten updates thereafter, stopping at the first check below $10^{-13}$. Window tests use $r\in\{4,6\}$, $k\in\{r,r+1,r+2,2r\}$, $10$ seeds each; $57$ of the $60$ runs with $k>r$ met the stopping tolerance. Each factor is perturbed by $10^{-6}G/\sqrt{nk}$ with $G$ standard Gaussian, followed by renormalization; we run up to $3000$ updates and evaluate the explicit best half-update residual after update 1, then every 25 updates from there, and after the final update. A nonfinite value or a check above $10^{-2}$ ends the test. ``Stable'' means that its final value is below $10^{-3}$ times its value after the first iteration; ``unstable'' means that a check is nonfinite, exceeds $10^{-2}$, or the final value exceeds its first value. The intermediate case is recorded as undecided. This test measures the residual. Motion along a family of exact fits, when one exists, can change the factors without changing the residual. Along a $-2$ direction the half-update residual has no linear term (\cref{lem:halfres}). The test detected growth at $w=0.7$ for the random perturbations used here. At the $20$ exact-width fits the explicit relative residual was below $10^{-13}$ and $\lmax$ ranged from about $1.337$ to $1.795$.
+
+For the exploratory replay in \cref{sec:exp-relax}, the same $57/60$ constructions met tolerance. All normalized fits $q_*$ had minimum design singular-value ratio above $0.014$. From each original perturbation we tracked the ordered unit columns at $w=1$ and $w=1/2$, recording $\|q_t-q_*\|=(\sum_{i=1}^3\|q_{t,i}-q_{*,i}\|_F^2)^{1/2}$ from initialization to the first distance above $10^{-3}$ or round $100$. Online Resource~2, \path{code/local_checks/}, contains every trace and the three unsuccessful constructions.
+
+\paragraph{Clean-fiber tests}
+At $r\in\{4,5\}$ and $k\in\{r+1,r+2,2r\}$ we used $10$ seeds per cell. Of the $60$ runs, $56$ met the stopping tolerance above. At those iterates the computed obstruction is $\max\|\Pi_{(\Ran\cJ)^\perp}D^2\Phi[\xi,\xi']\|/\|D^2\Phi[\xi,\xi']\|$ over pairs of vectors in an orthonormal basis of the numerical kernel (relative singular-value cutoff $10^{-9}$). All tested denominators exceeded the implementation cutoff $10^{-12}$. The test is nonvacuous since $\rank\cJ<r^3$ in core coordinates at all $56$ limits. Comparing $\rank\cJ$ at nearby exact points was inconclusive. At each limit we perturbed the core parameters five times by $10^{-5}g/\sqrt d$, with $g$ standard Gaussian and $d$ the number of core parameters (the advance prediction had specified perturbations of size $10^{-4}$), and projected back by damped Gauss--Newton. Only $57$ of the $280$ projections reached residual norm below $10^{-12}$ within distance $10^{-3}$ of the limit; $\rank\cJ$ was unchanged at all $57$. Of the $56$ limits, $24$ yielded at least one accepted projection and only $5$ yielded all five required by N2.
+
+\paragraph{Normalized damped map from random starts}
+For $f_{1/2}$ with $r\in\{4,6\}$, $40$ seeds, at most $5000$ iterations, criterion $H$ (normal equations, then explicit recheck): at least $39/40$ at $k\in\{r,r+1,r+2\}$ and $35/40$ and $26/40$ at $k=2r$. All flagged successes were confirmed explicitly except one at $(r,k)=(4,6)$, at $1.00003\times10^{-6}$.
+
+\subsection{Robustness}
+\label{sm:sec-robust}
+These runs use normalized parallel ALS with the protocol of \cref{sm:tab-sweep} (criterion $H$, normal-equation residual, explicit recheck unless noted otherwise).
+\emph{Order four.} Here the analogue of $r^2$ is $r^3$. At $n=10$, $r=2$, the test flagged $20$, $19$, $12$, $1$ and $20$ of $20$ starts at $k=2,3,4,7,8$, respectively, with the last count at round two. Explicit reconstruction confirmed $11$ of the $12$ flags at $k=4$. At $k=7$ the one flag gave zero confirmed hits out of $20$ starts (explicit residual $2.0\times10^{-4}$). For $r=3$, the counts at $k=3,4,5,6,26,27$ were $20$, $16$, $1$, $0$, $0$ and $20$ (round two) out of $20$.
+\emph{Noise} ($T+\sigma\|T\|_FE/\|E\|_F$, $E$ i.i.d.\ Gaussian, $\sigma=10^{-3}$, tolerance $1.5\times10^{-3}$). Success at $k=r,r+1,r+2,2r$ is $40$, $39$, $23$, $0$ of $40$ for $r=4$ and $40$, $40$, $25$, $0$ for $r=6$. A noise-free control at the same tolerance gives $31/40$ and $30/40$ at $k=r+2$ (the original batch recorded only the normal-equation flags), so the looser tolerance alone already increases the observed count. For Gaussian $E$ the noisy tensor almost surely has no exact decomposition of any tested width $k\le2r$, since the noise direction is uniform on a sphere of dimension $n^3-1$, whereas the set of tensors of rank at most $k$ has dimension at most $k(3n-2)<n^3-1$ here; the fixed points of \cref{thm:instability} do not exist there.
+\emph{Ill-conditioned term weights} (columns of $A$ scaled by factors log-uniform on $[1,100]$, $40$ seeds). Success at $k=r$ is $32/40$ and $33/40$ for $r=4,6$; at $k=r+1$ it is $9/40$ ($8$ confirmed) and $17/40$; at $k\in\{r+2,2r\}$ it is $0/40$.
+
+\subsection{First hits and planted columns}\label{sm:planted}
+The replay covered the $40$ normalized parallel runs with the validation seeds at $(r,k)=(4,5),(6,7)$. It checked explicit $H$ every round up to $3000$, recorded the first $10^{-6}$ hit and stopped at $10^{-10}$ or the cap. It found $9/20$ and $14/20$ first hits, compared with $7/20$ and $13/20$ on the validation schedule. The column norms and component matches in \cref{sec:exp-ghost} refer to the best proposal at that first hit, and the design ratios to the current iterate.
+
+Prediction G1 called for a count within $2$ of $17$ out of the $40$ starts at the tighter tolerance of $10^{-10}$ (\cref{sm:tab-prereg-cont}). Only $11$ reached it. An exploratory replay continued all $40$ starts to round $3000$. Of the $23$ with a first hit at $10^{-6}$, four met the tighter tolerance just before the final update. All four had Khatri--Rao singular-value ratio at most $1.6\times10^{-7}$ after it, below the Gram solve's truncation level. In the other $19$, $H$ grew again and ended between about $1.5\times10^{-3}$ and $0.53$.
+
+\paragraph{Planted columns}
+We take the unit-normalized true columns for $r=6$, $n=24$, add $10^{-6}$ times a standard Gaussian matrix to each factor, and append $g$ random unit (``ghost'') columns in each mode. A half-update re-solves one factor and can nearly cancel the ghost terms, so the initial best half-update residual is about $6\times10^{-6}$. For $g=1$, $4$ of $10$ runs reach $10^{-10}$; for $g=2,3$ none do. In the $26$ runs that do not, the residual first falls to between about $3.8\times10^{-9}$ and $1.7\times10^{-7}$, in $24$ of them within $30$ rounds, and then grows, ending between about $6.7\times10^{-6}$ and $0.51$.
+
+\subsection{Comparison with earlier experiments}
+\label{sm:sec-compare}
+In \cref{tab:valid} the effective design singular-value cutoffs were $10^{-12}$ for SVD and $10^{-6}$ for Gram updates. The first-hit counts differed at $k=r+1$ and at $(r,k)=(8,10)$, where only SVD recorded an $H$ hit. Whether the cutoffs explain the discrepancy remains open. For the effect of budget on $40$ starts per setting, see \cref{tab:budget}.
+
+Arvanitakis, Srinivas, and Vijayaraghavan \cite[App.~D.1--D.2]{asv25} ran their Algorithm~1 at $r\in\{8,11,14,17,20\}$ and $k\in\{r^2-2,r^2-1,r^2,r^2+1,r^2+2,r^2+r,r^2+2r\}$, with $20$ trials and at most $20$ iterations. They used $n=200$ at all five ranks and $n=500$ at $r=8$. With a squared absolute residual tolerance they observed failure below $r^2$ and success at or above $r^2$ at the tested widths. Our sweep (\cref{sm:tab-sweep}) had no hits at $r^2-1$ and round-two hits on all but one start at $r^2$. Their widths exclude our settings $k=r$, $r+1$ and the few successes at $r+2\le k\le2r$. Our sweep omitted $r^2-2$.
+
+In prediction batch~6 we used normalized parallel ALS with our factor distributions at $n=200$, $r=8$, and a relative tolerance of $10^{-6}$ for $H$ (\cref{sm:sec-n200,sm:tab-prereg-cont}). At $k=r$, only $4$ of the $10$ successful runs reached tolerance within the earlier study's $20$-round cap. At $k=r+2$, two of the ten runs reached tolerance, against prediction P3 of zero hits.
+
+\subsection{The setting \texorpdfstring{$n=200$}{n = 200} and sequential ALS in TensorLy}
+\label{sm:sec-n200}
+The parallel-ALS run at $n=200$, $r=8$ uses true factors with i.i.d.\ $\mathcal N(0,1/n)$ entries, $\mathcal N(0,1)$ initialization, $10$ trials, a cap of $300$ rounds, and a normal-equation check every round. At the first flag it reconstructs the flagged proposal and stops regardless of whether the explicit residual confirms the hit. At $k=r$ all $10$ runs succeed (explicitly confirmed), after $17$ to $30$ rounds, $4$ of them within $20$ rounds. At $k=r+2$, $2$ runs succeed, after $180$ and $195$ rounds; $7$ did not reach $10^{-6}$ within $300$ rounds (best normal-equation residual between $1.1\times10^{-5}$ and $3.8\times10^{-4}$); the remaining run was flagged at round $96$ with explicit residual $1.9\times10^{-3}$ and counts as a failure.
+
+For sequential ALS, \cite[App.~D.1--D.3]{asv25} used TensorLy's \texttt{parafac} \cite{kossaifi16} with caps of $100$ iterations at $n=500$ and $20$ at $n=1000$, and observed that $k<r^2$ can suffice. We ran ten tensors with $n=200$, $r=8$, and i.i.d.\ $\mathcal N(0,1)$ factors (TensorLy~0.10.0; convergence tolerance disabled in the $3000$-iteration arms; success at relative error $10^{-6}$). At $k=r$, sequential ALS succeeds in $2/10$ runs with TensorLy's random initialization (i.i.d.\ uniform $[0,1)$ entries) and $100$ iterations, $4/10$ with $3000$ iterations, $6/10$ with $\mathcal N(0,1)$ initialization and $100$ iterations, and $8/10$ with both changes. At $k=2r$ the counts are $0$, $3$, $0$, and $6$ of $10$.
+
+\subsection{Advance predictions}\label{sm:sec-prereg}
+The author recorded each file's SHA-256 hash and timestamp before its runs, without third-party registration. Labels restart in each batch. In E4--E6 the ``window'' is $k\in\{r+2,2r\}$. E3 and the round-two part of E4 test the explicit mode-$1$ proposal at tolerance $10^{-8}$. Batch~1 followed the linearization and preceded \cref{thm:instability}, which rules out T5 at nondegenerate exact limits. The parallel search for T5 used the same direct block solver as the sequential search in \cref{sm:spectra}. At all $24$ refined parallel fits the smallest Khatri--Rao singular-value ratio was below $2\times10^{-8}$.
+
+\begin{table}[!tp]
+\footnotesize
+\caption{All advance predictions and outcomes.}
+\label{sm:tab-prereg}
+\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.52\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}@{}}
+\toprule
+Batch & Prediction & Outcome\\
+\midrule
+1 (\texttt{4ee4a9eb}) & E1: parallel, $k=r$ success $\ge0.9$ in all 6 cells & pass\\
+ & E2: parallel, $k\in\{r+2,r+4,2r,r^2-1\}$ success $\le0.05$ & fail in one cell, $n=48$, $r=4$, $k=6$ (5/20)\\
+ & E3: two-round exactness at $k=r^2$ $\ge0.95$ & pass\\
+ & E4: order 4, $k=r$ $\ge0.8$; window $\le0.1$; round-two hits $\ge0.9$ at $r^3$ and $\le0.1$ at $r^3-1$ & pass; fail (12/20); pass\\
+ & E5: noise, $k=r$ $\ge0.8$; window $\le0.1$ & pass; fail (23/40, 25/40)\\
+ & E6: term weights, $k=r$ $\ge0.7$; window $\le0.1$ & pass; pass\\
+ & E7: sequential, $k\in\{r+1,r+2\}$ $\ge0.9$ & pass\\
+ & T1, T2: spectrum in $[-2,1]$ within $10^{-8}$ at all tested fits. At the Gaussian true fits ($k=r$, $n=24$), spectral radius below $1$ after removing scaling and neutral modes. With orthogonal factors the reduced derivative vanishes & pass; orthogonal case by \cref{thm:exactwidth}, not tested numerically\\
+ & T3, T4: an eigenvalue below $-1$ outside the scaling modes in $\ge95\%$ of fits with $r+2\le k\le\min(2r,r^2-1)$ (T3), and an extra $-2$ in $\ge95\%$ (T4) & pass\\
+ & T5: $\ge90\%$ of successful parallel $k=r+1$ limits linearly stable & fail as scored; stability at singular limits unresolved\\
+ & T6: sequential linearization has spectral radius $\le1+10^{-8}$ at all tested fits & pass\\
+2 (\texttt{af59ac9e}) & R1: relaxed (balanced), $w=\frac12$, $k\in\{r+1,r+2,r+4,2r\}$, $r\in\{4,6,8\}$: success $\ge0.8$ in $\ge10$ of the 12 listed cells & pass (10/12; 9 of 11 distinct cells)$^{a}$\\
+ & R2: relaxed (balanced), $w=0.8$, $k\in\{r+2,2r\}$: success $\le0.2$ in every cell & fail (above $0.2$ in all six cells)$^{a}$\\
+ & L1: TensorLy, earlier setting ($n=200$, $r=8$, random init., cap $100$): mean relative error $\ge0.05$ at $k=r$; L2: $\mathcal N(0,1)$ init., $3000$ iterations: success $\ge5/10$ at $k=r$ and $\ge7/10$ at $k=2r$ & pass (mean $0.30$; $2/10$ succeed); fail ($8/10$; $6/10$)\\
+3 (\texttt{8ea3420e}) & F1: raw $g_{1/2}$, full-iterate success $\ge0.8$ in $\ge9/11$ cells, with $\ge90\%$ of successes nondegenerate & pass\\
+ & F2: in each cell, nondegenerate full-iterate success $\ge0.7$ at $w=0.6$ and $\le0.1$ at $w=0.75,0.9$ & fail (0.525 at $r=6$, $k=12$); pass\\
+ & F3: observed rate within 15\% of $\rho$ ($20$ runs, last decade before $10^{-9}$) & original window differed; relative error below $3.91\%$ in all $47$ retrospective fits over the specified decade\\
+ & F4: at $\ge95\%$ of $40$ nondegenerate limits, $\rank D\Phi$ agrees with the ranks at five random points within $10^{-3}$ & fail$^{b}$\\
+ & F5: raw $g_{1/2}$ at $k=r$ $\ge0.9$ & pass\\
+4 (\texttt{16bf500c}) & N1a: $k=r$, $w_*=2/\lmax$. All $20$ have $\lmax\le3-10^{-6}$. Stability in $\ge18/20$ at $(2/3+w_*)/2$, instability in $\ge18/20$ at $\min(w_*+0.05,0.98)$ (skip if $w_*+0.05\ge1$) & pass; ``above'' not scorable ($2/\lmax>1$)\\
+ & N1b: $k>r$, all $\lmax\ge3-10^{-8}$. Instability at $w=0.7$ in $\ge95\%$, stability at $w=0.5$ in $\ge90\%$ & pass (57/57)\\
+ & N2: at $\ge90\%$ of $30$ limits, obstruction below $10^{-8}$ and equal ranks at five nearby exact points from $10^{-4}$ perturbations & basis-pair test passed at $56/56$ limits; rank test inconclusive ($10^{-5}$ scale, $57/280$ accepted)\\
+ & N3: long budget rescues $\ge80\%$ of slow runs & fail (25/35)\\
+ & N4: raw full-iterate success $\le0.05$ at $k=r$ for $w=0.75,0.9$ & pass (0/160)\\
+ & N5: $f_{1/2}$ success $\ge0.8$ at $k\le r+2$ & pass\\
+\bottomrule
+\end{tabular}
+\par
+{\footnotesize $^{a}$Both scores use the implementation, which balanced the proposals before mixing. Replaying the written protocol, which omits this step, gave the same verdicts (\cref{sm:sec-prereg}).\par
+$^{b}$At all $47$ tested limits, $\rank D\Phi$ was lower than at random points within distance $10^{-3}$ (deficits 4 to 22). Such points are generically off the exact set, so this does not bear on cleanness, which concerns the rank along the exact set.}
+\end{table}
+
+\begin{table}[!tp]
+\footnotesize
+\caption{Advance predictions and outcomes (continued). $N_H$ and $N_W$ count proposal and full-iterate hits.}
+\label{sm:tab-prereg-cont}
+\centering
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.52\linewidth}>{\raggedright\arraybackslash}p{0.27\linewidth}@{}}
+\toprule
+Batch & Prediction & Outcome\\
+\midrule
+5 (\texttt{1bad5173}) & V1: explicit $H$ counts of parallel ALS within 2 of the original runs & pass\\
+ & V2: confirm $\ge80\%$ of Gram flags at $k=r+1$ & pass (36/40)\\
+ & V3: SVD solves change $k=r+1$ counts by $\le4$ & fail (3, 8, 18 vs.\ 7, 13, 16)\\
+ & V4: Gram parallel, $N_W\ge0.9N_H$ pooled at $k=r$, $N_W\le N_H$ per cell at $k\ge r+2$. V5: normalized damped, $|N_W-N_H|\le2$ per cell at $k\le r+2$ & pass; pass\\
+ & V6: explicit $H$ at round two $\le10^{-8}$ at $k=r^2$ & pass (max $H$ $\le3.2\times10^{-14}$)\\
+ & V7: raw damped $W$ counts not below the original runs minus 2 & pass$^{c}$\\
+6 (\texttt{a4b8a620}) & P1--P3: $n=200$, $r=8$: $k=r$ $\ge8/10$; $\le5/10$ within 20 rounds; $k=r+2$ 0/10 & pass; pass; fail (2/10)\\
+7 (\texttt{5e4a7a51}) & G1: $k=r+1$, explicit stops at $10^{-10}$, count within 2 of 17 & fail (11)\\
+ & G2: at every stop, minimum design singular-value ratio $\le10^{-6}$ and best half-update with a ghost (updated column norm $\le10^{-5}$ times the largest) or duplicate (two fitted columns each matching the same true term with product of three $|\cos|$ $\ge0.999$)$^{d}$ & fail (ratio $\le10^{-6}$ at 4/11; ghost or duplicate at 8/11; both at 1/11)\\
+ & G3: at every stop, $r$ columns align with the true components, $|\cos|\ge0.999$ in each mode & fail (8/11)\\
+ & B: planted ghosts, counts within 1 of 9, 4, 2 at $10^{-10}$ & fail (4, 0, 0)\\
+ & C: noise-free control at $1.5\times10^{-3}$, $k=r+2$, $\le10/40$ & fail (31/40, 30/40 by the original normal-equation check)\\
+8 (\texttt{8413fe22}) & B1--B3: budget $12{,}000$: $k=r+1$ $\ge16/40$ ($r=4$), $\ge26/40$ ($r=6$); $k=r+2$ $\le8/40$ & pass (32, 36; 1, 4)\\
+ & B4: 3000-round counts within 3 of \cref{sm:tab-sweep} & fail (15 vs.\ 8; 25 vs.\ 21)\\
+ & B5, B6: $k=r^2$: round-two $H$ $\le10^{-8}$ in $\ge19/20$; $W$ $\le10^{-6}$ in $\le2/20$ & pass (20/20, 20/20; 0, 0)\\
+ & B7: $k=r^2$: half-update residual at round 3000 $>10^{-3}$ in $\ge15/20$ & fail (3/20, 4/20)\\
+9 (\texttt{5ef6b929}) & T1, T3: TensorLy, $\mathcal N(0,1)$ init., 100 iterations: $k=r$ $\le4/10$; $k=2r$ 0/10 & fail (6/10); pass\\
+ & T2: TensorLy random init., 3000 iterations, $k=r$ $\ge3/10$ & pass (4/10)\\
+\bottomrule
+\end{tabular}
+\par
+{\footnotesize $^{c}$The prediction specified balanced starts. The comparison used the original unbalanced starts.\par
+$^{d}$The code used $0.999^3$. Both thresholds flag the same runs at the $11$ stops.}
+\end{table}
+
+R1 and R2 used $20$ seeds per cell and a budget of $3000$ rounds. Let $\operatorname{bal}$ rescale each component's three columns to the geometric mean of their norms. Starting from balanced factors $p$, the runs tested the three proposals $g(p)$ at each round by the normal-equation flag $H\le10^{-6}$, without explicit rechecks. If the test fails, the written protocol calls for $\operatorname{bal}((1-w)p+w\,g(p))$, whereas the implementation uses $\operatorname{bal}((1-w)p+w\operatorname{bal}(g(p)))$. Balancing preserves the tensor represented by the proposals. It can change the mixed iterate because the proposals are added column by column to the current factors. \Cref{sm:tab-prereg} scores the implementation. In R2 the cells $(r,k)=(4,6)$, $(4,8)$, $(6,8)$, $(6,12)$, $(8,10)$, $(8,16)$ had $20$, $20$, $19$, $13$, $20$, and $6$ hits out of $20$, respectively. These runs recorded no degeneracy diagnostic.
+
+A retrospective replay of the implementation matched the archive for all $340$ distinct settings, including the first round of every hit. Replaying the written order with the same seeds, solver, budget and threshold changed the hit status of $43$ settings. R1 still reached at least $16/20$ in $10$ of the $12$ listed cells. For R2 the counts in the same order were $20$, $18$, $20$, $11$, $20$, and $8$. Thus R1 passed and R2 failed under both orders.
+
+Batch~3 used the raw damped map $g_w$.
+
+\subsection{Code and data}
+In Online Resource~2, run \texttt{python3 summarize\_article.py} in \path{code/} to reproduce \cref{tab:valid}, counting each method, rank, width and seed once. Its square-width results accompany \cref{sec:exp-r2}, its spectra \cref{sec:exp-spectra}, and its scale-drift counts \cref{sm:protocol}. The prediction files use \texttt{f\_w} for the raw map $g_w$ and \texttt{hf\_w} for the normalized map $f_w$. The README locates the figure scripts, witnesses, predictions and rechecks. To repeat the principal batches, run \texttt{python3 rerun\_fresh.py} with a new output directory as its argument.
+
+\newpage
+\bibliography{refs}
+\end{document}

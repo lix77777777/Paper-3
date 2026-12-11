@@ -1,0 +1,9 @@
+('asv', 8) N=10 success=2 mean_err=0.3017 errs=[0.0, 0.35228, 0.31413, 0.32057, 0.45716, 0.4866, 0.34461, 0.0, 0.35773, 0.38346]
+('asv', 16) N=10 success=0 mean_err=0.0012 errs=[0.00051, 0.00046, 0.00089, 0.00107, 0.00299, 0.00086, 0.00075, 0.00035, 0.00191, 0.00191]
+('long', 8) N=10 success=8 mean_err=0.0706 errs=[0.0, 0.0, 0.0, 0.0, 0.33577, 0.37021, 0.0, 0.0, 0.0, 0.0]
+('long', 16) N=10 success=6 mean_err=0.0000 errs=[2e-05, 2e-05, 0.0, 0.0, 0.0, 0.0, 2e-05, 0.0, 0.0, 0.0]
+R1 (w=1/2, >=0.8 in >=10 of 12 listed cells; r=4 has k=r+4=2r so that cell is listed twice): 10 /12 -> PASS
+   distinct cells passing: 9 / 11
+R2 (w=0.8 window <=0.2): FAIL [(4, 6, np.float64(1.0)), (4, 8, np.float64(1.0)), (6, 8, np.float64(0.95)), (6, 12, np.float64(0.65)), (8, 10, np.float64(1.0)), (8, 16, np.float64(0.3))]
+L1 (asv k=8 mean err >=0.05): PASS
+L2 (long: k=8 >=0.5 [0.8], k=16 >=0.7 [0.6]): FAIL

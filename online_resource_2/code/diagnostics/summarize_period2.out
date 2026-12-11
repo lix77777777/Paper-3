@@ -1,0 +1,18 @@
+runs 40 max relative deviation of H,W from archived traces 0.0
+3 med_d1 min 0.975 median 0.987 max 0.993
+3 med_d2 min 0.125 median 0.153 max 0.173
+3 med_ratio min 0.127 median 0.156 max 0.178
+3 med_d2_first min 0.125 median 0.15 max 0.178
+3 med_d2_second min 0.124 median 0.152 max 0.184
+3 W_min min 0.327 median 0.457 max 0.53
+3 W_max min 0.844 median 0.889 max 0.939
+4 med_d1 min 0.981 median 0.997 max 0.999
+4 med_d2 min 0.0396 median 0.0649 max 0.117
+4 med_ratio min 0.0396 median 0.065 max 0.12
+4 med_d2_first min 0.0395 median 0.0628 max 0.119
+4 med_d2_second min 0.0393 median 0.0636 max 0.116
+4 W_min min 0.418 median 0.557 max 0.657
+4 W_max min 0.827 median 0.9 max 0.939
+phase medians of W: lower phase 0.530-0.755, upper phase 0.698-0.849
+all med_ratio min 0.0396 median 0.124 max 0.178
+W at last check: min 0.420 max 0.881

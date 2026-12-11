@@ -1,0 +1,9 @@
+Construction attempts, fitted: 60 57
+Smallest relative design singular value: 0.01485123604174909
+Largest raw relative fit residual: 9.949504452813252e-14
+Initial joint Frobenius distance range: 1.5460791027021667e-06 1.7614210753446163e-06
+undamped exits: 57 of 57 first crossing rounds: (5, 17)
+half_damped exits: 0 of 57 first crossing rounds: none
+Exact-width factor control. Gram bound: 0.5000000000000002
+Consecutive error ratios over 20 rounds: 0.498501997503064 0.5007482503148342
+Largest absolute difference from bound: 0.0014980024969362127

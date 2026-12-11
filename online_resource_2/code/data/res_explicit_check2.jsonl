@@ -1,0 +1,1180 @@
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 4, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 14, "explicit": 0.001281982062542329}
+{"part": "D", "r": 4, "k": 4, "seed": 7, "succ": true, "it": 46, "explicit": 8.761455247825063e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 27, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 140, "explicit": 0.001092143264632151}
+{"part": "D", "r": 4, "k": 5, "seed": 10, "succ": true, "it": 43, "explicit": 8.373051070375293e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 11, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 421, "explicit": 0.0007460666183910226}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 32, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 229, "explicit": 0.0013468787202523353}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 33, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 7, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 29, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 31, "explicit": 0.0014612069560401906}
+{"part": "D", "r": 4, "k": 5, "seed": 37, "succ": true, "it": 56, "explicit": 8.684459763569683e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 28, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 1, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 35, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 154, "explicit": 8.045641432127041e-07}
+{"part": "D", "r": 6, "k": 8, "seed": 33, "succ": true, "it": 58, "explicit": 9.505136320165067e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 36, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 653, "explicit": 6.891972780207707e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 4, "seed": 2, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 36, "explicit": 8.48685733903747e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 17, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 200, "explicit": 0.00132233078525151}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 5, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 11, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 61, "explicit": 6.766348743707355e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 11, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 7, "seed": 0, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 18, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 28, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 211, "explicit": 0.0013605730764379407}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 34, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 495, "explicit": 8.448074657475435e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 19, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 7, "seed": 16, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 7, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 6, "seed": 38, "succ": true, "it": 76, "explicit": 9.980615045395438e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 5, "seed": 11, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 21, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 5, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 130, "explicit": 0.0011014857426422137}
+{"part": "D", "r": 4, "k": 4, "seed": 34, "succ": true, "it": 67, "explicit": 9.253963134025224e-07}
+{"part": "D", "r": 4, "k": 6, "seed": 14, "succ": true, "it": 46, "explicit": 9.260685295869123e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 31, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 12, "explicit": 0.0014822804873698332}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 1, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 39, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 8, "seed": 17, "succ": true, "it": 63, "explicit": 9.980676486250303e-07}
+{"part": "D", "r": 6, "k": 12, "seed": 2, "succ": true, "it": 1822, "explicit": 9.990315475457002e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 34, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 350, "explicit": 0.0014954852464817388}
+{"part": "D", "r": 4, "k": 6, "seed": 26, "succ": true, "it": 113, "explicit": 9.45660731510924e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 24, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 3, "seed": 3, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 24, "explicit": 8.206541947254631e-07}
+{"part": "D", "r": 4, "k": 5, "seed": 7, "succ": true, "it": 39, "explicit": 7.415461472874779e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 38, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 1715, "explicit": 7.064670411977847e-07}
+{"part": "D", "r": 6, "k": 8, "seed": 39, "succ": true, "it": 282, "explicit": 9.678980994820298e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 8, "seed": 10, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 3.726756895590796e-14}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 27, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 33, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 16, "explicit": 0.0011104971651531357}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 0, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 15, "explicit": 0.001336398374671007}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 36, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 12, "seed": 4, "succ": true, "it": 1347, "explicit": 9.986361712440409e-07}
+{"part": "D", "r": 6, "k": 7, "seed": 36, "succ": true, "it": 65, "explicit": 8.825284496279158e-07}
+{"part": "D", "r": 4, "k": 8, "seed": 35, "succ": true, "it": 154, "explicit": 9.822165741515012e-07}
+{"part": "D", "r": 4, "k": 8, "seed": 18, "succ": true, "it": 169, "explicit": 9.59522495392847e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 26, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 5, "seed": 8, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 3, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 6, "seed": 30, "succ": true, "it": 82, "explicit": 9.52416376884003e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 16, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 10, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 259, "explicit": 6.22644452382839e-07}
+{"part": "D", "r": 6, "k": 7, "seed": 32, "succ": true, "it": 62, "explicit": 9.280015633148747e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 30, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 23, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 1924, "explicit": 7.90858789738848e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 18, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 21, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 23, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 12, "explicit": 0.0013070871211489246}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 35, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 893, "explicit": 0.001220807065443547}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 32, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 19, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 19, "explicit": 0.0014544577055175861}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 17, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 8, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 44, "explicit": 0.0013946007522986832}
+{"part": "D", "r": 4, "k": 6, "seed": 36, "succ": true, "it": 107, "explicit": 9.743616472844127e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 5, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 22, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 18, "explicit": 0.0013252628742094507}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 8, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 22, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 12, "seed": 24, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 5, "seed": 12, "succ": true, "it": 96, "explicit": 9.846451551511493e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 13, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 105, "explicit": 5.052256593850478e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 11, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 27, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 16, "explicit": 0.0011708985971256368}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 7, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 37, "explicit": 0.0012853419151562153}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 39, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 6, "seed": 7, "succ": true, "it": 46, "explicit": 7.984472685293155e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 14, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 20, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 25, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 53, "explicit": 0.001338861094039278}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 24, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 4, "seed": 4, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 24, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 164, "explicit": 0.0011783519153430928}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 36, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 24, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 34, "explicit": 6.637432639888305e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 8, "seed": 0, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 2.9751777861683683e-13}
+{"part": "D", "r": 4, "k": 6, "seed": 27, "succ": true, "it": 88, "explicit": 9.614712189960638e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 28, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 262, "explicit": 9.374520838950438e-07}
+{"part": "D", "r": 4, "k": 4, "seed": 17, "succ": true, "it": 53, "explicit": 7.856845799643792e-07}
+{"part": "D", "r": 4, "k": 4, "seed": 21, "succ": true, "it": 722, "explicit": 8.85325381667398e-07}
+{"part": "D", "r": 4, "k": 4, "seed": 20, "succ": true, "it": 50, "explicit": 8.748207384472374e-07}
+{"part": "D", "r": 4, "k": 4, "seed": 19, "succ": true, "it": 47, "explicit": 8.977543755080351e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 31, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 1346, "explicit": 6.467289043558372e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 28, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 628, "explicit": 0.0012671207248240914}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 38, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 4, "seed": 11, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 244, "explicit": 8.330457942127084e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 26, "seed": 4, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 39, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 8, "seed": 24, "succ": true, "it": 123, "explicit": 9.44283877582535e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 22, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 694, "explicit": 0.0013750671716992642}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 35, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 4, "seed": 2, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 553, "explicit": 2.87975602010506e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 33, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 448, "explicit": 0.0013402450167806427}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 5, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 18, "explicit": 0.0014796118867646123}
+{"part": "D", "r": 4, "k": 5, "seed": 26, "succ": true, "it": 44, "explicit": 7.265910329917438e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 3, "seed": 19, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 23, "explicit": 7.51444940551583e-07}
+{"part": "D", "r": 6, "k": 12, "seed": 27, "succ": true, "it": 285, "explicit": 9.821443909160058e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 0, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 12, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 9, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 8, "seed": 35, "succ": true, "it": 66, "explicit": 9.150549446073493e-07}
+{"part": "D", "r": 4, "k": 6, "seed": 16, "succ": true, "it": 50, "explicit": 9.145387941252182e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 38, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 524, "explicit": 0.0013413315231577175}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 27, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 7, "seed": 14, "succ": true, "it": 55, "explicit": 8.568254000455349e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 4, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 8, "seed": 1, "succ": true, "it": 61, "explicit": 9.665954599304015e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 5, "seed": 7, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 12, "seed": 3, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 27, "seed": 7, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 2.1536744487396123e-13}
+{"part": "D", "r": 4, "k": 4, "seed": 0, "succ": true, "it": 692, "explicit": 8.80345932623007e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 6, "seed": 0, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 4, "seed": 29, "succ": true, "it": 74, "explicit": 7.426296413508571e-07}
+{"part": "D", "r": 6, "k": 12, "seed": 20, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 11, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 358, "explicit": 0.0013515429099027081}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 5, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 1875, "explicit": 7.353363445582627e-07}
+{"part": "D", "r": 6, "k": 8, "seed": 36, "succ": true, "it": 608, "explicit": 9.996629813661971e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 32, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 94, "explicit": 5.586304864336983e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 39, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 23, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 21, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 63, "explicit": 0.001200203346529268}
+{"part": "D", "r": 4, "k": 4, "seed": 4, "succ": true, "it": 76, "explicit": 9.326447372660471e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 4, "seed": 13, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 26, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 8, "seed": 39, "succ": true, "it": 50, "explicit": 9.222237002243782e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 13, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 37, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 13, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 16, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 39, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 14, "explicit": 0.0013678674798411944}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 34, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 7, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 305, "explicit": 8.030088404760996e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 1, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 3, "seed": 13, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 16, "explicit": 8.056904321725437e-07}
+{"part": "D", "r": 4, "k": 5, "seed": 31, "succ": true, "it": 44, "explicit": 8.651600144025596e-07}
+{"part": "D", "r": 4, "k": 5, "seed": 34, "succ": true, "it": 56, "explicit": 9.729486118374258e-07}
+{"part": "D", "r": 4, "k": 6, "seed": 13, "succ": true, "it": 70, "explicit": 9.362474087369522e-07}
+{"part": "D", "r": 6, "k": 12, "seed": 14, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 22, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 6, "seed": 21, "succ": true, "it": 3828, "explicit": 8.010410776942181e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 4, "seed": 6, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 61, "explicit": 6.01384551156243e-07}
+{"part": "D", "r": 4, "k": 4, "seed": 14, "succ": true, "it": 70, "explicit": 8.566461211892998e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 30, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 12, "explicit": 0.0012830304162469977}
+{"part": "D", "r": 4, "k": 8, "seed": 27, "succ": true, "it": 150, "explicit": 9.948452005358983e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 13, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 47, "explicit": 0.0010399240030564056}
+{"part": "D", "r": 4, "k": 4, "seed": 1, "succ": true, "it": 55, "explicit": 8.085268311066588e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 2, "seed": 8, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 12, "explicit": 7.279777700859718e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 4, "seed": 12, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 35, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 366, "explicit": 0.0013105113556488787}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 35, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 10, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 4, "seed": 8, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 44, "explicit": 1.8040120221501007e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 11, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 22, "explicit": 0.0013479948968319261}
+{"part": "D", "r": 6, "k": 12, "seed": 21, "succ": true, "it": 1560, "explicit": 9.980407712171003e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 6, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 5, "seed": 32, "succ": true, "it": 36, "explicit": 8.897977134423595e-07}
+{"part": "D", "r": 6, "k": 12, "seed": 25, "succ": true, "it": 1244, "explicit": 9.999339342304084e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 33, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 46, "explicit": 9.230244884046059e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 18, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 36, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 18, "explicit": 0.0013461497453647932}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 26, "seed": 19, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 12, "seed": 17, "succ": true, "it": 566, "explicit": 9.926241003680964e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 0, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 8, "seed": 38, "succ": true, "it": 62, "explicit": 8.908593046283478e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 1, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 24, "explicit": 0.0013734204297100087}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 4, "seed": 14, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 284, "explicit": 2.851334386591734e-07}
+{"part": "D", "r": 6, "k": 12, "seed": 32, "succ": true, "it": 877, "explicit": 9.9946731209911e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 2, "seed": 17, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 9, "explicit": 4.877796339493577e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 13, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 25, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 23, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 15, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 12, "seed": 18, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 32, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 934, "explicit": 5.952154432156296e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 26, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 8, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 41, "explicit": 0.0011337296610161895}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 10, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 6, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 19, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 354, "explicit": 4.054094054712268e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 34, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 23, "explicit": 0.0013015067080134066}
+{"part": "D", "r": 6, "k": 7, "seed": 33, "succ": true, "it": 115, "explicit": 7.888053715568738e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 37, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 7, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 21, "explicit": 0.0012560302504367289}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 4, "seed": 8, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 32, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 8, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 38, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 156, "explicit": 6.792954319254138e-07}
+{"part": "D", "r": 6, "k": 7, "seed": 24, "succ": true, "it": 49, "explicit": 7.65681048985109e-07}
+{"part": "D", "r": 4, "k": 6, "seed": 33, "succ": true, "it": 34, "explicit": 9.553641073258162e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 3, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 8, "seed": 28, "succ": true, "it": 309, "explicit": 9.899644789523614e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 7, "seed": 4, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 0, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 90, "explicit": 0.0012430175742471864}
+{"part": "D", "r": 6, "k": 8, "seed": 29, "succ": true, "it": 414, "explicit": 9.859724332942328e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 34, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 1782, "explicit": 0.0014368034095616578}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 3, "seed": 7, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 22, "explicit": 4.67931324401614e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 21, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 24, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 5, "seed": 23, "succ": true, "it": 72, "explicit": 9.841781099170715e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 38, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 4, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 22, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 1, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 8, "seed": 10, "succ": true, "it": 167, "explicit": 9.602626545019644e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 3, "seed": 11, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 60, "explicit": 4.102049023992631e-07}
+{"part": "D", "r": 6, "k": 6, "seed": 2, "succ": true, "it": 60, "explicit": 9.396622102288289e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 3, "seed": 12, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 264, "explicit": 8.229363081608887e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 38, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 27, "seed": 18, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 1.670897178758252e-13}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 27, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 40, "explicit": 6.330844180453486e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 4, "seed": 1, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 2, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 21, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 35, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 16, "explicit": 0.0011740712240018933}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 25, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 7, "seed": 6, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 4, "seed": 14, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 113, "explicit": 8.862508099323312e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 4, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 1, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 8, "seed": 31, "succ": true, "it": 103, "explicit": 9.91269347983499e-07}
+{"part": "D", "r": 4, "k": 5, "seed": 14, "succ": true, "it": 58, "explicit": 9.334102006897922e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 15, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 1032, "explicit": 0.0013791446473252957}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 7, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 8, "seed": 14, "succ": true, "it": 593, "explicit": 9.981742495542828e-07}
+{"part": "D", "r": 6, "k": 7, "seed": 22, "succ": true, "it": 67, "explicit": 8.518703745587677e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 33, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 94, "explicit": 7.749907461707464e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 39, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 23, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 692, "explicit": 0.0014363539484622686}
+{"part": "D", "r": 6, "k": 8, "seed": 7, "succ": true, "it": 64, "explicit": 9.510518991616056e-07}
+{"part": "D", "r": 6, "k": 6, "seed": 39, "succ": true, "it": 44, "explicit": 9.412093701225648e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 31, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 456, "explicit": 0.0011621300396994435}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 11, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 35, "explicit": 0.0011496809377314417}
+{"part": "D", "r": 4, "k": 4, "seed": 8, "succ": true, "it": 59, "explicit": 7.787905702399311e-07}
+{"part": "D", "r": 4, "k": 8, "seed": 3, "succ": true, "it": 387, "explicit": 9.830640659371248e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 15, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 26, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 6, "seed": 23, "succ": true, "it": 78, "explicit": 9.902250669545171e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 1, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 16, "explicit": 0.0013578586633324278}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 18, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 18, "explicit": 0.0012622577928734675}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 12, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 26, "seed": 5, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 7, "seed": 14, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 8, "seed": 25, "succ": true, "it": 582, "explicit": 9.887731324878974e-07}
+{"part": "D", "r": 6, "k": 7, "seed": 31, "succ": true, "it": 51, "explicit": 8.546260420876196e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 27, "seed": 11, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 5.034891235215989e-13}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 4, "seed": 19, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 387, "explicit": 3.525218389917087e-08}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 26, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 364, "explicit": 0.0012660045516970156}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 28, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 110, "explicit": 0.0010656077807655604}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 5, "seed": 14, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 4, "seed": 28, "succ": true, "it": 47, "explicit": 8.429853046483991e-07}
+{"part": "D", "r": 4, "k": 4, "seed": 23, "succ": true, "it": 56, "explicit": 8.709838587751168e-07}
+{"part": "D", "r": 4, "k": 4, "seed": 13, "succ": true, "it": 58, "explicit": 8.834790797563357e-07}
+{"part": "D", "r": 6, "k": 8, "seed": 26, "succ": true, "it": 90, "explicit": 9.853871465143757e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 23, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 62, "explicit": 0.0014937989122373319}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 12, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 5, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 8, "seed": 7, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 25, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 1, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 4, "seed": 39, "succ": true, "it": 55, "explicit": 9.987569884181208e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 21, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 850, "explicit": 0.0013141484148477575}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 5, "seed": 6, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 13, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 28, "explicit": 0.0014520254400291854}
+{"part": "D", "r": 4, "k": 6, "seed": 8, "succ": true, "it": 172, "explicit": 9.550679350815183e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 33, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 16, "explicit": 0.00147056957990867}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 0, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 6, "seed": 24, "succ": true, "it": 60, "explicit": 9.308817077671684e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 22, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 48, "explicit": 0.0014721491577303675}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 38, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 25, "explicit": 5.467705588340399e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 4, "seed": 16, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 38, "explicit": 4.532579994526021e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 7, "seed": 13, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 4, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 17, "explicit": 0.001217353935506954}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 25, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 6, "seed": 18, "succ": true, "it": 72, "explicit": 9.61050579507363e-07}
+{"part": "D", "r": 6, "k": 8, "seed": 23, "succ": true, "it": 168, "explicit": 9.493515553553881e-07}
+{"part": "D", "r": 6, "k": 6, "seed": 3, "succ": true, "it": 57, "explicit": 9.533947078149614e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 5, "seed": 15, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 7, "seed": 12, "succ": true, "it": 81, "explicit": 9.721634915565665e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 26, "seed": 12, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 29, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 3, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 6, "seed": 34, "succ": true, "it": 101, "explicit": 9.987070647855812e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 28, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 12, "seed": 22, "succ": true, "it": 2635, "explicit": 9.987157916547119e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 23, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 7, "seed": 27, "succ": true, "it": 70, "explicit": 8.383197785283449e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 30, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 72, "explicit": 0.0013047084158992184}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 15, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 12, "seed": 8, "succ": true, "it": 1791, "explicit": 9.994038466664947e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 4, "seed": 10, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 47, "explicit": 4.929108941287857e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 30, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 26, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 178, "explicit": 6.361916073258217e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 36, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 2, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 1105, "explicit": 7.966964628542327e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 10, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 4, "seed": 10, "succ": true, "it": 37, "explicit": 7.516769983458214e-07}
+{"part": "D", "r": 4, "k": 5, "seed": 16, "succ": true, "it": 49, "explicit": 9.709839059317132e-07}
+{"part": "D", "r": 6, "k": 7, "seed": 34, "succ": true, "it": 67, "explicit": 8.742148582869321e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 7, "seed": 9, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 27, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 7, "seed": 38, "succ": true, "it": 60, "explicit": 9.47360351184245e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 35, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 39, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 25, "explicit": 0.0014461917809969588}
+{"part": "D", "r": 6, "k": 12, "seed": 15, "succ": true, "it": 647, "explicit": 9.9510648641244e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 3, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 801, "explicit": 8.725005315548498e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 34, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 130, "explicit": 6.466039586169235e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 6, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 307, "explicit": 0.0014546483043851334}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 5, "seed": 18, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 18, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 334, "explicit": 0.00134560509494086}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 3, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 10, "explicit": 0.001471767438346194}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 37, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 279, "explicit": 0.0011880730094203926}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 23, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 1, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 22, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 2, "seed": 4, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 12, "explicit": 1.9058374448762504e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 3, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 281, "explicit": 7.864503233086739e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 4, "seed": 17, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 74, "explicit": 8.335088155215675e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 17, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 6, "seed": 24, "succ": true, "it": 89, "explicit": 9.95103609816502e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 19, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 16, "explicit": 0.0012207179836658435}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 26, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 11, "explicit": 0.0011161156366708029}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 2, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 38, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 20, "explicit": 0.0011376957049590998}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 9, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 13, "explicit": 0.0011338942214436164}
+{"part": "D", "r": 4, "k": 8, "seed": 11, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 2, "seed": 10, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 13, "explicit": 2.1805376228721565e-07}
+{"part": "D", "r": 6, "k": 6, "seed": 5, "succ": true, "it": 97, "explicit": 9.03405540025639e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 25, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 275, "explicit": 0.0013995517103448363}
+{"part": "D", "r": 6, "k": 12, "seed": 38, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 5, "seed": 29, "succ": true, "it": 42, "explicit": 8.32198528494806e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 30, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 138, "explicit": 0.0013320726326713464}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 21, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 193, "explicit": 7.588874365270761e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 31, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 6, "seed": 32, "succ": true, "it": 79, "explicit": 9.149314135168035e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 14, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 618, "explicit": 0.001431133980454305}
+{"part": "D", "r": 4, "k": 8, "seed": 29, "succ": true, "it": 3460, "explicit": 9.989513372589175e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 8, "seed": 2, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 6.393244943770152e-14}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 4, "seed": 15, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 692, "explicit": 7.416601437719472e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 6, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 11, "explicit": 0.0012142712755724586}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 6, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 6, "seed": 20, "succ": true, "it": 73, "explicit": 7.419264972236857e-07}
+{"part": "D", "r": 6, "k": 8, "seed": 34, "succ": true, "it": 290, "explicit": 9.70447823680053e-07}
+{"part": "D", "r": 6, "k": 7, "seed": 19, "succ": true, "it": 73, "explicit": 9.757348521606936e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 14, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 141, "explicit": 9.356461022866125e-07}
+{"part": "D", "r": 6, "k": 8, "seed": 27, "succ": true, "it": 78, "explicit": 8.941093437830121e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 33, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 120, "explicit": 0.001261743324735666}
+{"part": "D", "r": 6, "k": 8, "seed": 13, "succ": true, "it": 84, "explicit": 9.246808866664535e-07}
+{"part": "D", "r": 6, "k": 8, "seed": 19, "succ": true, "it": 79, "explicit": 8.769025946465818e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 20, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 8, "seed": 24, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 5, "seed": 38, "succ": true, "it": 37, "explicit": 9.047282550800055e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 27, "seed": 13, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 2.613927715096615e-11}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 4, "seed": 1, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 21, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 11, "explicit": 0.001193306289549689}
+{"part": "D", "r": 6, "k": 6, "seed": 22, "succ": true, "it": 65, "explicit": 8.427810269504742e-07}
+{"part": "D", "r": 4, "k": 4, "seed": 32, "succ": true, "it": 42, "explicit": 8.652494227404937e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 5, "seed": 1, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 27, "seed": 4, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 4.0266798099511027e-13}
+{"part": "D", "r": 6, "k": 7, "seed": 9, "succ": true, "it": 83, "explicit": 8.908794342130358e-07}
+{"part": "D", "r": 4, "k": 8, "seed": 34, "succ": true, "it": 712, "explicit": 9.996175584997595e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 38, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 20, "explicit": 0.0012041749731825978}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 19, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 18, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 10, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 15, "explicit": 0.0013486064815262518}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 35, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2165, "explicit": 5.569545304926498e-07}
+{"part": "D", "r": 6, "k": 8, "seed": 9, "succ": true, "it": 219, "explicit": 9.615370749750345e-07}
+{"part": "D", "r": 6, "k": 6, "seed": 25, "succ": true, "it": 80, "explicit": 9.442088467538946e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 10, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 5, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 35, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 7, "seed": 17, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 911, "explicit": 0.0001971602328800285}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 8, "seed": 19, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 1.254484388618415e-13}
+{"part": "D", "r": 4, "k": 6, "seed": 39, "succ": true, "it": 38, "explicit": 9.946691303540213e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 31, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 182, "explicit": 7.964880397977169e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 10, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 16, "explicit": 0.0012707837197063194}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 22, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 16, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 303, "explicit": 0.0011882236919927224}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 2, "seed": 16, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 17, "explicit": 7.350949992139123e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 3, "seed": 15, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 146, "explicit": 3.46214765386993e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 12, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 139, "explicit": 0.0011452180659306491}
+{"part": "D", "r": 6, "k": 12, "seed": 37, "succ": true, "it": 624, "explicit": 9.967777113977276e-07}
+{"part": "D", "r": 6, "k": 7, "seed": 1, "succ": true, "it": 74, "explicit": 8.352773992649468e-07}
+{"part": "D", "r": 4, "k": 5, "seed": 28, "succ": true, "it": 53, "explicit": 9.587681992106317e-07}
+{"part": "D", "r": 4, "k": 8, "seed": 33, "succ": true, "it": 1292, "explicit": 9.948617701739173e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 25, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 34, "explicit": 0.001212095944244675}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 32, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 920, "explicit": 7.495649344420234e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 12, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 504, "explicit": 8.207663536239654e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 6, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 13, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 17, "explicit": 0.0012344969703151638}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 28, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 28, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 19, "explicit": 0.0014268200322222011}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 23, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 39, "explicit": 6.749399124917168e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 26, "seed": 0, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 2, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 69, "explicit": 0.0014171851980772816}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 37, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 20, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 37, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 32, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 0, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 1935, "explicit": 5.795259576405687e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 2, "seed": 9, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 13, "explicit": 8.433610810800638e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 3, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 437, "explicit": 0.0011053860309183589}
+{"part": "D", "r": 4, "k": 8, "seed": 22, "succ": true, "it": 298, "explicit": 9.951937341956654e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 32, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 6, "seed": 37, "succ": true, "it": 85, "explicit": 8.428351863187348e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 23, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 598, "explicit": 9.247908024811236e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 37, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 5, "seed": 39, "succ": true, "it": 54, "explicit": 8.752791815260779e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 37, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 8, "seed": 36, "succ": true, "it": 1132, "explicit": 9.932619282366708e-07}
+{"part": "D", "r": 4, "k": 8, "seed": 5, "succ": true, "it": 95, "explicit": 9.377494208919021e-07}
+{"part": "D", "r": 4, "k": 8, "seed": 30, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 4, "seed": 11, "succ": true, "it": 107, "explicit": 8.641149947879774e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 31, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 30, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 499, "explicit": 0.0014940650581769493}
+{"part": "D", "r": 6, "k": 7, "seed": 37, "succ": true, "it": 93, "explicit": 8.359706672652363e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 15, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 18, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 25, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 6, "seed": 4, "succ": true, "it": 1499, "explicit": 9.122976380040509e-07}
+{"part": "D", "r": 6, "k": 7, "seed": 17, "succ": true, "it": 62, "explicit": 8.570783462235255e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 5, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 404, "explicit": 0.0011658825481316655}
+{"part": "D", "r": 6, "k": 6, "seed": 7, "succ": true, "it": 64, "explicit": 9.335645186100734e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 29, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 38, "explicit": 9.597361305389168e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 27, "seed": 15, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 6.948526774649925e-14}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 17, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 15, "explicit": 0.0012719491517142027}
+{"part": "D", "r": 6, "k": 6, "seed": 36, "succ": true, "it": 62, "explicit": 7.876219805763697e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 4, "seed": 11, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 117, "explicit": 2.543944178349854e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 10, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 1260, "explicit": 0.0012379066092599177}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 31, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 20, "explicit": 0.001429302109045287}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 36, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 5, "seed": 3, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 4, "seed": 5, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 636, "explicit": 0.0001819991363687291}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 9, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 53, "explicit": 0.001183000360915914}
+{"part": "D", "r": 4, "k": 8, "seed": 6, "succ": true, "it": 173, "explicit": 9.594003834343914e-07}
+{"part": "D", "r": 4, "k": 8, "seed": 16, "succ": true, "it": 68, "explicit": 9.3165171287305e-07}
+{"part": "D", "r": 6, "k": 12, "seed": 12, "succ": true, "it": 1713, "explicit": 9.937347888978461e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 3, "seed": 2, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 5, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 123, "explicit": 6.853879539415588e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 3, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 6, "seed": 0, "succ": true, "it": 91, "explicit": 9.336275610653182e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 34, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 1733, "explicit": 0.0014318744917220596}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 39, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 8, "seed": 37, "succ": true, "it": 453, "explicit": 9.86269326859908e-07}
+{"part": "D", "r": 6, "k": 7, "seed": 11, "succ": true, "it": 73, "explicit": 8.914406327530085e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 11, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 25, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 41, "explicit": 9.172326325534177e-07}
+{"part": "D", "r": 6, "k": 6, "seed": 16, "succ": true, "it": 301, "explicit": 8.874055762916038e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 8, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 1631, "explicit": 7.311857042719653e-07}
+{"part": "D", "r": 6, "k": 7, "seed": 29, "succ": true, "it": 63, "explicit": 9.93403360630043e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 12, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 2, "seed": 13, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 10, "explicit": 3.8586481364900673e-07}
+{"part": "D", "r": 6, "k": 7, "seed": 16, "succ": true, "it": 53, "explicit": 9.786870513044037e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 22, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 26, "seed": 6, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 8, "seed": 1, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 1.007723376474169e-12}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 8, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 5, "seed": 5, "succ": true, "it": 35, "explicit": 9.474541145575193e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 4, "seed": 7, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 258, "explicit": 1.2383671861593352e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 15, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 35, "explicit": 0.0012215643806743099}
+{"part": "D", "r": 6, "k": 12, "seed": 9, "succ": true, "it": 3042, "explicit": 9.983060110671745e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 18, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 31, "explicit": 0.0012856637699513735}
+{"part": "D", "r": 6, "k": 12, "seed": 5, "succ": true, "it": 4585, "explicit": 9.990599161396223e-07}
+{"part": "D", "r": 4, "k": 6, "seed": 10, "succ": true, "it": 43, "explicit": 7.817154441388729e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 27, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 49, "explicit": 8.252856698297518e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 18, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 876, "explicit": 9.917338601443918e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 19, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 17, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 17, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 93, "explicit": 0.0014971917742528811}
+{"part": "D", "r": 4, "k": 5, "seed": 15, "succ": true, "it": 57, "explicit": 8.436471705200916e-07}
+{"part": "D", "r": 6, "k": 8, "seed": 21, "succ": true, "it": 70, "explicit": 8.802148413095223e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 29, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 18, "explicit": 0.0011283475084681901}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 3, "seed": 1, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 26, "explicit": 6.55239571833542e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 26, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 2, "seed": 18, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 18, "explicit": 7.520490538285002e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 3, "seed": 16, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 19, "explicit": 6.835890976811403e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 27, "seed": 19, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 1.5849092814727384e-13}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 3, "seed": 14, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 11, "explicit": 5.913674540305046e-07}
+{"part": "D", "r": 6, "k": 12, "seed": 30, "succ": true, "it": 2454, "explicit": 9.998370153966785e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 34, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 17, "explicit": 0.0013464352246917066}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 0, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 4, "seed": 24, "succ": true, "it": 97, "explicit": 7.607100267434737e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 3, "seed": 10, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 12, "explicit": 5.157448190536985e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 16, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 19, "explicit": 0.0013587270542755837}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 17, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 6, "seed": 6, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 39, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 12, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 647, "explicit": 0.0011037660539987492}
+{"part": "D", "r": 6, "k": 12, "seed": 31, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 6, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 424, "explicit": 0.0014539475843741432}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 26, "seed": 3, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 11, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 5, "seed": 4, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 24, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 4, "seed": 38, "succ": true, "it": 64, "explicit": 8.818855327437126e-07}
+{"part": "D", "r": 4, "k": 4, "seed": 33, "succ": true, "it": 44, "explicit": 9.973968421173977e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 3, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 7, "seed": 7, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 6, "seed": 12, "succ": true, "it": 674, "explicit": 1.0000284076581287e-06}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 3, "seed": 7, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 17, "explicit": 5.84768439122244e-07}
+{"part": "D", "r": 6, "k": 6, "seed": 1, "succ": true, "it": 59, "explicit": 8.412304024706111e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 11, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 1596, "explicit": 5.213421816334358e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 32, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 23, "explicit": 0.0014248576930065912}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 7, "seed": 19, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 22, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 21, "explicit": 7.018862545024942e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 37, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 1719, "explicit": 0.0014256154281595608}
+{"part": "D", "r": 4, "k": 5, "seed": 30, "succ": true, "it": 42, "explicit": 8.588378134001656e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 15, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 14, "explicit": 0.0012362841433012676}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 19, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 34, "explicit": 0.001467760460367847}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 4, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 273, "explicit": 0.0011250677660798098}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 28, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 14, "explicit": 0.0012901709413994447}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 39, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 82, "explicit": 0.0014376772264608896}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 8, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 8, "seed": 11, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 1.5657673091463587e-14}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 4, "seed": 4, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 704, "explicit": 8.422717662385036e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 13, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 9, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 7, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 30, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 59, "explicit": 5.88320707950313e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 9, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 17, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 14, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 5, "seed": 8, "succ": true, "it": 43, "explicit": 7.959963348626303e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 4, "seed": 6, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 158, "explicit": 1.511715154847587e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 10, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 2, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 13, "explicit": 0.001318084594175023}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 8, "seed": 16, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 1.6016876008659334e-14}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 21, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 4, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 163, "explicit": 8.738251856657615e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 21, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 6, "seed": 28, "succ": true, "it": 63, "explicit": 9.778435209659243e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 27, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 10, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 57, "explicit": 0.0012848759149519124}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 8, "seed": 5, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 8.69570013379291e-14}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 3, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 34, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 3, "seed": 13, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 30, "explicit": 9.565381060389023e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 39, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 8, "seed": 17, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 2.3445093538458445e-13}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 11, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 8, "seed": 19, "succ": true, "it": 97, "explicit": 9.890016306000082e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 2, "seed": 7, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 17, "explicit": 1.9084524199924544e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 6, "seed": 8, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 3, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 6, "seed": 2, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 8, "seed": 21, "succ": true, "it": 1137, "explicit": 9.964999546611276e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 33, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 6, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 5, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 27, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 3, "seed": 0, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 188, "explicit": 1.534878454464405e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 3, "seed": 8, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 115, "explicit": 5.965415248793707e-07}
+{"part": "D", "r": 4, "k": 6, "seed": 4, "succ": true, "it": 192, "explicit": 9.73790322165591e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 0, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 106, "explicit": 7.086734328626641e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 12, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 10, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 13, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 4, "seed": 3, "succ": true, "it": 47, "explicit": 7.842831935975825e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 9, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 367, "explicit": 0.0014108364441669944}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 20, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 610, "explicit": 6.08331653186606e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 27, "seed": 2, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 3.479479982117223e-12}
+{"part": "D", "r": 6, "k": 8, "seed": 11, "succ": true, "it": 117, "explicit": 9.562027399785015e-07}
+{"part": "D", "r": 4, "k": 4, "seed": 31, "succ": true, "it": 61, "explicit": 9.054034441358786e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 11, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 31, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 7, "seed": 26, "succ": true, "it": 90, "explicit": 8.67582748833256e-07}
+{"part": "D", "r": 4, "k": 5, "seed": 36, "succ": true, "it": 54, "explicit": 9.298190719860873e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 11, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 25, "explicit": 0.0014254872277536471}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 2, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 13, "explicit": 0.0010784287208764197}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 5, "seed": 19, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 19, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 32, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 17, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 331, "explicit": 9.877774646480938e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 32, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 179, "explicit": 3.9545070666292613e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 4, "seed": 16, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 1457, "explicit": 3.129442452727203e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 3, "seed": 2, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 13, "explicit": 8.317651631529553e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 31, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 12, "seed": 35, "succ": true, "it": 4438, "explicit": 9.991506495367628e-07}
+{"part": "D", "r": 4, "k": 5, "seed": 9, "succ": true, "it": 43, "explicit": 7.324644386358711e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 8, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 835, "explicit": 0.0013814481287433185}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 26, "seed": 14, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 8, "seed": 20, "succ": true, "it": 48, "explicit": 9.007266157207834e-07}
+{"part": "D", "r": 6, "k": 8, "seed": 1, "succ": true, "it": 102, "explicit": 9.249075478045219e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 1, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 77, "explicit": 6.028377539258009e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 38, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 3, "seed": 9, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 393, "explicit": 5.485095604035616e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 6, "seed": 7, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 25, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 7, "seed": 1, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 2, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 157, "explicit": 6.825400509548083e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 7, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 3, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 8, "seed": 4, "succ": true, "it": 607, "explicit": 9.871886588785083e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 4, "seed": 18, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 402, "explicit": 4.386648144100424e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 15, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 6, "seed": 4, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 7, "seed": 8, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 3, "seed": 5, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 19, "explicit": 6.78828419848277e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 4, "seed": 0, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 18, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 883, "explicit": 0.0013152258726008145}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 26, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 29, "explicit": 0.0013194178670235801}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 3, "seed": 18, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 30, "explicit": 4.630902580894655e-07}
+{"part": "D", "r": 4, "k": 8, "seed": 12, "succ": true, "it": 1548, "explicit": 9.962026862628859e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 36, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 27, "seed": 9, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 2.514212728068486e-11}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 37, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 6, "seed": 6, "succ": true, "it": 65, "explicit": 9.320902796686054e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 27, "seed": 6, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 1.2164938737330338e-12}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 3, "seed": 15, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 38, "explicit": 9.825363960023346e-07}
+{"part": "D", "r": 6, "k": 8, "seed": 30, "succ": true, "it": 59, "explicit": 9.440407014978804e-07}
+{"part": "D", "r": 6, "k": 7, "seed": 6, "succ": true, "it": 64, "explicit": 9.869286468383413e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 23, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 1114, "explicit": 0.0014343947897910991}
+{"part": "D", "r": 6, "k": 7, "seed": 0, "succ": true, "it": 47, "explicit": 7.80665277194222e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 35, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 174, "explicit": 0.0014929341484514482}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 14, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 0, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 20, "explicit": 0.001182731793862977}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 3, "seed": 11, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 18, "explicit": 2.4902555601120405e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 20, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 56, "explicit": 7.220663800589524e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 18, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 27, "seed": 8, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 5.645779990422649e-13}
+{"part": "D", "r": 4, "k": 8, "seed": 13, "succ": true, "it": 185, "explicit": 9.908442159573002e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 8, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 1, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 115, "explicit": 0.0012264305880260256}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 20, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 9, "explicit": 0.001470247480634895}
+{"part": "D", "r": 4, "k": 8, "seed": 17, "succ": true, "it": 44, "explicit": 7.466247437576887e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 19, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 20, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 2, "seed": 0, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 14, "explicit": 8.849340631397617e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 33, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 194, "explicit": 7.972648179754399e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 6, "seed": 14, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 14, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 4, "seed": 9, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 378, "explicit": 6.432459938572755e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 21, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 383, "explicit": 6.948074263695982e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 3, "seed": 8, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 16, "explicit": 7.568280259850459e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 29, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 27, "seed": 0, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 2.373804078579317e-14}
+{"part": "D", "r": 6, "k": 6, "seed": 13, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 0, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 11, "explicit": 0.0012518806067575207}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 6, "seed": 3, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 21, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 17, "explicit": 0.0013959583860540252}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 14, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 79, "explicit": 8.997186974410779e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 3, "seed": 17, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 13, "explicit": 6.872104445333722e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 33, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 6, "seed": 14, "succ": true, "it": 66, "explicit": 8.60972569713667e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 38, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 6, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 25, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 6, "seed": 26, "succ": true, "it": 106, "explicit": 8.586087344237012e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 12, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 26, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 6, "seed": 1, "succ": true, "it": 63, "explicit": 8.828696075582049e-07}
+{"part": "D", "r": 6, "k": 7, "seed": 35, "succ": true, "it": 79, "explicit": 8.56906761241179e-07}
+{"part": "D", "r": 4, "k": 4, "seed": 18, "succ": true, "it": 77, "explicit": 9.27292744419222e-07}
+{"part": "D", "r": 4, "k": 4, "seed": 26, "succ": true, "it": 42, "explicit": 8.792295067091607e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 2, "seed": 14, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 13, "explicit": 4.310751732484494e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 13, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 8, "seed": 9, "succ": true, "it": 4843, "explicit": 9.99611431000876e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 25, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 246, "explicit": 0.0011065117727971738}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 5, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 396, "explicit": 7.412439052968829e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 24, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 257, "explicit": 0.0010337021967643805}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 7, "seed": 15, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 4, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 256, "explicit": 0.0013348025885039768}
+{"part": "D", "r": 6, "k": 7, "seed": 15, "succ": true, "it": 41, "explicit": 9.522110074257285e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 7, "seed": 12, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 5, "seed": 12, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 1, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 360, "explicit": 3.809444458765689e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 29, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 18, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 6, "seed": 29, "succ": true, "it": 139, "explicit": 7.700364682395086e-07}
+{"part": "D", "r": 4, "k": 5, "seed": 25, "succ": true, "it": 80, "explicit": 8.876119000333966e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 17, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 7, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 5, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 4, "seed": 10, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 325, "explicit": 2.3033406771070782e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 30, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 1249, "explicit": 6.23881604129302e-07}
+{"part": "D", "r": 6, "k": 7, "seed": 3, "succ": true, "it": 62, "explicit": 8.867270799169332e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 8, "seed": 15, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 6.322653567971046e-12}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 25, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 825, "explicit": 6.575137975936419e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 3, "seed": 5, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 30, "explicit": 6.310863214595104e-07}
+{"part": "D", "r": 4, "k": 5, "seed": 13, "succ": true, "it": 44, "explicit": 7.515819658161685e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 8, "seed": 9, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 3.770022556166946e-13}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 1, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 4, "seed": 5, "succ": true, "it": 47, "explicit": 9.063529533249527e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 4, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 720, "explicit": 0.0011090255284091116}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 25, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 7, "seed": 3, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 16, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 36, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 20, "explicit": 0.0013514461797214856}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 2, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 1225, "explicit": 0.0010823532809750328}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 28, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 24, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 27, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 15, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 12, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 40, "explicit": 0.0011943155539227094}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 6, "seed": 10, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 22, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 108, "explicit": 0.0012338746153782124}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 39, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 28, "explicit": 9.906247731943024e-07}
+{"part": "D", "r": 6, "k": 8, "seed": 32, "succ": true, "it": 45, "explicit": 8.535812642213761e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 12, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 19, "explicit": 0.0014381958620868507}
+{"part": "D", "r": 6, "k": 8, "seed": 2, "succ": true, "it": 83, "explicit": 9.102252137151252e-07}
+{"part": "D", "r": 4, "k": 4, "seed": 25, "succ": true, "it": 69, "explicit": 9.011250948049013e-07}
+{"part": "D", "r": 6, "k": 7, "seed": 18, "succ": true, "it": 66, "explicit": 9.223658210628294e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 34, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 3, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 13, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 483, "explicit": 0.0012769120068499844}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 27, "seed": 3, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 6.794215198976171e-12}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 7, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 16, "explicit": 0.0010353197738805489}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 3, "seed": 4, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 36, "explicit": 6.959104576507672e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 6, "seed": 13, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 29, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 14, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 28, "explicit": 0.0013174425021705634}
+{"part": "D", "r": 4, "k": 4, "seed": 6, "succ": true, "it": 53, "explicit": 9.803626527021497e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 3, "seed": 6, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 20, "explicit": 1.0673874827230364e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 28, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 31, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 42, "explicit": 0.0011572085021477633}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 6, "seed": 19, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 15, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 136, "explicit": 0.001379119728927718}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 31, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 12, "seed": 23, "succ": true, "it": 1244, "explicit": 9.953295768278603e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 16, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 32, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 13, "explicit": 0.0013680010997471693}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 0, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 21, "explicit": 9.977085941025755e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 35, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 16, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 7, "seed": 21, "succ": true, "it": 58, "explicit": 9.980987913929652e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 36, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 243, "explicit": 0.0014460703606387108}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 4, "seed": 15, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 31, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 6, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 21, "explicit": 0.0013575038751557236}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 38, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 12, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 19, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 6, "seed": 12, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 20, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 314, "explicit": 0.0011049461943013336}
+{"part": "D", "r": 6, "k": 12, "seed": 26, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 33, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 6, "seed": 11, "succ": true, "it": 120, "explicit": 8.067345247006782e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 31, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 120, "explicit": 0.001375291217037926}
+{"part": "D", "r": 6, "k": 7, "seed": 4, "succ": true, "it": 51, "explicit": 8.035228214220686e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 11, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 590, "explicit": 0.0014844147083826417}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 33, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 1026, "explicit": 0.0014851969450465786}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 39, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 5, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 313, "explicit": 0.0011166741584409383}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 31, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 1623, "explicit": 8.766615104506005e-07}
+{"part": "D", "r": 6, "k": 6, "seed": 17, "succ": true, "it": 517, "explicit": 8.538010932756776e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 6, "seed": 15, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 8, "seed": 5, "succ": true, "it": 133, "explicit": 9.382480226102981e-07}
+{"part": "D", "r": 6, "k": 7, "seed": 10, "succ": true, "it": 58, "explicit": 8.653235116559056e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 27, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 2, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 6, "seed": 37, "succ": true, "it": 93, "explicit": 8.922207090307027e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 5, "seed": 13, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 8, "seed": 0, "succ": true, "it": 82, "explicit": 8.889863946709607e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 35, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 7, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 80, "explicit": 6.484954982481055e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 36, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 319, "explicit": 0.0012177364687879079}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 26, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 20, "explicit": 0.0013635682609122685}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 3, "seed": 17, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 15, "explicit": 3.0889725904706187e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 9, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 346, "explicit": 8.398057522973818e-07}
+{"part": "D", "r": 4, "k": 8, "seed": 23, "succ": true, "it": 2816, "explicit": 9.983010962270933e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 30, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 550, "explicit": 0.0014417911131177704}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 6, "seed": 1, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 35, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 12, "explicit": 0.0011648334938085443}
+{"part": "D", "r": 6, "k": 12, "seed": 10, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 26, "seed": 2, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 17, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 127, "explicit": 0.0014141502944770331}
+{"part": "D", "r": 6, "k": 6, "seed": 34, "succ": true, "it": 65, "explicit": 8.883215491320834e-07}
+{"part": "D", "r": 4, "k": 5, "seed": 27, "succ": true, "it": 37, "explicit": 9.694020985117525e-07}
+{"part": "D", "r": 4, "k": 6, "seed": 6, "succ": true, "it": 43, "explicit": 7.385518803472869e-07}
+{"part": "D", "r": 6, "k": 12, "seed": 13, "succ": true, "it": 1423, "explicit": 9.960939236251806e-07}
+{"part": "D", "r": 6, "k": 12, "seed": 28, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 7, "seed": 2, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 8, "seed": 18, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 2.8495609444608354e-13}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 13, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 22, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 28, "explicit": 0.0011643635239882667}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 8, "seed": 8, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 2.4563944135911694e-15}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 9, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 1419, "explicit": 7.540326730337638e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 15, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 28, "explicit": 0.0012414486455642906}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 26, "seed": 1, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 8, "seed": 8, "succ": true, "it": 98, "explicit": 9.031950339429438e-07}
+{"part": "D", "r": 4, "k": 5, "seed": 33, "succ": true, "it": 42, "explicit": 9.81636933515692e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 31, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 8, "seed": 3, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 5.015394561952352e-15}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 9, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 1287, "explicit": 0.0011617536753927324}
+{"part": "D", "r": 4, "k": 6, "seed": 17, "succ": true, "it": 69, "explicit": 9.512907803854689e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 3, "seed": 1, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 107, "explicit": 7.514741912755411e-07}
+{"part": "D", "r": 4, "k": 8, "seed": 26, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 12, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 550, "explicit": 0.0012199819212678983}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 15, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 6, "seed": 9, "succ": true, "it": 2996, "explicit": 9.995239235270008e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 35, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 1052, "explicit": 9.907535193094073e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 29, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 6, "seed": 3, "succ": true, "it": 61, "explicit": 8.36236304482288e-07}
+{"part": "D", "r": 6, "k": 6, "seed": 0, "succ": true, "it": 73, "explicit": 9.322465016606597e-07}
+{"part": "D", "r": 4, "k": 6, "seed": 28, "succ": true, "it": 40, "explicit": 8.790087408608125e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 6, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 19, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 8, "seed": 7, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 1.514009126389611e-14}
+{"part": "D", "r": 4, "k": 6, "seed": 21, "succ": true, "it": 59, "explicit": 8.602519658376863e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 3, "seed": 12, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 18, "explicit": 7.294973236618164e-07}
+{"part": "D", "r": 6, "k": 7, "seed": 39, "succ": true, "it": 44, "explicit": 9.027292220709941e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 5, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 19, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 36, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 5, "seed": 4, "succ": true, "it": 61, "explicit": 9.463147021202289e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 7, "seed": 11, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 20, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 14, "explicit": 0.0011744406976997468}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 36, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 3, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 8, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 22, "explicit": 0.0013410940548657614}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 27, "seed": 16, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 2.817133070187648e-13}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 30, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 5, "seed": 17, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 272, "explicit": 6.389927706841794e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 16, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 16, "explicit": 0.0011569746624416582}
+{"part": "D", "r": 6, "k": 7, "seed": 5, "succ": true, "it": 106, "explicit": 9.588050525052424e-07}
+{"part": "D", "r": 4, "k": 6, "seed": 25, "succ": true, "it": 173, "explicit": 9.87714455989168e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 4, "seed": 9, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 16, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 499, "explicit": 6.024476758340402e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 7, "seed": 5, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 24, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 26, "seed": 18, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 16, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 266, "explicit": 0.0010637977157409377}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 29, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 42, "explicit": 0.0013222920541733287}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 5, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 29, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 6, "seed": 23, "succ": true, "it": 156, "explicit": 9.55729640571515e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 27, "seed": 5, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 1.389586210597313e-13}
+{"part": "D", "r": 6, "k": 6, "seed": 32, "succ": true, "it": 89, "explicit": 8.722065542855436e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 33, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 4, "seed": 12, "succ": true, "it": 309, "explicit": 9.04377023852945e-07}
+{"part": "D", "r": 6, "k": 12, "seed": 19, "succ": true, "it": 668, "explicit": 9.91629665096561e-07}
+{"part": "D", "r": 4, "k": 5, "seed": 2, "succ": true, "it": 62, "explicit": 9.065420983112618e-07}
+{"part": "D", "r": 4, "k": 8, "seed": 15, "succ": true, "it": 1025, "explicit": 9.982757744666997e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 38, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 3, "seed": 19, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 16, "explicit": 1.314786886614615e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 37, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 24, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 27, "seed": 10, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 3.0412076612554915e-14}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 24, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 6, "seed": 5, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 6, "seed": 29, "succ": true, "it": 85, "explicit": 9.656709690072463e-07}
+{"part": "D", "r": 4, "k": 4, "seed": 2, "succ": true, "it": 50, "explicit": 8.067600193331332e-07}
+{"part": "D", "r": 6, "k": 12, "seed": 29, "succ": true, "it": 2495, "explicit": 9.99192004286589e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 34, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 79, "explicit": 0.0011370110025998735}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 16, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 143, "explicit": 6.940252997339002e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 28, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 6, "seed": 18, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 27, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 627, "explicit": 0.0011257211600094225}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 36, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 44, "explicit": 6.924648897200041e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 3, "seed": 3, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 115, "explicit": 5.863028844666387e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 26, "seed": 7, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 29, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 526, "explicit": 0.0012397955909871508}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 2, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 15, "explicit": 0.0012386668757729301}
+{"part": "D", "r": 4, "k": 8, "seed": 38, "succ": true, "it": 76, "explicit": 9.990445597495537e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 18, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 13, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 4, "seed": 12, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 41, "explicit": 9.001329296416299e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 1, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 260, "explicit": 0.0013489342477300843}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 19, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 86, "explicit": 6.434800727664547e-07}
+{"part": "D", "r": 4, "k": 5, "seed": 20, "succ": true, "it": 45, "explicit": 7.516267826350414e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 24, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 12, "explicit": 0.001129333502636995}
+{"part": "D", "r": 4, "k": 4, "seed": 27, "succ": true, "it": 43, "explicit": 7.533869594079266e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 13, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 8, "seed": 16, "succ": true, "it": 46, "explicit": 8.306480495509818e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 22, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 160, "explicit": 5.400691977176908e-07}
+{"part": "D", "r": 6, "k": 8, "seed": 31, "succ": true, "it": 75, "explicit": 8.698832364441935e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 4, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 27, "seed": 17, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 1.773244118450861e-14}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 2, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 8, "seed": 0, "succ": true, "it": 812, "explicit": 9.957131350661407e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 9, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 14, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 12, "seed": 1, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 4, "seed": 0, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 78, "explicit": 2.3064896773927207e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 22, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 9, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 28, "explicit": 0.0011835258748108394}
+{"part": "D", "r": 4, "k": 6, "seed": 2, "succ": true, "it": 57, "explicit": 8.305426759751017e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 6, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 14, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 1065, "explicit": 4.929169962152417e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 2, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 1671, "explicit": 0.0014808148451948171}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 27, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 17, "explicit": 0.0014018745740657027}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 3, "seed": 10, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 74, "explicit": 5.475072855042488e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 8, "seed": 4, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 8.740367451922821e-13}
+{"part": "D", "r": 4, "k": 4, "seed": 22, "succ": true, "it": 78, "explicit": 9.764190147070265e-07}
+{"part": "D", "r": 4, "k": 6, "seed": 31, "succ": true, "it": 81, "explicit": 9.131081556078295e-07}
+{"part": "D", "r": 4, "k": 5, "seed": 17, "succ": true, "it": 46, "explicit": 7.821417946510638e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 23, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 7, "seed": 13, "succ": true, "it": 71, "explicit": 8.587654117466729e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 7, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 138, "explicit": 0.001092987601552254}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 7, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 248, "explicit": 0.001432685011887992}
+{"part": "D", "r": 4, "k": 5, "seed": 11, "succ": true, "it": 54, "explicit": 8.859961677981571e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 1, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 6, "seed": 18, "succ": true, "it": 84, "explicit": 9.70464746707452e-07}
+{"part": "D", "r": 4, "k": 8, "seed": 2, "succ": true, "it": 3940, "explicit": 9.988784681507538e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 15, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 20, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 30, "explicit": 5.885205911300789e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 26, "seed": 11, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 15, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 73, "explicit": 8.308865556371048e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 2, "seed": 5, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 14, "explicit": 2.583493008121069e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 3, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 389, "explicit": 0.0010997148014494046}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 6, "seed": 11, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 6, "seed": 35, "succ": true, "it": 64, "explicit": 8.611463131656167e-07}
+{"part": "D", "r": 6, "k": 8, "seed": 14, "succ": true, "it": 92, "explicit": 9.717266750341581e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 23, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 2, "seed": 2, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 9, "explicit": 1.6608312956716626e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 33, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 2, "seed": 3, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 11, "explicit": 5.436476254630547e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 5, "seed": 2, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 37, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 538, "explicit": 0.001311645657256276}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 27, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 2, "seed": 12, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 14, "explicit": 4.3620798633994853e-07}
+{"part": "D", "r": 4, "k": 5, "seed": 35, "succ": true, "it": 56, "explicit": 8.278968045581731e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 33, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 8, "seed": 10, "succ": true, "it": 351, "explicit": 9.843972790586037e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 16, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 9, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 28, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 1339, "explicit": 6.766208236220841e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 7, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 98, "explicit": 9.922302050795076e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 33, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 4, "seed": 35, "succ": true, "it": 50, "explicit": 7.963949423822633e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 29, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 1171, "explicit": 0.0014623429131758832}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 6, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 5, "seed": 0, "succ": true, "it": 43, "explicit": 9.70384723702909e-07}
+{"part": "D", "r": 6, "k": 12, "seed": 0, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 4, "seed": 9, "succ": true, "it": 43, "explicit": 8.639556860758607e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 4, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 29, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 7, "seed": 10, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 27, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 338, "explicit": 0.0011937041559246264}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 4, "seed": 3, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 8, "seed": 12, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 3.98979790836203e-14}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 16, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 13, "explicit": 0.0014034450159621382}
+{"part": "D", "r": 6, "k": 8, "seed": 3, "succ": true, "it": 84, "explicit": 9.439441090874017e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 5, "seed": 10, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 32, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 699, "explicit": 0.001399978568200833}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 19, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 16, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 868, "explicit": 0.0014322614559470666}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 34, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 33, "explicit": 7.539244321271026e-07}
+{"part": "D", "r": 4, "k": 5, "seed": 1, "succ": true, "it": 39, "explicit": 8.87109495649033e-07}
+{"part": "D", "r": 6, "k": 6, "seed": 8, "succ": true, "it": 45, "explicit": 9.02409227290374e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 26, "seed": 16, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 6, "seed": 11, "succ": true, "it": 97, "explicit": 9.439393886985888e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 8, "seed": 13, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 1.0037304729292477e-14}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 7, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 10, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 26, "seed": 8, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 6, "seed": 30, "succ": true, "it": 68, "explicit": 9.92091252102116e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 13, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 12, "seed": 34, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 29, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 641, "explicit": 0.0013524363054159814}
+{"part": "D", "r": 6, "k": 7, "seed": 2, "succ": true, "it": 72, "explicit": 7.981264203769438e-07}
+{"part": "D", "r": 6, "k": 6, "seed": 15, "succ": true, "it": 46, "explicit": 7.129708940212446e-07}
+{"part": "D", "r": 4, "k": 8, "seed": 8, "succ": true, "it": 3265, "explicit": 9.990275263409557e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 30, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 4, "seed": 17, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 201, "explicit": 5.25649624952892e-07}
+{"part": "D", "r": 4, "k": 5, "seed": 21, "succ": true, "it": 48, "explicit": 7.926207005497341e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 18, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 23, "explicit": 9.030188546701769e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 8, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 17, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 4, "seed": 36, "succ": true, "it": 56, "explicit": 8.067335880222044e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 20, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 14, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 14, "explicit": 0.0011618305886154177}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 37, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 20, "explicit": 0.0012509446871738022}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 21, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 896, "explicit": 0.0014479381189309453}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 25, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 23, "explicit": 0.0011238136449797573}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 2, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 34, "explicit": 8.704542634946482e-07}
+{"part": "D", "r": 4, "k": 5, "seed": 19, "succ": true, "it": 49, "explicit": 8.200288620370552e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 2, "seed": 6, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 9, "explicit": 5.600273471295674e-07}
+{"part": "D", "r": 6, "k": 6, "seed": 10, "succ": true, "it": 82, "explicit": 9.713804219519832e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 21, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 187, "explicit": 0.0013390130443822607}
+{"part": "D", "r": 6, "k": 7, "seed": 30, "succ": true, "it": 66, "explicit": 9.716557933263698e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 8, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 22, "explicit": 0.001233342447244037}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 5, "seed": 5, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 20, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 8, "seed": 6, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 3.1099355205334666e-14}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 26, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 627, "explicit": 0.0011429813566431397}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 26, "seed": 17, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 8, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 67, "explicit": 7.270579633374135e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 36, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 3, "seed": 9, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 27, "explicit": 5.591635448902747e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 0, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 1628, "explicit": 0.0014644619687195826}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 26, "seed": 9, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 15, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 6, "seed": 19, "succ": true, "it": 67, "explicit": 9.77619086063114e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 9, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 20, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 8, "seed": 4, "succ": true, "it": 86, "explicit": 9.581848820409399e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 5, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 11, "explicit": 0.0011197992309507744}
+{"part": "D", "r": 6, "k": 8, "seed": 37, "succ": true, "it": 67, "explicit": 9.353919455084053e-07}
+{"part": "D", "r": 6, "k": 8, "seed": 6, "succ": true, "it": 80, "explicit": 9.808729527249752e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 1, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 17, "explicit": 0.0012656488381001328}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 28, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 6, "seed": 31, "succ": true, "it": 59, "explicit": 8.863588696572575e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 9, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 18, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 0, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 6, "seed": 38, "succ": true, "it": 117, "explicit": 8.909416716055195e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 34, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 0, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 4, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 4, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 9, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 38, "explicit": 6.490756230672096e-07}
+{"part": "D", "r": 4, "k": 4, "seed": 15, "succ": true, "it": 70, "explicit": 8.536488148150285e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 5, "seed": 9, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 6, "seed": 15, "succ": true, "it": 147, "explicit": 9.975761648187259e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 27, "seed": 14, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 8.785155721293758e-13}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 35, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 31, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 11, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 26, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 28, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 10, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 1019, "explicit": 0.0014461034761899581}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 39, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 236, "explicit": 0.0014096842687326015}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 20, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 359, "explicit": 0.0011676612840217846}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 23, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 586, "explicit": 4.0876274666922736e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 39, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 109, "explicit": 0.0011017633250536647}
+{"part": "D", "r": 6, "k": 12, "seed": 11, "succ": true, "it": 497, "explicit": 9.900211973284605e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 9, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 19, "explicit": 0.0012551470380140893}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 34, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 2, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 4, "seed": 3, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 6, "seed": 20, "succ": true, "it": 55, "explicit": 8.656315406320963e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 6, "seed": 9, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 24, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 43, "explicit": 0.0012788658755231621}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 29, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 3, "seed": 14, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 12, "explicit": 6.18609031585133e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 37, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 28, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 4, "seed": 18, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 8, "seed": 18, "succ": true, "it": 79, "explicit": 9.300248804790062e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 19, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 938, "explicit": 0.0012747148991660634}
+{"part": "D", "r": 6, "k": 8, "seed": 25, "succ": true, "it": 57, "explicit": 9.322124612789134e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 4, "seed": 7, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 1339, "explicit": 5.127360364862164e-07}
+{"part": "D", "r": 6, "k": 6, "seed": 9, "succ": true, "it": 58, "explicit": 7.273102306320573e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 0, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 10, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 3, "seed": 18, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 358, "explicit": 2.76576633331682e-07}
+{"part": "D", "r": 6, "k": 8, "seed": 20, "succ": true, "it": 483, "explicit": 9.95128417062954e-07}
+{"part": "D", "r": 6, "k": 6, "seed": 12, "succ": true, "it": 58, "explicit": 8.8920010000136e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 32, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 5, "seed": 16, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 2, "seed": 11, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 11, "explicit": 9.844490390559162e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 17, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 1604, "explicit": 3.888636993925825e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 12, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 19, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 25, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 23, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 729, "explicit": 0.0011194898218186064}
+{"part": "D", "r": 4, "k": 4, "seed": 16, "succ": true, "it": 43, "explicit": 9.068149224417868e-07}
+{"part": "D", "r": 6, "k": 8, "seed": 15, "succ": true, "it": 47, "explicit": 8.753040440361215e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 16, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 34, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 6, "seed": 35, "succ": true, "it": 61, "explicit": 8.439414419987324e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 7, "seed": 18, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 7, "seed": 23, "succ": true, "it": 179, "explicit": 9.608803864224585e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 36, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 4, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 31, "explicit": 3.438859548401648e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 8, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 22, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 533, "explicit": 0.0013261256503874473}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 30, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 15, "explicit": 0.0013443701254657516}
+{"part": "D", "r": 6, "k": 12, "seed": 16, "succ": true, "it": 666, "explicit": 9.988508096357743e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 17, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 972, "explicit": 0.0011600355551252964}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 24, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 32, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 13, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 4, "seed": 13, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 39, "explicit": 1.1966484157745575e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 6, "seed": 17, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 4, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 30, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 12, "seed": 36, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 10, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 26, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 44, "explicit": 7.951279611787041e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 21, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 2, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 7, "seed": 20, "succ": true, "it": 62, "explicit": 7.952460505556436e-07}
+{"part": "D", "r": 6, "k": 7, "seed": 25, "succ": true, "it": 53, "explicit": 8.436854549424619e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 39, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 13, "explicit": 0.0010940176067264738}
+{"part": "D", "r": 4, "k": 4, "seed": 30, "succ": true, "it": 50, "explicit": 9.176408292778001e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 2, "seed": 1, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 17, "explicit": 8.963193553327637e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 6, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 15, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 214, "explicit": 0.001374959960143948}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 27, "seed": 1, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 3.77208218152111e-13}
+{"part": "D", "r": 4, "k": 6, "seed": 19, "succ": true, "it": 52, "explicit": 9.022873185632304e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 12, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 289, "explicit": 8.566251974787118e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 37, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 14, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 6, "seed": 5, "succ": true, "it": 41, "explicit": 7.691471565879172e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 26, "seed": 13, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 30, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 18, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 26, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 24, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 4, "seed": 5, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 157, "explicit": 6.139812430855451e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 5, "seed": 0, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 12, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 32, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 4, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 16, "explicit": 0.001480864132640296}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 26, "seed": 10, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 11, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 5, "seed": 22, "succ": true, "it": 78, "explicit": 9.909998122527755e-07}
+{"part": "D", "r": 6, "k": 8, "seed": 12, "succ": true, "it": 72, "explicit": 8.606374636610917e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 8, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 38, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 599, "explicit": 0.0011524307519000044}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 17, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 8, "seed": 22, "succ": true, "it": 80, "explicit": 9.712080063098827e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 3, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 16, "explicit": 0.0012903672626481174}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 6, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 12, "seed": 39, "succ": true, "it": 2885, "explicit": 9.988138330379852e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 8, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 17, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 1881, "explicit": 5.655697695894318e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 27, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 6, "seed": 22, "succ": true, "it": 63, "explicit": 8.893128281424815e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 20, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 14, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 2, "seed": 15, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 11, "explicit": 8.439294382720952e-07}
+{"part": "D", "r": 6, "k": 6, "seed": 27, "succ": true, "it": 67, "explicit": 8.834754873896208e-07}
+{"part": "D", "r": 6, "k": 8, "seed": 28, "succ": true, "it": 79, "explicit": 9.640460380398333e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 29, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 26, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 221, "explicit": 0.0011010054798833706}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 27, "seed": 12, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 2.840274137014816e-13}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 6, "seed": 37, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 24, "explicit": 0.001467219753392749}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 3, "seed": 6, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 35, "explicit": 1.0767073277163353e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 8, "seed": 14, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 2, "explicit": 1.246598188602932e-13}
+{"part": "D", "r": 6, "k": 12, "seed": 33, "succ": true, "it": 1710, "explicit": 9.966022151766788e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 6, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 540, "explicit": 7.439351238173344e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 38, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 36, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 4, "k": 8, "seed": 32, "succ": true, "it": 62, "explicit": 8.55810001246469e-07}
+{"part": "D", "r": 4, "k": 5, "seed": 3, "succ": true, "it": 55, "explicit": 8.107136316816129e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 37, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 168, "explicit": 7.594980980921467e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 26, "seed": 15, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 0, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 254, "explicit": 0.001053647929588881}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 38, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 423, "explicit": 0.0013685557709344888}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 14, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 41, "explicit": 0.0011781594394359469}
+{"part": "D", "r": 4, "k": 5, "seed": 18, "succ": true, "it": 66, "explicit": 8.81188621701339e-07}
+{"part": "D", "r": 6, "k": 7, "seed": 8, "succ": true, "it": 54, "explicit": 8.720179131091498e-07}
+{"part": "D", "r": 4, "k": 5, "seed": 24, "succ": true, "it": 53, "explicit": 9.301299119705898e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 5, "seed": 10, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 655, "explicit": 0.0012459591786394845}
+{"part": "D", "r": 6, "k": 7, "seed": 7, "succ": true, "it": 74, "explicit": 9.902201805975186e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 3, "seed": 0, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 15, "explicit": 5.903261737731647e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 7, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 636, "explicit": 0.0010755918100221504}
+{"part": "D", "r": 4, "k": 5, "seed": 6, "succ": true, "it": 459, "explicit": 7.755384520816085e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 14, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 134, "explicit": 0.0014947354028117727}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 21, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 3, "seed": 4, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 28, "explicit": 2.484651998884278e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 7, "seed": 20, "sigma": 0.001, "tol": 0.0015, "succ": true, "it": 338, "explicit": 0.0011062136059130196}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 24, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 6, "seed": 16, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 6, "seed": 34, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 8, "seed": 30, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 23, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 7, "seed": 28, "succ": true, "it": 55, "explicit": 9.107914458503003e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 22, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 2, "seed": 19, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 17, "explicit": 9.876285632614105e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 3, "k": 4, "seed": 19, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 1857, "explicit": 7.101703154067686e-07}
+{"part": "D", "r": 4, "k": 4, "seed": 37, "succ": true, "it": 52, "explicit": 9.723814919491077e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 16, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 2, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 4, "k": 4, "seed": 35, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 23, "explicit": 8.717740109046094e-07}
+{"part": "E", "fam": "G", "d": 4, "n": 10, "r": 2, "k": 3, "seed": 16, "sigma": 0.0, "tol": 1e-06, "succ": true, "it": 27, "explicit": 3.628207057412219e-07}
+{"part": "E", "fam": "W100", "d": 3, "n": 24, "r": 6, "k": 12, "seed": 14, "sigma": 0.0, "tol": 1e-06, "succ": false, "it": null, "explicit": null}
+{"part": "D", "r": 6, "k": 6, "seed": 33, "succ": true, "it": 51, "explicit": 8.141244899004356e-07}
+{"part": "D", "r": 6, "k": 12, "seed": 7, "succ": true, "it": 690, "explicit": 9.913498768839352e-07}
+{"part": "D", "r": 6, "k": 12, "seed": 6, "succ": true, "it": 1373, "explicit": 9.986048775896716e-07}
+{"part": "E", "fam": "G", "d": 3, "n": 24, "r": 4, "k": 8, "seed": 30, "sigma": 0.001, "tol": 0.0015, "succ": false, "it": null, "explicit": null}

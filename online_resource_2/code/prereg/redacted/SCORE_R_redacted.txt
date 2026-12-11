@@ -1,0 +1,8 @@
+Redacted copy: internal working labels removed; scores, thresholds and tests unchanged. SHA-256 of the original (withheld until after review): 0e81ca9194ba673ad2ab648f42c83b49298cb02deede41c856616a64a3493df5.
+
+Scoring of FROZEN_R.md (sha256 8ea3420e..., 2026-11-15 23:45:12) — data res_raw.jsonl, res_rate.jsonl
+F1 PASS: w=0.5, 9/11 k>r cells >=0.8 (fails: r=6,k=12 0.725; r=8,k=16 0.40, both budget-limited: residual 1e-4..1e-6 still decreasing, nondegenerate); 100% of successes non-degenerate.
+F2 FAIL as frozen: w=0.6 r=6,k=12 = 0.525 < 0.7 (other three cells 1.0/0.9/1.0). The w>=0.75 half holds exactly: full-iterate success 0/320 (half-update fits often: period-2 flip).
+F3 PASS: 47/47 converged runs, |emp-theory|/theory <= 3.7% (most < 1e-4).
+F4 FAIL: constant rank of dPhi fails at every limit (rank deficit 4..22). A rational non-Morse–Bott counterexample is also given (n=r=3,k=6).
+F5 PASS: k=r success 0.975/1.0/0.925.

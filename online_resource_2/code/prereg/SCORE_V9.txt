@@ -1,0 +1,6 @@
+Batch V9 (FROZEN_V9.md), n=200, r=8, 10 tensors:
+gauss-short (N(0,1) init, 100 it): k=8 6/10 (mean err 0.14); k=16 0/10 (mean 2.3e-4)
+rand-long (TensorLy random init, 3000 it, tol=0): k=8 4/10 (mean 0.22); k=16 3/10 (mean 3.3e-5)
+T1 gauss-short k=8 <=4/10: FAIL (6/10)
+T2 rand-long k=8 >=3/10: PASS (4/10)
+T3 gauss-short k=16 0/10: PASS

@@ -1,0 +1,547 @@
+\RequirePackage{xr-hyper}
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+\usepackage{amsmath,amsfonts,amssymb,graphicx,booktabs,array,xcolor}
+\usepackage[capitalise,noabbrev,nameinlink]{cleveref}
+
+\theoremstyle{thmstyleone}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{thmstyletwo}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{proposition}{Proposition}{Propositions}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{remark}{Remark}{Remarks}
+\numberwithin{equation}{section}
+% Keep the XeTeX driver's remote-link page fallback local to each link.
+\makeatletter
+\let\alsRemoteLink\hyper@linkfile
+\def\hyper@linkfile#1#2#3{\begingroup\alsRemoteLink{#1}{#2}{#3}\endgroup}
+\makeatother
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\blockGram}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\relaxOp}{\mathcal{R}}
+\newcommand{\lmax}{\lambda_{\max}}
+\newcommand{\lmin}{\lambda_{\min}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Ran}{Ran}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Fix}{Fix}
+
+\externaldocument[][nocite]{supplement}[ESM_1.pdf]
+\hypersetup{pdfauthor={Xiang Li},pdftitle={Overparameterization Can Destabilize Parallel Alternating Least Squares},hidelinks,bookmarksdepth=2}
+\begin{document}
+\title{Overparameterization Can Destabilize Parallel Alternating Least Squares}
+\author*[1]{\fnm{Xiang} \sur{Li}}\email{kkwanan77@gmail.com}
+\affil*[1]{\orgname{Hanyang University ERICA}, \orgaddress{\street{55 Hanyangdaehak-ro, Sangnok-gu}, \city{Ansan}, \state{Gyeonggi-do}, \country{South Korea}}}
+\abstract{\unboldmath A random-start guarantee for parallel alternating least squares controls the residual of a proposed factor paired with its two old partners. How do extra terms affect the simultaneous update between stopping tests? Consider a real three-way tensor of rank $r$ with full-column-rank factors, fitted by $k$ rank-one terms. For $r<k\le r^2$ we prove that every exact fit with unique block solves is unstable after column normalization. Each factor can correct a common tensor perturbation outside the fitted-term span. Together the corrections reverse and double a perturbation of the unit columns to first order, giving eigenvalue $-2$. Almost every start in some neighborhood of the normalized fit eventually leaves it. The sequential derivative at the underlying fit has spectral radius at most one. Damping the normalized update with weight $0<w<2/3$ gives local convergence to a nearby normalized exact fit. For $w>2/3$ each such point is linearly unstable. At $k=r^2$ and $2\le r\le10$, the round-two first-factor proposal is exact for almost every joint choice of true factors and initialization. We perturbed $57$ numerical fits with extra terms at tensor ranks four and six. From initial distances below $1.8\times10^{-6}$, all undamped trajectories crossed radius $10^{-3}$ in joint Frobenius distance from their fit within $17$ rounds. With $w=1/2$ all stayed inside for $100$ rounds.}
+
+\keywords{Canonical polyadic decomposition, parallel alternating least squares, overparameterization, linear instability, damping, Terracini locus}
+\pacs[Mathematics Subject Classification (2020)]{15A69, 65K10, 37N30, 90C26}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+Arvanitakis, Srinivas, and Vijayaraghavan \cite[Algorithm~1]{asv25} compute a canonical polyadic (CP) decomposition by parallel alternating least squares (ALS). The three solves use the same old factors and can run concurrently. A successful solve returns its proposed factor with its two old partners, for example $(\widehat X,Y,Z)$. If all three miss tolerance, the algorithm installs all three proposals. The authors tested widths near the square of the tensor rank at mode dimension $200$ \cite[App.~D]{asv25}, a setting we compare with ours in \cref{sm:sec-compare,sm:sec-n200}. Hu et al.\ \cite{hu} analyze parallel ALS at exact width.
+
+Let $T$ be a real three-way tensor of rank $r$ and mode dimension $n$ with three full-column-rank factor matrices. The \emph{width} $k$ counts the fitted rank-one terms. A recovery guarantee for a proposal with its old partners leaves open how width affects the simultaneous update.
+
+With Gaussian true and initial factors ($n=24$, $r\in\{4,6,8\}$), we checked the installed iterate against $10^{-6}\|T\|_F$ after refitting its term weights. In checks through round $3000$, undamped normalized parallel ALS with normal-equation solves reached tolerance on $59/60$ starts at $k=r$, on some at $k=r+1$, and on none of $160$ at the sampled widths $r+2\le k\le2r$. At $k=r+2$, sequential ALS reached tolerance on all matched starts within the same budget, as did both damped parallel variants with weight $1/2$ within $5000$ rounds (\cref{sec:exp-valid}).
+
+These counts are consistent with a change in local stability. To isolate update order, consider a \emph{nondegenerate exact point}, an exact fit where each block solve has a full-column-rank coefficient matrix (its \emph{design}) and hence a unique solution. Sequential ALS passes each new factor to the next solve \cite{kolda09,fu20,sorber13}. In parallel, all three factors can correct the same error. Normalization removes overshoot confined to column lengths. Two decompositions of one tensor show what an extra term changes in the unit columns.
+
+\subsection{One tensor at two widths}\label{sec:intro-mechanism}
+Consider $T=\mathbf e_1^{\otimes3}+\mathbf e_2^{\otimes3}$, with $\mathbf e_1,\mathbf e_2$ the coordinate vectors of $\R^2$. At its orthogonal width-two decomposition the normalized map has zero derivative and converges locally quadratically (\cref{thm:exactwidth}). The same tensor also has the width-three representation
+\[
+ T=\sum_{j=1}^3 d_j v_j^{\otimes3},\qquad
+ v_j=\mathbf e_1+\zeta_j\mathbf e_2,\quad \zeta=(1,2,\tfrac12),\quad d=(-2,\tfrac13,\tfrac83).
+\]
+The moments $\sum_jd_j\zeta_j^\ell$ for $\ell=0,1,2,3$ are $1,0,0,1$, giving unit coefficients for the pure products and zero for the mixed ones. The two-mode columns $v_j\otimes v_j$ are independent by the Vandermonde determinant, so each one-factor update is unique. At the point obtained by normalizing this second decomposition the derivative has eigenvalue $-2$ (\cref{thm:instability}).
+
+Let $S_i$ be the space of tensor changes factor $i$ can produce alone. If each factor contributes the same $h\in S_1\cap S_2\cap S_3$, each parallel solve sees an error $2h$ from its partners and replaces its own contribution by $-2h$ to first order. Together the solves send $3h$ to $-6h$. With extra terms at a nondegenerate exact point, some true term lies in all three spaces but outside the fitted-term span. Its component orthogonal to that span survives normalization (\cref{thm:instability}). To construct nondegenerate examples at intermediate widths, we place rank-two blocks of widths two, three and four on disjoint coordinates, adding a singleton when $r$ is odd. At square width, exact rank computations modulo a prime certify examples for $2\le r\le10$ (\cref{prop:exist}).
+
+\subsection{Main results}\label{sec:intro-results}
+Numbers prefixed by S refer to Online Resource~1.
+\begin{enumerate}
+\item \emph{Instability with extra terms.} At a nondegenerate exact point with $r<k\le r^2$, an eigenvalue $-2$ survives normalization. A cone argument gives escape for almost every start in a neighborhood even when the derivative is singular or has neutral directions (\cref{thm:quotient,thm:instability,lem:cone}). At the same point the sequential derivative has spectral radius at most one (\cref{prop:seq}). In paired perturbation tests, the undamped iterates leave a ball around each numerical fit and the half-damped iterates stay inside through the final round (\cref{sec:exp-relax}).
+\item \emph{An exact proposal at square width.} At $k=r^2$ the design for the first factor can span the tensor product of the other two true factor spaces after one round. This is the rank argument of \cite{asv25}. For $2\le r\le10$ and $n\ge r$, an exact determinant calculation certifies that the design spans this space for almost every joint choice of true factors and initialization. The next first-factor solve then fits the tensor exactly with its two old partners (\cref{prop:r2,sm:pf-cert}).
+\item \emph{Local convergence with damping.} With extra terms, damping leaves neutral directions. Some need not be tangent to any $C^2$ curve of exact fits (\cref{prop:nonmb}), so the linearization alone cannot establish convergence. Descent of the residual after refitting the term weights gives convergence to a nearby normalized nondegenerate exact point for $0<w<2/3$. For $w>2/3$ each such point is linearly unstable (\cref{thm:window,thm:normconv}).
+\end{enumerate}
+
+At exact width ($k=r$, $n\ge2$), normalization removes every $-2$ direction. The normalized fit attracts locally if the smallest derivative eigenvalue exceeds $-1$ and is unstable below $-1$ (\cref{thm:exactwidth}). \Cref{tab:compare} gives the corresponding conditions for the four iterations.
+
+\begin{table}[!htb]
+\caption{Local stability at a nondegenerate exact point. Here $w$ is the damping weight and $1-\lmax$ is the smallest derivative eigenvalue of the normalized undamped map (\cref{thm:quotient}).}\label{tab:compare}
+\centering\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.22\linewidth}>{\raggedright\arraybackslash}p{.33\linewidth}>{\raggedright\arraybackslash}p{.36\linewidth}@{}}
+\toprule
+Iteration & Exact width $k=r$, $n\ge2$ & Extra terms $r<k\le r^2$\\
+\midrule
+Sequential & Spectral radius $\le1$ (\cref{prop:seq}). Local convergence under the Hessian condition of \cite{uschmajew12}. & Spectral radius $\le1$ (\cref{prop:seq}).\\
+Parallel, normalized & Locally attracting if $\lmax<2$, unstable if $\lmax>2$ (\cref{thm:exactwidth}). & Linearly unstable (\cref{thm:instability}).\\
+Damped, raw & \multicolumn{2}{>{\raggedright\arraybackslash}p{.69\linewidth}@{}}{Local convergence for $0<w<2/3$, linear instability for $w>2/3$ from joint column scalings (\cref{thm:relaxed,prop:sharp}).}\\
+Damped, normalized & Local convergence for $0<w<2/\lmax$, instability for $w>2/\lmax$ (\cref{thm:window}). & Local convergence for $0<w<2/3$, instability for $w>2/3$ (\cref{thm:window,thm:normconv}).\\
+\bottomrule
+\end{tabular}\par\smallskip
+\raggedright The limit can differ from the reference fit for raw damping at any width in the table and for normalized damping with extra terms.
+\end{table}
+
+\subsection{Connections to earlier work}\label{sec:related}
+Theorem~2.1 of \cite{asv25} gives prescribed accuracy for a \emph{half-update} (one proposal with its old partners) with high probability in a constant number of rounds. It assumes $cr^2\le k\le n^{\gamma_0}$ and factor condition numbers bounded by a fixed polynomial in $r$, which determines the constants $c\ge1$ and $0<\gamma_0<1$. Global recovery at $k=o(r^2)$, including $k=r+O(1)$, remains open \cite{asv26open}.
+
+Uschmajew \cite{uschmajew12} proves local convergence of sequential ALS under a Hessian condition modulo scaling. With $k>r$, the Hessian at a nondegenerate exact point has a kernel even after column scalings are removed (\cref{thm:window}). Our analysis allows non-isolated fits. Other sequential convergence results treat rank-one approximation of generic tensors \cite{wangchu14}. At exact width Hu et al.\ \cite{hu} prove local angular convergence of parallel and sequential ALS for orthogonally or incoherently decomposable tensors. For third-order tensors their rate is quadratic for orthogonal factors and linear when $\max\{\varepsilon_0,\mu\}<c_{\rm H}\kappa^{-1}r^{-2}$ for a constant $c_{\rm H}$. Here $\varepsilon_0$ is the largest initial sine of a factor angle, $\mu$ the largest factor coherence, and $\kappa$ the ratio of the largest to smallest absolute term weight. Our spectral test at the fit is independent of the term weights (\cref{sec:k=r}).
+
+\Cref{thm:linearization} expresses the block-Jacobi linearization of ALS \cite{fu20,sorber13} in tensor coordinates. Removing column scalings from this linearization exposes the instability in the unit columns (\cref{thm:quotient,thm:instability}).
+
+Zhang et al.\ \cite[Theorem~4.3]{zhang26valg} use a half-relaxed parallel step with product-preserving balancing. For $r<k\le r^{5/4}$ in their smoothed model, their trajectory certificate and other hypotheses imply positive limiting loss. For the unsmoothed iteration we study stability near an exact fit. Our damped step averages unit columns with their normalized proposals and normalizes the result (\cref{sec:relax}).
+
+The geometric condition number of a CP decomposition is the reciprocal of $\inf_{\|v\|=1}\|U_{\rm tan}v\|$, with $1/0=\infty$. The columns of $U_{\rm tan}$ are orthonormal bases for the tangent spaces to the rank-one tensor manifold at the summands \cite{breiding18cond}. At $k=r$, $n\ge2$, these spaces are independent (\cref{sm:pf-fiber}), yet some normalized derivatives have an eigenvalue below $-1$ (\cref{sec:exp-exact}). This instability occurs in exact arithmetic. For factor sensitivity to tensor perturbations see \cite{vannieuwenhoven17}, and for forward instability of a floating-point CP algorithm see \cite{beltran19}.
+
+%=====================================================================
+\section{The parallel map and its residuals}
+\label{sec:prelim}
+
+Each one-factor solve is a linear least-squares problem. Its design matrix is the Khatri--Rao product of the other two factors, formed by taking their columnwise Kronecker products \cite{kolda09,fu20,sorber13}.
+
+Let $T=\sum_{i=1}^r a_i\otimes b_i\otimes c_i\in\R^{n\times n\times n}$ with $A=[a_1,\dots,a_r]$, $B$, $C\in\R^{n\times r}$ of full column rank $r\le n$. The same arguments apply to tensors in $\R^{n_1\times n_2\times n_3}$ with $r\le\min_i n_i$ (and $\max_i n_i\ge 2$ when $r=1$ in \cref{thm:exactwidth}); we write the cubical case for brevity. A width-$k$ parameter is $p=(X,Y,Z)\in\Theta:=(\R^{n\times k})^3$ with columns $x_j,y_j,z_j$. Write $\tau_j=x_j\otimes y_j\otimes z_j$ for its fitted terms and set
+\[
+\Phi(p)=\sum_{j=1}^k x_j\otimes y_j\otimes z_j,\qquad F(p)=\tfrac12\|\Phi(p)-T\|_F^2 .
+\]
+Write $K_X=Y\odot Z$, $K_Y=X\odot Z$, $K_Z=X\odot Y$ for the three design matrices and $T_{(1)},T_{(2)},T_{(3)}$ for the unfoldings, ordered so that $\Phi(p)_{(1)}=XK_X^\top$, and similarly in the other modes. Let $\Omega\subset\Theta$ be the open set on which $K_X,K_Y,K_Z$ have full column rank $k$. On $\Omega$ the \emph{parallel ALS map} is $g=(g_X,g_Y,g_Z)$ with
+\begin{equation}\label{eq:g}
+g_X(p)=T_{(1)}K_X(K_X^\top K_X)^{-1},
+\end{equation}
+and analogously for $g_Y,g_Z$; all three use the old factors. Sequential ALS uses the newest factors instead.
+
+\paragraph{Conventions}
+We use the Frobenius inner product $\langle\cdot,\cdot\rangle$ and norm $\|\cdot\|=\|\cdot\|_F$ on factors and tensors. On operators $\|\cdot\|$ is the induced norm (also $\|\cdot\|_2$ for matrices). We write $J^*$ for the adjoint, $\spec J$ for the spectrum, $\rho(J)$ for the spectral radius and $\preceq$ for the Loewner order. For full-column-rank $K$, $K^+=(K^\top K)^{-1}K^\top$, so $K^+K=I$ and $g_X(p)=T_{(1)}(K_X^+)^\top$.
+
+For subspaces $E_1,E_2$, $E_1+E_2$ denotes their sum, $\Pi_{E_1}$ orthogonal projection, and $E_1\ominus E_2=E_1\cap E_2^\perp$ when $E_2\subseteq E_1$. The external direct sum $\oplus$ keeps contributions separate. We write $\mathbb S^{n-1}$ for the unit sphere and $\diag$ for a (block) diagonal matrix or operator. Between matrices $\circ$ denotes the Hadamard product, and between maps it denotes composition.
+
+\paragraph{Half-updates and the stopping rule}
+The mode-$1$ half-update of $p$ is $(g_X(p),Y,Z)$, and similarly for modes $2,3$. Its residual $\|T_{(1)}(I-\Pi_{\Ran K_X})\|_F$, with $\Pi_{\Ran K_X}$ the orthogonal projector onto $\Ran K_X$, depends on $Y,Z$ only through $\Ran K_X$. The \emph{best half-update residual} $H(p)$ is the smallest of the three relative half-update residuals. Algorithm~1 of \cite{asv25} uses a tolerance $\varepsilon$ on the squared absolute half-update residual. In relative units the corresponding test is $H(p_t)\le\sqrt{\varepsilon}/\|T\|_F$. For the full iterate we refit the $k$ scalar term weights by least squares. Its relative residual $W$ is the distance from $T$ to the span of the $k$ fitted rank-one tensors, divided by $\|T\|_F$. This lets us evaluate a triple of normalized factors, whose column norms no longer carry the term weights.
+
+\paragraph{Normalization}
+Let $N$ rescale every column of every factor to unit norm, $\Sigma=(\mathbb S^{n-1})^{3k}$, a manifold of dimension $3k(n-1)$, and let $f=N\circ g$ on the open subset of $\Sigma\cap\Omega$ where the updated columns are nonzero (the domain of $f$). For positive diagonal $D_x,D_y,D_z$,
+\begin{equation}\label{eq:scaling}
+g_X(XD_x,YD_y,ZD_z)=g_X(p)\,(D_yD_z)^{-1},
+\end{equation}
+and cyclically. Hence $N\circ g\circ N=N\circ g$, and the iterates of $f$ are the normalized iterates of $g$ as long as the updates and normalizations are defined. Since $H$ is invariant under positive column scalings, in exact arithmetic both iterations produce the same half-update residuals and stop at the same round.
+
+A \emph{nondegenerate exact point} is a point $p\in\Omega$ with $\Phi(p)=T$. By \eqref{eq:scaling}, $N(p)$ is then a fixed point of $f$.
+
+\begin{lemma}[elementary consequences]\label{lem:elem}
+At a nondegenerate exact point, every factor column is nonzero, $g(p)=p$, $\Ran X=\Ran A$, $\Ran Y=\Ran B$, $\Ran Z=\Ran C$, the tensors $\tau_j=x_j\otimes y_j\otimes z_j$ are linearly independent, and $k\le r^2$.
+\end{lemma}
+
+\begin{proof}
+A zero factor column would give a zero column in two Khatri--Rao matrices. Exactness gives $T_{(1)}=XK_X^\top$, hence $g_X(p)=XK_X^\top K_X(K_X^\top K_X)^{-1}=X$, and similarly in the other modes. The unfolding $T_{(1)}=A(B\odot C)^\top$ has rank $r$ and column space $\Ran A$, because the columns of $B\odot C$ are independent (contract with a dual basis of $B$). Since $X=T_{(1)}K_X(K_X^\top K_X)^{-1}$ and $T_{(1)}=XK_X^\top$, the column spaces of $X$ and $T_{(1)}$ coincide. If $\sum_j\eta_j\tau_j=0$, then $X\diag(\eta)K_X^\top=0$; right multiplication by $K_X(K_X^\top K_X)^{-1}$ gives $X\diag(\eta)=0$, so $\eta=0$. Finally, the columns of $K_X$ lie in $\Ran B\otimes\Ran C$, of dimension $r^2$, so $k\le r^2$.
+\end{proof}
+
+\paragraph{Tangent coordinates}
+Changing one factor moves the tensor in a linear space. For a change $\dot X=[u_1,\dots,u_k]$ in the first factor, the difference $\Phi(X+\dot X,Y,Z)-\Phi(p)$ equals $J_1\dot X=\sum_j u_j\otimes y_j\otimes z_j$. Its unfolding is $\dot XK_X^\top$. Define $J_2,J_3$ analogously. Each $J_i$ is injective at $p\in\Omega$. Its range $S_i$ consists of all changes attainable by that factor alone, and $\Pi_i$ projects orthogonally onto $S_i$.
+
+A vector $e=(e_1,e_2,e_3)$ in $\cE=S_1\oplus S_2\oplus S_3$ is a triple of tensors, one change for each factor. We give $\cE$ the Frobenius inner product. The map $M:\cE\to\R^{n\times n\times n}$ adds the three contributions, $M(e_1,e_2,e_3)=e_1+e_2+e_3$, so $M^*h=(\Pi_1h,\Pi_2h,\Pi_3h)$. The coordinate map $\cC_p(\dot X,\dot Y,\dot Z)=(J_1\dot X,J_2\dot Y,J_3\dot Z)$ is an isomorphism from $\Theta$ to $\cE$, and the derivative of the reconstruction is $\cJ:=D\Phi(p)=[J_1\ J_2\ J_3]=M\cC_p$.
+
+To remove changes due to column scaling, write
+\[
+P=\Span\{\tau_j\},\quad P_\star=\Span\{a_i\otimes b_i\otimes c_i\},\quad V=P\oplus P\oplus P,\quad Q=V^\perp=\textstyle\bigoplus_{i=1}^3Q_i,
+\]
+where $Q_i=S_i\ominus P$. Here $P=P(p)$ is the span of the fitted terms at the current point and $P_\star$ the span of the true terms. At a nondegenerate exact point their dimensions are $k$ and $r$ (\cref{lem:elem}). Column scalings fill $V$ in these coordinates (\cref{thm:quotient}). Its orthogonal complement $Q$ represents the changes retained by normalization. Both spaces are invariant under $M^*M$. Throughout, the abbreviation $\lmax$ refers to $\lmax(M^*M|_Q)$.
+
+\paragraph{Dynamical terms}
+For a $C^1$ map $\Psi$ on an open subset of a manifold with fixed point $q$, the \emph{trapped set} $\mathcal K_U$ in a neighborhood $U$ of $q$ consists of the $z\in U$ whose forward orbit $z,\Psi(z),\Psi^2(z),\dots$ stays defined and in $U$. The fixed point is \emph{Lyapunov stable} if, for every such $U$, $\mathcal K_U$ contains a neighborhood of $q$ in the manifold, and \emph{Lyapunov unstable} otherwise. It is \emph{linearly unstable} if $D\Psi(q)$ has an eigenvalue of modulus greater than one.
+
+%=====================================================================
+\section{Simultaneous corrections overshoot}
+\label{sec:instab}
+
+To first order at an exact fit, each block solve cancels the projection of the other two factors' error onto its own space of attainable changes. We identify the changes all three factors can make, then determine which of them survive column normalization.
+
+\begin{theorem}[linearization]\label{thm:linearization}
+Let $p$ be a nondegenerate exact point. Then $\cC_p\,Dg(p)\,\cC_p^{-1}=L:=I-M^*M$, that is, $(Le)_i=-\Pi_i\sum_{\ell\ne i}e_\ell$. The operator $L$ is self-adjoint, $\spec L\subset[-2,1]$,
+\[
+\ker(L+2I)=\{(h,h,h):h\in S_1\cap S_2\cap S_3\},\qquad \ker(L-I)=\ker M .
+\]
+\end{theorem}
+
+\begin{proof}
+Put $K=K_X$ and $G=K^\top K$. Since $g_X$ does not depend on $X$ and $T_{(1)}=XK^\top$ at $p$, differentiating \eqref{eq:g} in a direction $(\dot X,\dot Y,\dot Z)$ gives
+\[
+\dot g_X=XK^\top\dot KG^{-1}-X(\dot K^\top K+K^\top\dot K)G^{-1}=-X\dot K^\top KG^{-1},
+\]
+so $\dot g_XK^\top=-(X\dot K^\top)\Pi_{\Ran K}$ with $\Pi_{\Ran K}=KG^{-1}K^\top$. Here $\dot g_XK^\top$ is the unfolding of $J_1\dot g_X$, $X\dot K^\top$ is the unfolding of $J_2\dot Y+J_3\dot Z=e_2+e_3$, and right multiplication by $\Pi_{\Ran K}$ is the projector $\Pi_1$, because $S_1$ consists of the tensors whose unfolding has its rows in $\Ran K$. This is the first block of $L$; the others follow by symmetry. Next, $\langle e,M^*Me\rangle=\|\sum_ie_i\|^2\in[0,3\sum_i\|e_i\|^2]$, and
+\[
+3\textstyle\sum_i\|e_i\|^2-\|\sum_ie_i\|^2=\sum_{i<j}\|e_i-e_j\|^2 ,
+\]
+so $M^*M$ has eigenvalue $3$ exactly on triples $(h,h,h)$, which lie in $\cE$ only if $h\in S_1\cap S_2\cap S_3$. Finally $M^*Me=0$ if and only if $Me=0$.
+\end{proof}
+
+At the same fit the order of the solves changes how the corrections combine. The parallel derivative $L$ is the symmetric block-Jacobi iteration matrix of the Gauss--Newton normal equations \cite{fu20,sorber13}. Sequential ALS uses block Gauss--Seidel. Each solve acts on the residual left by its predecessor, so the full residual propagator is a product of three complementary projections.
+
+\begin{proposition}[sequential ALS]\label{prop:seq}
+At a nondegenerate exact point, the linearization of sequential ALS has spectral radius at most one, and its only possible eigenvalue of modulus one is a semisimple eigenvalue $1$.
+\end{proposition}
+
+\begin{proof}
+By the chain rule, the linearization of one sweep of sequential ALS in the coordinates $\cC_p$ is
+\[
+e_1'=-\Pi_1(e_2+e_3),\qquad e_2'=-\Pi_2(e_1'+e_3),\qquad e_3'=-\Pi_3(e_1'+e_2').
+\]
+Let $S=S_1+S_2+S_3$ and $h=Me$ be the linearized residual. A block-$i$ update changes $h$ to $(I-\Pi_i)h$, so a sweep changes it to $G_{\rm seq}h=(I-\Pi_3)(I-\Pi_2)(I-\Pi_1)h$. Each factor preserves $S$ and is nonexpansive. If a nonzero $h\in S$ satisfied $\|G_{\rm seq}h\|=\|h\|$, equality at every step would force $\Pi_1h=\Pi_2h=\Pi_3h=0$, contradicting $h\in S$. By compactness, $\|G_{\rm seq}|_S\|<1$. Each coordinate correction is bounded by the residual before it, so the corrections over successive sweeps are absolutely summable, every linearized trajectory converges, and its limit lies in $\ker M$, whose elements are fixed by every block update. Hence the powers of the linearization converge to a projection onto $\ker M$, which gives the claims about the spectrum.
+\end{proof}
+
+A common change can arise simply by rescaling the three columns of a fitted term. To test stability of the unit columns, we first identify which eigenvectors normalization removes.
+
+\begin{theorem}[normalization is the scaling quotient]\label{thm:quotient}
+Let $p$ be a nondegenerate exact point. The $3k$ positive column-scaling directions are mapped by $\cC_p$ onto $V$. This space is $L$-invariant, with eigenvalue $-2$ of multiplicity $k$ (joint scalings) and $+1$ of multiplicity $2k$ (scalings that preserve $\Phi$). At $q=N(p)$, $Df(q)$ on $T_q\Sigma$ is similar to $L_Q:=L|_Q$. In particular, $Df(q)$ is diagonalizable over $\R$, and its eigenvalue $-2$ has multiplicity $\dim(S_1\cap S_2\cap S_3)-k$.
+\end{theorem}
+
+\begin{proof}
+The scaling directions $\dot x_j=\alpha_jx_j$, $\dot y_j=\beta_jy_j$, $\dot z_j=\gamma_jz_j$ are mapped by $\cC_p$ to $(\sum_j\alpha_j\tau_j,\sum_j\beta_j\tau_j,\sum_j\gamma_j\tau_j)$, which fills $V$ because the $\tau_j$ are independent. Each $\Pi_i$ is the identity on $P\subseteq S_i$, so $L(u_1,u_2,u_3)=(-u_2-u_3,-u_1-u_3,-u_1-u_2)$ on $V$, with eigenspaces $\{(u,u,u)\}$ for $-2$ and $\{u_1+u_2+u_3=0\}$ for $+1$. By \eqref{eq:scaling}, $f\circ N=N\circ g$ near $p$, so $Df(q)\,DN(p)=DN(p)\,Dg(p)$. Since $DN(p)$ maps $\Theta$ onto $T_q\Sigma$ with kernel the scaling directions, $Df(q)$ is similar to the map induced by $L$ on $\cE/V$. As $L$ is self-adjoint and $V$ invariant, $Q=V^\perp$ is invariant and represents this quotient. The multiplicity follows from \cref{thm:linearization} by subtracting the $k$ joint-scaling eigenvectors.
+\end{proof}
+
+Normalization removes the $k$ joint-scaling directions. By \cref{thm:quotient}, an expanding mode survives if the three spaces $S_i$ share a direction outside the fitted-term span $P$. Such a direction comes from the true terms. Full column rank of the true factor matrix $A$ lets us fix $a_i$ and annihilate its other columns by a linear map on the first mode. Applying this map to $T$ picks out its $i$th true term. This changes only the first fitted factor, and the same construction works in each mode. The proof below uses uniqueness of the block solves to show that $P$ cannot contain all the true terms when $k>r$.
+
+\begin{theorem}[instability under overparameterization]\label{thm:instability}
+Let $r<k$, and let $p$ be a nondegenerate exact point (so $k\le r^2$). Then the spans $P$ of the fitted terms and $P_\star$ of the true terms satisfy $P+P_\star\subseteq S_1\cap S_2\cap S_3$ and $P_\star\not\subseteq P$.
+ Consequently $Df(N(p))$ has the eigenvalue $-2$ with multiplicity
+\begin{equation}\label{eq:mult}
+m_{-2}=\dim(S_1\cap S_2\cap S_3)-k\ \ge\ \max\{\,r-\dim(P\cap P_\star),\ (3r-1)k-2r^3\,\}\ \ge1 .
+\end{equation}
+Moreover, there is a neighborhood $U\subset\Sigma$ of $N(p)$, inside the domain of $f$,
+such that the set $\mathcal K_U$ of points whose forward orbit under $f$ stays in $U$ is contained, in a $C^1$ chart of $\Sigma$,
+in a Lipschitz graph of codimension at least $m_{-2}$ in $\R^{3k(n-1)}$.
+ In particular $\mathcal K_U$ has measure zero and empty interior, and $N(p)$ is Lyapunov unstable.
+\end{theorem}
+
+In \eqref{eq:mult} the first bound counts independent true-term directions outside the fitted-term span. It is positive at every such point with $k>r$. The second counts the overlap forced by dimension in the three true factor spaces and is stronger near $k=r^2$. Steps~1--4 give the multiplicity. The trapped-set proof follows \cref{lem:cone}.
+
+\begin{proof}[Proof of the eigenvalue statement]
+\emph{Step~1: $P+P_\star\subseteq S_1\cap S_2\cap S_3$.} Clearly $\tau_j=J_1(x_j\mathbf e_j^\top)\in S_1$, with $\mathbf e_j$ the $j$th unit vector of $\R^k$. Given $\omega\in\R^r$, let $\Gamma_\omega=A\diag(\omega)A^+$, so that $\Gamma_\omega a_i=\omega_ia_i$. Applying $\Gamma_\omega$ in the first mode to $\sum_jx_j\otimes y_j\otimes z_j=\sum_ia_i\otimes b_i\otimes c_i$ gives $J_1(\Gamma_\omega X)=\sum_i\omega_ia_i\otimes b_i\otimes c_i$, so $P_\star\subseteq S_1$. The other modes are identical.
+
+\emph{Step~2: $P_\star\not\subseteq P$.} Suppose $a_i\otimes b_i\otimes c_i=\sum_j\eta_j\tau_j$. In mode-$1$ unfolding this reads $a_i(b_i\otimes c_i)^\top=X\diag(\eta)K_X^\top$; right multiplication by $K_X(K_X^\top K_X)^{-1}$ shows that every column of $X\diag(\eta)$ is a multiple of $a_i$. Hence $\eta_j\ne0$ implies $x_j\in\Span\{a_i\}$, and in the same way $y_j\in\Span\{b_i\}$ and $z_j\in\Span\{c_i\}$. Two such indices would give parallel columns of $K_X$, so $a_i\otimes b_i\otimes c_i=d_i\tau_{j(i)}$ for a single index $j(i)$ and $d_i\ne0$. If $P_\star\subseteq P$, this holds for every $i$, and exactness gives $\sum_{j=1}^k\tau_j=\sum_{i=1}^rd_i\tau_{j(i)}$. Since the $\tau_j$ are independent, every $j$ occurs among the $j(i)$, so $k\le r$, a contradiction.
+
+\emph{Step~3: the eigenvalue survives the quotient.} By \cref{thm:linearization}, every nonzero $h\in S_1\cap S_2\cap S_3$ gives an eigenvector $(h,h,h)$ of $L$ for $-2$, and $(h,h,h)\in Q$ if and only if $h\perp P$. By Steps~1--2,
+\[
+\dim\bigl((S_1\cap S_2\cap S_3)\ominus P\bigr)\ge\dim(P+P_\star)-k=r-\dim(P\cap P_\star)\ge1 .
+\]
+The multiplicity formula is that of \cref{thm:quotient}.
+
+\emph{Step~4: the second bound.} Let $\mathcal T_c=\Ran A\otimes\Ran B\otimes\Ran C$, of dimension $r^3$. By \cref{lem:elem}, $\Ran Y=\Ran B$ and $\Ran Z=\Ran C$, so $J_1\dot X\in\mathcal T_c$ if and only if the columns of $\dot X$ lie in $\Ran A$ (project the first mode onto $(\Ran A)^\perp$ and use injectivity of $J_1$). Thus $S_i\cap\mathcal T_c$ has dimension $rk$ for each $i$, and three subspaces of dimension $rk$ of an $r^3$-dimensional space meet in dimension at least $3rk-2r^3$. Subtracting $k$ gives the bound.
+\end{proof}
+
+The trapped-set statement follows from a cone argument that needs neither isolation of the fixed point nor invertibility of its Jacobian. Indeed, $Df$ has the eigenvalue $1$ on $\ker M\cap Q\ne\{0\}$ (\cref{thm:window}), and $Df$ can be singular (\cref{sm:prop-core}).
+
+A $C^1$ chart identifies an open part of the manifold with an open subset of $\R^m$ by a $C^1$ diffeomorphism. For $\Sigma$, $m=3k(n-1)$. A Lipschitz graph of codimension $s$ has the form $\{(\psi(v),v):v\in\operatorname{dom}\psi\}$, where $\operatorname{dom}\psi\subseteq\R^{m-s}$ and $\psi:\operatorname{dom}\psi\to\R^s$ is Lipschitz. For $s\ge1$ it has measure zero and empty interior.
+
+\begin{lemma}[cone lemma]\label{lem:cone}
+Let $\Psi$ be a $C^1$ map from an open subset of an $m$-dimensional $C^1$ manifold into the manifold, with a fixed point $q$ at which $D\Psi(q)$ is diagonalizable over $\R$ and has $s\ge1$ eigenvalues, counted with multiplicity, of modulus greater than one, the others having modulus at most one. Then $q$ has a neighborhood $U$ such that $\mathcal K_U=\{z\in U:\Psi^t(z)\in U\ \text{for all}\ t\ge0\}$ lies, in a $C^1$ chart, in the graph of a $1$-Lipschitz function over a subset of $\R^{m-s}$. Consequently $\mathcal K_U$ has measure zero and empty interior, and $q$ is Lyapunov unstable.
+\end{lemma}
+
+\begin{proof}
+In a $C^1$ chart centered at $q$, composed with a linear map that sends an eigenbasis of the derivative to the standard basis, write points as $(u,v)\in\R^s\times\R^{m-s}$ and the derivative at $0$ as $\diag(A_u,A_v)$ with $\|A_uu\|\ge\vartheta\|u\|$ for some $\vartheta>1$ and $\|A_vv\|\le\|v\|$. Fix $0<\varepsilon<(\vartheta-1)/2$ and a convex ball, for the norm $\max\{\|u\|,\|v\|\}$, on which the map is $(A_uu,A_vv)+\chi(u,v)$ with $\chi$ $\varepsilon$-Lipschitz; let $U$ be the preimage of this ball under the chart. If two points of $U$ with images in the ball have difference $(\Delta u,\Delta v)$ with $\|\Delta u\|\ge\|\Delta v\|$, then the differences $\Delta u',\Delta v'$ of their images satisfy $\|\Delta u'\|\ge(\vartheta-\varepsilon)\|\Delta u\|$ and $\|\Delta v'\|\le(1+\varepsilon)\|\Delta u\|\le\|\Delta u'\|$. So this cone of differences is forward invariant and $\|\Delta u\|$ grows by the factor $\vartheta-\varepsilon>1$ at each step. Two distinct points of $\mathcal K_U$ have bounded iterates, so their difference satisfies $\|\Delta u\|<\|\Delta v\|$. Hence the $v$-coordinate uniquely determines $u$ on $\mathcal K_U$, and the resulting function $v\mapsto u$ is $1$-Lipschitz. Its graph over a subset of $\R^{m-s}$ has measure zero and empty interior since $s\ge1$. If $q$ were Lyapunov stable, a neighborhood of $q$ would lie in $\mathcal K_U$.
+\end{proof}
+
+\begin{proof}[Proof of the trapped-set statement of \cref{thm:instability}]
+The map $f$ is real-analytic near $N(p)$. By \cref{thm:quotient}, $Df(N(p))$ is similar to the self-adjoint $L_Q$, hence diagonalizable over $\R$, and it has at least $m_{-2}\ge1$ eigenvalues equal to $-2$. We apply \cref{lem:cone} with $\Psi=f$ on $\Sigma$.
+\end{proof}
+
+\paragraph{From a neighborhood to the basin}
+The proof gives existence of $U$. Its radius may depend on $n$, the conditioning of $A,B,C$ and the true term weights. Every orbit converging to $N(p)$ eventually stays in $U$, so its basin lies in $\bigcup_t f^{-t}(\mathcal K_U)$. A null basin follows if inverse images of null sets are null \cite{lee16,panageas17}.
+
+One normalized sweep puts the unit columns in $\Ran A,\Ran B,\Ran C$. These triples form the \emph{core manifold} $\Sigma_c$, of lower dimension if $n>r$. Restricting $f$ to the core gives the \emph{core map}. Its trapped set near the fit has zero induced Riemannian volume (\emph{core volume}, Remark~\ref{sm:rem-core}). For a fixed tensor, the distribution after one normalized sweep from an ambient random start is the \emph{first-iterate law} (\cref{sm:thm-conditional}).
+
+A one-factor solve cancels the part of the linearized tensor error that its own factor can reproduce. For an error shared by all three factors, every proposal therefore cancels the entire first-order term.
+
+\begin{lemma}[half-update residuals near an exact point]\label{lem:halfres}
+Let $p$ be a nondegenerate exact point, $\delta p\in\Theta$, and $e=\cC_p\delta p$. The residual ($T$ minus the reconstruction) of the mode-$i$ half-update at $p+\sigma\delta p$ is $-\sigma(I-\Pi_i)Me+O(\sigma^2)$, while $\Phi(p+\sigma\delta p)-T=\sigma Me+O(\sigma^2)$. If $M^*Me=\lambda e$, then
+\[
+\textstyle\sum_{i=1}^3\|(I-\Pi_i)Me\|^2=\lambda(3-\lambda)\|e\|^2,\qquad \|Me\|^2=\lambda\|e\|^2 .
+\]
+\end{lemma}
+
+The proof is in \cref{sm:pf-half}. For a nonzero perturbation along a $-2$ direction ($\lambda=3$), all three half-update residuals are of second order in $\sigma$, whereas the unweighted reconstruction error is of first order. An orbit leaving the fit mainly along these directions would meet the half-update test if it started close enough relative to the tolerance. This limits what $H$ can detect in the perturbation tests of \cref{sec:exp-relax}.
+
+%=====================================================================
+\section{Width and the existence of exact fits}
+\label{sec:regimes}
+
+A $-2$ direction survives column normalization exactly when the three spaces $S_i$ share a direction outside the span of the fitted terms (\cref{thm:quotient}). At $k=r$ every common change lies in that span, and stability depends on the rest of the spectrum. At larger widths the question is where nondegenerate fits exist. At $k=r^2$ one can also ask when the first block solve of the second round already yields an exact decomposition.
+
+\subsection{Exact width \texorpdfstring{$k=r$}{k = r}}
+\label{sec:k=r}
+
+In local coordinates, \emph{linear convergence} means $\|\Psi^t(z)-q\|\le c_0\eta^t\|z-q\|$ for some $c_0>0$, $\eta\in(0,1)$, all $t\ge0$ and all $z$ near $q$. For \emph{quadratic convergence} we require in addition $\|\Psi(z)-q\|\le c_0\|z-q\|^2$ near $q$.
+
+\begin{theorem}[exact width]\label{thm:exactwidth}
+Let $k=r$ and $n\ge2$. Every exact width-$r$ decomposition $p$ equals the true one up to permutation and scaling of the rank-one terms. At $p$, $S_1\cap S_2\cap S_3=P=P_\star$, $\ker M=\{(u_1,u_2,u_3)\in P^3:u_1+u_2+u_3=0\}$, $M|_Q$ is injective, and
+\[
+0<\lmin(M^*M|_Q)\le\lmax(M^*M|_Q)<3 .
+\]
+Hence the normalized parallel map is locally linearly convergent at $N(p)$ if $\lmax<2$, and linearly unstable, with a null trapped set as in \cref{lem:cone}, if $\lmax>2$. For $r\ge2$, a sufficient condition for $\lmax<2$ is $\max\{\mu_A,\mu_B,\mu_C\}\le(10(r-1))^{-1/2}$, where $\mu_A=\max_{i\ne j}|\langle a_i,a_j\rangle|/(\|a_i\|\|a_j\|)$. If the columns of each of $A,B,C$ are mutually orthogonal, then $Df(N(p))=0$ and the convergence is locally quadratic.
+\end{theorem}
+
+The full proof is in \cref{sm:pf-width}. In the bases of $B$ and $C$, the two-mode row span of $T_{(1)}$ consists of diagonal matrices. A rank-one diagonal matrix has a single nonzero entry, so each fitted pair $(y_j,z_j)$ matches a true pair up to scaling, and the full-rank unfolding forces a permutation. At this fit, contraction against a column of the dual basis of $C$ gives $u_i\otimes b_i=a_i\otimes v_i$ for a perturbation shared by $S_1$ and $S_2$. It follows that their intersection is exactly $P$. Thus normalization removes every $-2$ direction. The tangent spaces of the true terms are independent (\cref{sm:pf-fiber}), so the geometric condition number is finite. The additional bound $\lmax<2$ guarantees local linear convergence. None of the Gaussian tensors checked at $n=24$ satisfied the sufficient coherence bound (\cref{sm:pf-width}).
+
+Although the spectral test depends only on the factor directions, the size of its convergence neighborhood can depend on the term weights.
+
+\subsection{Intermediate widths}
+\label{sec:intermediate}
+
+For $k>r$, the instability theorem applies wherever a nondegenerate exact decomposition exists. Disjoint blocks of the rank-two example in \cref{sec:intro-mechanism} supply a family of such widths.
+
+\begin{proposition}[existence]\label{prop:exist}
+Every rank-$r$ tensor with linearly independent factors has nondegenerate exact width-$k$ decompositions for every $r\le k\le r+2\lfloor r/2\rfloor$, for $k=r^2$ when $2\le r\le10$, and at every width obtained from these by block sums (for example $(r,k)=(6,18)$ from two blocks with $(r,k)=(3,9)$).
+\end{proposition}
+
+The proof reduces to $T=\sum_i\mathbf e_i^{\otimes3}$, combines blocks with disjoint supports and uses exact rank computations modulo a prime to certify the square-width blocks (\cref{sm:pf-exist}). Numerical fits include sampled widths $k=r^2-1$ (\cref{sec:exp-spectra}).
+
+\subsection{Two rounds at width \texorpdfstring{$r^2$}{r squared}}
+\label{sec:r2}
+
+At $k=r^2$ the two-mode design after the first round has enough columns to span the product of the two true factor spaces. If it spans that product, the next solve in the remaining mode fits the tensor exactly \cite{asv25}.
+
+\begin{proposition}[two rounds at width $r^2$]\label{prop:r2}
+Let $k=r^2\le n^2$. For an initialization $(X_0,Y_0,Z_0)$ with invertible first-round Gram matrices, let $X_1,Y_1,Z_1$ be the factors after one round of parallel ALS. Then $Y_1=B\hat Y$ and $Z_1=C\hat Z$ with
+\begin{align*}
+\hat Y&=\bigl[(A^\top X_0)\circ(C^\top Z_0)\bigr]\bigl[(X_0^\top X_0)\circ(Z_0^\top Z_0)\bigr]^{-1},\\
+\hat Z&=\bigl[(A^\top X_0)\circ(B^\top Y_0)\bigr]\bigl[(X_0^\top X_0)\circ(Y_0^\top Y_0)\bigr]^{-1},
+\end{align*}
+where $\circ$ is the Hadamard product. Suppose that for the given $(r,n)$ there is one witness $(A,B,C,X_0,Y_0,Z_0)$ with $A,B,C$ of full column rank, the three Hadamard Gram matrices invertible, $X_1$ without zero columns, and $\det(\hat Y\odot\hat Z)\ne0$. Then for Lebesgue-almost every $(A,B,C,X_0,Y_0,Z_0)$ the second-round mode-$1$ half-update fits $T$ exactly, for the unnormalized and for the normalized iteration. Such witnesses exist for every $2\le r\le10$ at $n=r$, hence for every $n\ge r$.
+\end{proposition}
+
+\begin{proof}
+Since $\Ran T_{(2)}=\Ran B$ and $(A\odot C)^\top(X_0\odot Z_0)=(A^\top X_0)\circ(C^\top Z_0)$, the formula for $Y_1$ follows from \eqref{eq:g}, and likewise for $Z_1$. The second-round $X$-update uses $K=Y_1\odot Z_1=(B\otimes C)(\hat Y\odot\hat Z)$, where $\hat Y\odot\hat Z$ is $r^2\times r^2$. Normalization rescales columns and does not change $\Ran K$. If $\hat Y\odot\hat Z$ is invertible, then $\Ran K=\Ran(B\otimes C)$, which contains the rows of $T_{(1)}=A(B\odot C)^\top$, so the least-squares update fits $T_{(1)}$ exactly. By Cramer's rule, the product of $\det(\hat Y\odot\hat Z)$ with suitable powers of the Gram determinants is a polynomial $\pi$ in the entries of $(A,B,C,X_0,Y_0,Z_0)$. Multiplying $\pi$ by further polynomial factors that encode the remaining conditions gives a polynomial $\pi'$ (\cref{sm:pf-cert}). A polynomial that is nonzero at one point vanishes only on a null set. The witnesses are integer points. Reduction modulo the prime $2^{61}-1$ certifies the required determinants and a nonzero entry in each column of $X_1$. These conditions over $\mathbb Q$ give $\pi'\ne0$. Padding with zero rows extends a witness from $n$ to any $n'\ge n$.
+\end{proof}
+
+Exact rational evaluations of $\det(\hat Y\odot\hat Z)$ also cover $r\le3$ at $n=r$ and $r\le4$ at $n=r+1$. A rational witness for $r=2$ appears in \cref{sm:pf-cert}. At $k=r^2-1$, $K$ has too few columns to span $\Ran(B\otimes C)$. At the certified square widths the second-round conclusion concerns the tensor formed with the new first factor and the two old factors. Nondegenerate exact decompositions also exist there (\cref{prop:exist}), and their normalized representatives have the unstable direction of \cref{thm:instability}.
+
+%=====================================================================
+\section{Damping}
+\label{sec:relax}
+
+\subsection{Damping before normalization}
+Averaging each proposal with its old factor preserves the three concurrent solves. In the raw iteration a joint rescaling of one term already gives the eigenvalue $-2$. To see how much damping this mode requires, write $g_w(p)=(1-w)p+w\,g(p)$ and let $\blockGram(p)=\diag(J_1^*J_1,J_2^*J_2,J_3^*J_3)$ collect the three block Gram operators.
+
+\begin{proposition}[preconditioned gradient form and local exactness]\label{prop:grad}
+On $\Omega$, $g_w(p)=p-w\,\blockGram(p)^{-1}\nabla F(p)$. For $w\ne0$ the fixed points of $g_w$ in $\Omega$ are the critical points of $F$ in $\Omega$. Near a nondegenerate exact point every critical point is exact. Elsewhere in $\Omega$ a critical point can have positive loss. For $T=\sum_{i=1}^3\mathbf e_i^{\otimes3}$, $n=r=3$, and $k=4$ there is a point of $\Omega$ with $\nabla F=0$ and $F=1/2$.
+\end{proposition}
+
+The block normal equations give the gradient identity \cite{fu20,sorber13}. Near an exact fit the {\L}ojasiewicz inequality forces $F=0$ at critical points (\cref{sm:pf-grad}, which also constructs the positive-loss example).
+
+To prove convergence we bound the length of the descent path. For a real-analytic cost $\varphi$, the {\L}ojasiewicz inequality gives $\|\nabla\varphi(p)\|\ge\gamma|\varphi(p)-\varphi(p_*)|^\alpha$ near $p_*$, with $\gamma>0$ and $\alpha\in[0,1)$ \cite[Lemma~2.1]{absil05}. Near a zero of a nonnegative cost we may take $\varphi\le1$, so $\theta=\max\{\alpha,1/2\}$ is also admissible. Below, a \emph{{\L}ojasiewicz exponent} is any admissible $\theta\in[1/2,1)$. On $\Sigma$ we use analytic local coordinates and the induced gradient.
+
+\begin{theorem}[local convergence of damped parallel ALS]\label{thm:relaxed}
+Let $p_*$ be a nondegenerate exact point and $0<w<2/3$. There is a neighborhood $U$ of $p_*$ such that for every $p_0\in U$ the iterates $p_{t+1}=g_w(p_t)$ stay in $\Omega$, have finite length, and converge to a nondegenerate exact point $p_\infty$. If $\theta\in[\frac12,1)$ is a {\L}ojasiewicz exponent of $F$ near $p_*$, then $F(p_t)$ decays geometrically if $\theta=\frac12$ and as $O(t^{-1/(2\theta-1)})$ otherwise. If, in addition, the exact set near $p_\infty$ is a $C^2$ manifold with tangent space $\ker\cJ$ (a \emph{clean fiber}), then
+\[
+\limsup_{t\to\infty}\|p_t-p_\infty\|^{1/t}\le\rho(p_\infty):=\max\{|1-w\lambda|:\lambda\in\spec(M^*M),\ \lambda>0\}<1 ,
+\]
+where $M$ is evaluated at $p_\infty$.
+\end{theorem}
+
+At a limit on a clean fiber the Hessian $\cJ^*\cJ$ is positive definite normal to the exact set, giving the quadratic growth associated with $\theta=1/2$. The normal derivative then gives geometric convergence of the factors at the chosen damping weight. The exponent at a general fit is unknown. \Cref{sm:pf-raw} proves convergence by analytic descent \cite{absil05,attouch13} and obtains $\rho(p_\infty)$ from the normal derivative. The damping bound rests on $\nabla^2F=\cJ^*\cJ\preceq3\blockGram$ at an exact point, which follows from $\|\sum_iJ_iv_i\|^2\le3\sum_i\|J_iv_i\|^2$. It yields sufficient decrease and an angle condition for $w<2/3$.
+
+\begin{proposition}[the raw threshold is caused by scaling]\label{prop:sharp}
+At every nondegenerate exact point, $\cC_pDg_w(p)\cC_p^{-1}=I-wM^*M$, which has the eigenvalue $1-3w$ with multiplicity at least $k$, on the joint scalings. Hence every such point is linearly unstable for $w>2/3$, including at $k=r$, and the nearby trapped set is null.
+\end{proposition}
+
+\begin{proof}
+The identity for $Dg_w$ follows from \cref{thm:linearization}, and the eigenvalue from \cref{thm:quotient}. For $w>2/3$, $1-3w<-1$, and \cref{lem:cone} applies to $g_w$.
+\end{proof}
+
+The raw threshold is the weighted-Jacobi bound $w<2/\lmax(\blockGram(p)^{-1}\nabla^2F(p))$. At a nondegenerate exact point $\blockGram(p)^{-1}\nabla^2F(p)=\cC_p^{-1}M^*M\cC_p$, and $\lmax(M^*M)=3$ on $\cE$ at every width.
+
+\subsection{Damping the normalized columns}
+On unit columns, only the restriction of $M^*M$ to $Q$ enters the derivative. Its largest eigenvalue is strictly below three at exact width for $n\ge2$ and equals three with extra terms. This gives different damping intervals in the two cases.
+
+\begin{theorem}[stability windows of the normalized damped map]\label{thm:window}
+Let $f_w(q)=N\bigl((1-w)q+w\,f(q)\bigr)$ on $\Sigma$, and let $q=N(p)$ for a nondegenerate exact point $p$. Then $Df_w(q)$ is similar to $(I-wM^*M)|_Q$.
+\begin{enumerate}
+\item If $k=r$ and $n\ge2$, then for $0<w<2/\lmax$ the spectrum of $Df_w(q)$ lies in $(-1,1)$, so $f_w$ converges locally and linearly to $q$; for $w>2/\lmax$ the fixed point is linearly unstable. Moreover $2/\lmax>2/3$, and $2/\lmax>1$ if $\lmax<2$.
+\item If $r<k\le r^2$, then $\lmax=3$. The fixed point is linearly unstable for every $w>2/3$. For $0<w<2/3$ the spectrum of $Df_w(q)$ lies in $(-1,1]$, and the eigenvalue $1$ occurs exactly on the image of $\ker M\cap Q\ne\{0\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+At the fixed point $f(q)=q$, so the argument of the outer $N$ is $q$, and $DN(q)$ is the identity on $T_q\Sigma$. Hence $Df_w(q)=(1-w)I+w\,Df(q)$, which by \cref{thm:quotient} is similar to $(1-w)I+wL_Q=(I-wM^*M)|_Q$, with eigenvalues $1-w\lambda$, $\lambda\in\spec(M^*M|_Q)$. (1) By \cref{thm:exactwidth}, $\spec(M^*M|_Q)\subset(0,3)$, so $1-w\lambda\in(-1,1)$ for all $\lambda$ if and only if $0<w<2/\lmax$, and $2/\lmax>2/3$. A $C^1$ map whose derivative at a fixed point has spectral radius below one converges locally and linearly to it, and for $w>2/\lmax$ \cref{lem:cone} applies. (2) By \cref{thm:instability}, $3\in\spec(M^*M|_Q)$, and $M^*M\preceq3I$, so $\lmax=3$; for $w>2/3$ the eigenvalue $1-3w<-1$ gives instability. For $0<w<2/3$, $1-w\lambda\in[1-3w,1]\subset(-1,1]$, with equality $1$ exactly when $\lambda=0$, that is, on $\ker M\cap Q$. If $0\ne h\in(S_1\cap S_2\cap S_3)\ominus P$, then $(h,-h,0)\in\ker M\cap Q$.
+\end{proof}
+
+For $r<k\le r^2$, damping with $0<w<2/3$ contracts the $-2$ modes and leaves eigenvalue $1$ on $\ker M\cap Q$. A neutral direction can fail to be tangent to any $C^2$ curve of exact fits (\cref{prop:nonmb}), so the linear test alone cannot settle convergence. We instead track the squared distance from $T$ to the fitted-term span $P(q)$ for unit columns $q$ near a normalized nondegenerate exact point. Half this squared distance is $\hat G(q)=\tfrac12\|T\|_F^2 W(q)^2$, so the stopping residual $W$ also gives a Lyapunov function.
+
+\begin{theorem}[local convergence of the normalized damped map]\label{thm:normconv}
+Let $p$ be a nondegenerate exact point ($r\le k\le r^2$), $q=N(p)$, and $0<w<2/3$. Near $q$ the fixed points of $f_w$ are exactly the normalized nondegenerate exact points. There is a neighborhood $U\subset\Sigma$ of $q$ such that for every $q_0\in U$ the iterates $q_t=f_w^t(q_0)$ remain in the domain of $f_w$ in $\Sigma\cap\Omega$, the weighted residual $\hat G(q_t)=\frac12\|T-\Pi_{P(q_t)}T\|^2$ is nonincreasing and tends to $0$, the path has finite length, and $q_t$ converges to a normalized nondegenerate exact point. With $\theta\in[\frac12,1)$ a {\L}ojasiewicz exponent of $\hat G$ at $q$, $\hat G(q_t)$ decays geometrically if $\theta=\frac12$ and as $O(t^{-1/(2\theta-1)})$ otherwise.
+\end{theorem}
+
+\begin{proof}[Outline]
+Let $\Lambda(q)$ be the vector of least-squares term weights. Multiplying column $j$ in each mode by $\Lambda_j(q)^{1/3}$ gives $\beta(q)$ with $N(\beta(q))=q$ and $F(\beta(q))=\hat G(q)$. Then $f_w(q)=N\bigl(\beta(q)+\relaxOp(q)(g(\beta(q))-\beta(q))\bigr)$ with a columnwise relaxation $\relaxOp(q)\to wI$ as $q\to N(p)$. Near the exact point $\nabla^2F\preceq(3+\varepsilon)\blockGram$, so for $w<2/3$ this step decreases $F$ by at least $c\|\nabla F(\beta(q))\|^2$, and normalization does not increase $\hat G$. The {\L}ojasiewicz inequality for the analytic $\hat G$ then gives trapping, finite length, and an exact limit. Details are in \cref{sm:pf-norm}.
+\end{proof}
+
+\subsection{Neutral directions and the exact fiber}
+For $0<w<2/3$, the raw factors satisfy the spectral rate bound of \cref{thm:relaxed} when the fiber at the limit is clean. For normalized damping with extra terms, \cref{thm:normconv} bounds the decay of the weighted residual $\hat G$. A parameter change can preserve the tensor to first order even when no $C^2$ path of exact fits follows it.
+
+\begin{proposition}[exact fibers need not be clean]\label{prop:nonmb}
+For $n=r=3$, $k=6$, and $T=3\sum_{i=1}^3\mathbf e_i^{\otimes3}$ there is a nondegenerate exact point with integer entries at which $\rank\cJ=26$ and a rational $\xi\in\ker\cJ$ satisfies $\Delta_3\,D^2\Phi[\xi,\xi]=6\ne0$, where the linear functional $\Delta_3$ sends $a\otimes b\otimes c$ to $\det[a\ b\ c]$ and vanishes on $\Ran\cJ$. Hence no $C^2$ curve of exact points has tangent $\xi$, the exact set is not a manifold with tangent space $\ker\cJ$ there, and $F$ is not Morse--Bott.
+\end{proposition}
+
+Applying $\Delta_3$ to the second derivative along a putative exact curve kills the term in $\Ran\cJ$ and leaves the nonzero obstruction. \Cref{sm:pf-fiber} gives the point and the obstructed direction.
+
+The possible nonzero rank-one summands form a smooth manifold, the punctured affine cone over the Segre variety. The tangent spaces at the $k$ fitted terms together span $\Ran\cJ=S_1+S_2+S_3$. At a nondegenerate exact point, $\rank\cJ=k(3n-2)-\dim(\ker M\cap Q)$ (\cref{sm:pf-fiber}). Thus the dimension of the space of linear relations among the tangents equals the number of neutral directions of the normalized damped map for $0<w<2/3$ (\cref{thm:window}).
+
+For general terms, Terracini's lemma identifies the projectivization of this span with the tangent space of the secant variety at a general point of their span \cite{bernardi18,landsberg12}. Dependence is automatic when the tangent dimensions sum to more than the ambient dimension. Terracini loci concern special tuples with a deficient span \cite{ballico21,ballicoventura}. In the symmetric example of \cref{prop:nonmb}, independence of the two-mode columns gives six distinct points on $(\mathbb P^2)^3$ over $\mathbb C$. Each affine tangent has dimension seven. Their span is the complexification of $\Ran\cJ$ and has dimension $26<\min\{6\cdot7,27\}$. Its projectivization is proper in $\mathbb P^{26}$, so the tuple belongs to the sixth Terracini locus in the sense of Ballico and Ventura \cite{ballicoventura}.
+
+%=====================================================================
+\section{Numerical experiments}
+\label{sec:exp}
+
+\paragraph{Computational methods}
+The tensor space available to each block solve contains the span of the current terms, so $H\le W$ in exact arithmetic. A \emph{normal-equation flag} records a residual that meets tolerance when computed from Gram products. Near a singular design, cancellation can make this residual small. Explicit reconstruction checks a flagged fit (\cref{sm:protocol}). One round comprises a solve for each factor. Unless specified, $n=24$, with independent $\mathcal N(0,1/n)$ entries in the true factors and $\mathcal N(0,1)$ entries in the initial factors. The runs used Python and NumPy on CPUs. Exploratory tests had no recorded advance prediction (\cref{sm:sec-prereg}).
+
+The assistance used for derivations and proof checking, running and summarizing experiments, literature searches, and drafting and revising the text is declared under \hyperref[decl:tools]{Statements and Declarations, p.~\pageref*{decl:tools}}. The author checked all proofs, numerical results, and references.
+
+\subsection{The full iterate after a round-two proposal fits}
+\label{sec:exp-r2}\label{sec:exp-setup}
+The round-two certificate at $k=r^2$ concerns the mode-$1$ proposal paired with its two old partners (\cref{prop:r2}). We tested that proposal alone. At $r\in\{4,6,8\}$, all $120$ starts at $n=24$ and $59$ of $60$ at $n=48$ reached relative residual $10^{-8}$ or less in that round. The remaining relative residual was about $1.9\times10^{-8}$ (\cref{sm:protocol,sm:tab-sweep}).
+
+In a separate experiment at $r=3,4$, the smallest one-factor residual $H$ was at most $10^{-8}$ in round two of all $40$ runs (\cref{fig:history}). The installed factors missed the $10^{-6}$ tolerance for $W$ at every check through round $3000$. At that last pre-update check, their residuals ranged from about $42\%$ to $88\%$ of $\|T\|_F$. We measured $H$ by refitting each factor with a direct singular value decomposition (SVD). The normal-equation updates retained design singular values above about $10^{-6}$ times the largest. The rise in median $H$ after round two is consistent with loss of accuracy in nearly singular designs. After the last round each run had a design whose smallest-to-largest singular-value ratio was at most $9.4\times10^{-7}$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.99\linewidth]{residual_history.pdf}
+\caption{Stopping tests at $k=r^2$ and $n=24$, with $20$ Gaussian starts per rank. Before each undamped normalized parallel round, we refit each factor with its two old partners by direct SVD (relative singular-value cutoff $10^{-12}$). $H$ is the smallest of the three explicit relative residuals. For $W$ we refit the term weights of the current factors and reconstruct the tensor. The sweep normalizes and installs the three Gram proposals (relative eigenvalue cutoff $10^{-12}$). Circles ($H$) and squares ($W$) mark the median curves. Bands span the minima and maxima at rounds 1--5 and every hundredth through $3000$. The dotted line is the $10^{-6}$ tolerance for $W$. The right panel shows the final checked $W$ on a linear scale, with medians and endpoints as percentages of $\|T\|_F$.}
+\label{fig:history}
+\end{figure}
+
+In an exploratory replay of the same $40$ runs, we measured how far the reconstruction moved after refitting its term weights. For the iterates just before rounds $2001$ through $3000$, we compared reconstructions one update apart and two updates apart, taking the median Frobenius distance within each run. The one-update medians ranged from about $0.975$ to $0.999$ times $\|T\|_F$, and the two-update medians from about $0.040$ to $0.173$ times $\|T\|_F$. Thus a second update undid much of the change in the reconstruction. The saved $H,W$ histories agreed at every recorded round with those of \cref{fig:history} (Online Resource~2, \path{code/diagnostics/}).
+
+\subsection{Stopping tests from random starts}
+\label{sec:exp-valid}\label{sec:exp-ghost}\label{sec:exp-discussion}
+Changing the width affected the undamped parallel and sequential iterations differently on the same Gaussian starts (\cref{tab:valid}). At exact width the proposal and full-iterate tests reached the relative tolerance $10^{-6}$ on the same $59/60$ starts with parallel Gram solves. At $k=r+1$ some starts still reached tolerance. At sampled widths $r+2\le k\le2r$ both tests missed on all $160$ runs, with final proposal residuals from $0.010$ to $0.53$ of the tensor norm (median $0.23$). Switching to direct SVD gave one proposal hit at $(r,k)=(8,10)$. That run stopped $201$ rounds later without an observed full-iterate hit (\cref{sm:sec-compare}).
+
+\begin{table}[!htbp]
+\footnotesize
+\caption{First hits at relative tolerance $10^{-6}$ from matched Gaussian starts ($n=24$). Entries count best-proposal hits ($H$) and full-iterate hits with refitted term weights ($W$), each out of $20$. We checked before rounds 1--10, every tenth round thereafter and at the cap if reached ($3000$ undamped, $5000$ damped, $w=1/2$). Both undamped parallel methods normalize columns. The sequential and both damped methods use Gram solves. Relative design singular-value cutoffs are $10^{-6}$ for Gram updates ($10^{-12}$ on the Gram eigenvalues) and $10^{-12}$ for direct SVD updates and residual checks. Parentheses count runs stopped $201$ rounds after the first $H$ hit without an observed $W$ hit. Other cells have zero such stops.}
+\label{tab:valid}
+\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llccccc@{}}
+\toprule
+$r$ & iteration & $k=r$ & $r+1$ & $r+2$ & $r+4$ & $2r$\\
+\midrule
+4 & parallel, Gram solves & 19/19 & 7/5 (2) & 0/0 & 0/0 & $=r{+}4$\\
+ & parallel, SVD solves & 19/19 & 3/2 (1) & 0/0 & 0/0 & $=r{+}4$\\
+ & sequential & 19/19 & 20/20 & 20/20 & 19/19 & $=r{+}4$\\
+ & damped, raw & 19/19 & 20/20 & 20/20 & 19/19 & $=r{+}4$\\
+ & damped, normalized & 20/20 & 20/20 & 20/20 & 18/18 & $=r{+}4$\\
+\midrule
+6 & parallel, Gram solves & 20/20 & 13/10 (3) & 0/0 & 0/0 & 0/0\\
+ & parallel, SVD solves & 20/20 & 8/7 (1) & 0/0 & 0/0 & 0/0\\
+ & sequential & 20/20 & 20/20 & 20/20 & 20/20 & 13/13\\
+ & damped, raw & 20/20 & 20/20 & 20/20 & 19/19 & 17/17\\
+ & damped, normalized & 19/19 & 20/20 & 20/20 & 19/19 & 14/14\\
+\midrule
+8 & parallel, Gram solves & 20/20 & 16/13 (3) & 0/0 & 0/0 & 0/0\\
+ & parallel, SVD solves & 20/20 & 18/11 (7) & 1/0 (1) & 0/0 & 0/0\\
+ & sequential & 17/17 & 20/20 & 20/20 & 20/20 & 8/8\\
+ & damped, raw & 18/18 & 20/20 & 20/20 & 20/20 & 8/8\\
+ & damped, normalized & 17/17 & 20/20 & 20/20 & 20/20 & 8/8\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\raggedright Every excess of $H$ hits over $W$ hits equals the number of such stops. These runs remain in the denominator, with no extra $W$ check at stopping (\cref{sm:protocol}). Hits between checks can be missed. At $r=4$ the last two widths coincide. For $0/20$ hits the upper end of the 95\% Wilson interval is $16\%$.\par
+\end{table}
+
+At $k\in\{r+1,r+2,r+4\}$, sequential ALS and both damped maps ($w=\tfrac12$) met each tolerance on at least $18/20$ matched starts per distinct width and rank. Counts fell at $k=2r$ for $r=6,8$. The cause of the drop for sequential ALS and normalized damping is unknown.
+
+For raw damping, a longer budget produced fewer flags than we predicted. In separate batches of $40$ starts at each of $(r,k)=(6,12),(8,16)$, $35$ runs had no normal-equation flag for the unweighted full-iterate tolerance of $10^{-6}$ within $5000$ rounds. Advance prediction N3 was that at least $80\%$ of these runs would meet it by round $10^5$ (\cref{sm:tab-prereg}). Only $25/35$ gave normal-equation flags, without explicit rechecks. The other $10$ ended at relative normal-equation residuals of about $1.2\times10^{-6}$ to $2.0\times10^{-5}$ (\cref{sm:raw}).
+
+A longer budget recovered more proposals at $k=r+1$ than at $k=r+2$. Explicit checks of $H\le10^{-6}$ every round used $40$ starts per setting at $n=24$, including the $20$ in \cref{tab:valid}. By round $12{,}000$ the counts at $k=r+1$ reached $32/40$ and $36/40$ at ranks four and six. At $k=r+2$ they rose from $0/40$ and $1/40$ at round $3000$ to $1/40$ and $4/40$ (\cref{tab:budget}).
+
+Most first hits examined at $k=r+1$ had a nearly vanishing column in the proposed factor. An exactly zero column there would make the other two designs singular. With $k=r+1$ and $20$ starts at each of $r=4,6$, every-round checks gave $23$ first hits at $H\le10^{-6}$. At $19$ hits the proposed factor had a column of norm at most $10^{-4}$ times the largest, while each true component matched a fitted triple with absolute cosine at least $0.9999$ in each mode. At two hits a pair of fitted columns aligned with the same true component. At the remaining two, both at $r=4$, the current designs had minimum Khatri--Rao singular-value ratio at most $2.4\times10^{-9}$. On continuation, $H$ grew again in $19$ of the $23$ runs (\cref{sm:planted}).
+
+\subsection{Multiplicity of the expanding directions}
+\label{sec:exp-spectra}
+For the multiplicity test in \eqref{eq:mult}, we selected numerical fits by their residual and measured the conditioning of their three designs. At the sampled widths in \cref{sm:spectra} ($r\in\{3,4,5,6\}$, $r<k<r^2$), $322$ of $372$ sequential starts reached mode-$1$ residual below $10^{-7}$ at a check within $3000$ rounds. After refinement their relative residuals were at most $10^{-13}$ and their minimum design singular-value ratios at least $1.9\times10^{-4}$.
+
+The measured multiplicity attained the lower bound at $253$ fits and exceeded it at $69$. At $r=3$ the bound is attained at widths four and eight, while every fit at width six has one additional $-2$ direction (\cref{tab:mult}).
+
+\begin{table}[!htb]
+\footnotesize
+\caption{Lower bound \eqref{eq:mult} and measured multiplicity of $-2$ in the derivative of the normalized sweep at $r=3$, $n=24$. We count eigenvalues within $10^{-6}$ of $-2$ and subtract the $k$ joint scalings from the raw count. All $12$ refined fits at each width gave the indicated multiplicity. \Cref{sm:tab-mult} summarizes the results at all $322$ fits.}\label{tab:mult}
+\centering
+\begin{tabular*}{.75\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Fitted width $k$ & 4 & 6 & 8\\
+\midrule
+Lower bound in \eqref{eq:mult} & 1 & 2 & 10\\
+Measured multiplicity of $-2$ & 1 & 3 & 10\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+At $298$ of the $322$ fits, an eigenvalue also lay between $-2+10^{-6}$ and $-1-10^{-6}$. Damping just the $-2$ eigenspace would leave an expanding direction at each of these fits.
+
+Central differences of the normalized undamped map give a direct check of \cref{thm:quotient}. At $n=8$ and $r\le k\le2r$, $29$ of $30$ raw damped runs with $w=\tfrac12$ reached unweighted relative residual below $10^{-14}$ at a scheduled check within $20{,}000$ rounds. At all $29$ fits the sorted real parts of the finite-difference eigenvalues agreed with $1-\spec(M^*M|_Q)$ to within $2.2\times10^{-8}$. The number with real part within $10^{-4}$ of $-2$ matched the number of eigenvalues of $M^*M|_Q$ within $10^{-8}$ of $3$ (\cref{sm:spectra}).
+
+\subsection{The stability threshold at exact width}
+\label{sec:exp-exact}
+At $k=r$, \cref{thm:exactwidth} predicts local attraction for $\lmax<2$ and instability for $\lmax>2$. Among $80$ instances with $n\ge24$, the largest $\lmax$ was about $1.795$. At $n=12$ it exceeded two in $2$ of $10$ instances at $r=4$ and $5$ of $10$ at $r=8$. An exploratory comparison used five random starts per instance and confirmed each hit by explicit reconstruction. Undamped parallel ALS reached $H\le10^{-6}$ from every start on the $13$ instances below the threshold and from none on the seven above it. Normalized damping with $w=\tfrac12$ succeeded from all $35$ starts on those seven instances. These random-start outcomes agreed with the local stability test. \Cref{sm:spectra} also gives the sequential spectra.
+
+\subsection{Damping thresholds for normalized columns}
+\label{sec:exp-relax}
+For extra terms the normalized damping threshold is $2/3$ (\cref{thm:window,thm:normconv}). To obtain fits at $r\in\{4,6\}$, $k\in\{r+1,r+2,2r\}$, we used raw damping with $w=1/2$. Within $20{,}000$ rounds, $57$ of $60$ runs reached explicit relative residual below $10^{-13}$ at a check (\cref{sm:raw}). At all $57$ fits $\lmax$ was within $10^{-8}$ of $3$ (\cref{fig:rate-window}, histogram). We perturbed each unit-normalized factor by $10^{-6}G/\sqrt{nk}$ with standard Gaussian $G$ and normalized its columns. For normalized damping we checked $H$ after round one, every $25$ rounds thereafter and at the final round (cap $3000$). Decay required a final $H$ below $10^{-3}$ times its first checked value. Growth meant a nonfinite check, a check above $10^{-2}$, or a final $H$ above its first value. All $57$ perturbation tests gave decay at $w=\tfrac12$ and growth at $w=0.7$.
+
+A half-update residual has no linear term along a $-2$ direction (\cref{lem:halfres}). To measure departure directly, we replayed the perturbations and checked the joint Frobenius distance to the unperturbed unit columns after every round. Initial distances were below $1.8\times10^{-6}$, and all $57$ fits had minimum design singular-value ratio above $0.014$ (\cref{sm:raw}). Every undamped trajectory first crossed radius $10^{-3}$ in rounds $5$--$17$. With $w=1/2$ none crossed in $100$ rounds. Online Resource~2 (\path{code/local_checks/}) contains the exploratory traces.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{rate_window.pdf}
+\caption{Damping at $n=24$. Left, histogram of $\lmax$, the largest eigenvalue of $M^*M$ on perturbations orthogonal to column scalings, for $10$ fits at each of $k=r\in\{4,6\}$. The dashed line at $3$ is the prediction for extra terms, attained within $10^{-8}$ at $57$ fits with $k\in\{r+1,r+2,2r\}$ at the same ranks. Right, raw damping with $w=1/2$ at $(r,k)=(4,5),(4,6),(4,8),(5,7),(6,8),(6,10)$. Eight seeds per setting gave $47$ converged runs, one point per run. The horizontal coordinate $\widehat\rho$ estimates the clean-fiber bound from final core Gram eigenvalues above $10^{-8}$. The vertical coordinate is the decay factor from a log-linear fit to unweighted relative residuals between $10^{-10}$ and $10^{-8}$. The diagonal marks equality. Cleanness was untested at the fits in the scatter plot.}
+\label{fig:rate-window}
+\end{figure}
+
+At the $20$ exact-width fits ($k=r\in\{4,6\}$), the threshold $2/\lmax$ ranged from about $1.114$ to $1.496$ (\cref{fig:rate-window}, histogram). As predicted, $H$ decayed at every fit with $w$ midway between $2/3$ and $2/\lmax$. An exploratory test above the threshold gave growth at every fit with $w=2/\lmax+0.05$. These exact-width fits tolerated damping weights above $2/3$.
+
+\subsection{Residual decay and the geometry of the limit}
+\label{sec:exp-rate}
+For the orthogonal width-two example of \cref{sec:intro-mechanism}, the local fiber consists of product-preserving scalings with tangent equal to the kernel of the reconstruction derivative. It is therefore clean (\cref{thm:exactwidth}). We enlarged the first column of each identity factor by $0.1\%$. Raw damping preserves the common diagonal form, so we measured joint Frobenius error from the limiting identities. At $w=1/2$ all $20$ consecutive error ratios were within $0.002$ of the spectral bound $0.5$ (\cref{thm:relaxed} and Online Resource~2, \path{code/local_checks/}).
+
+At the overparameterized numerical fits we compared residual decay with the spectral bound on factor convergence. At $w=\tfrac12$, $47$ of $48$ runs reached unweighted relative residual below $10^{-11}$ within $20{,}000$ rounds. The fitted residual decay rates differed by at most $0.12(1-\widehat\rho)$ from the bound $\widehat\rho$ estimated from the final core Gram spectrum (\cref{fig:rate-window}, scatter plot, and \cref{sm:raw}).
+
+Of $60$ starts ($r=4,5$, $k\in\{r+1,r+2,2r\}$), $56$ reached the $10^{-13}$ tolerance at a check within $20{,}000$ rounds. We tested the obstruction of \cref{prop:nonmb} at these fits. For each pair of kernel basis vectors we projected the second derivative of $\Phi$ onto $(\Ran\cJ)^\perp$. The ratio of projected to original norm was at most $5.1\times10^{-10}$. Of $280$ Gauss--Newton projections, $57$ reached residual norm below $10^{-12}$ within distance $10^{-3}$ of the limit, covering $24$ of the $56$ limits. The numerical rank of $\cJ$ was unchanged at all $57$, leaving constant rank along the fiber unresolved (\cref{sm:raw}).
+
+%=====================================================================
+\section{Conclusions and open questions}
+\label{sec:conclusion}
+
+At a nondegenerate exact point with $r<k\le r^2$, the simultaneous sweep reverses and doubles, to first order, a perturbation of the unit columns along an eigendirection with eigenvalue $-2$. The sequential derivative has no expanding eigenvalue there. Normalized damping with $0<w<2/3$ preserves concurrency and gives local convergence to a nearby normalized exact fit. A solver stopping on a successful proposal should return it with its two old partners and check its residual by explicit reconstruction when the design is nearly singular.
+
+\emph{Limitations.} The local theorem concerns exact fits in exact arithmetic. The intermediate-width failures from random starts, the first hits at $k=r+1$ and the rare hits at $k=r+2$ remain unexplained. So do the square-width full-iterate residuals. All $40$ tracked runs ended with a nearly singular design. The round-two certificate gives full rank for one design. Applying \cref{thm:instability} at the returned triple requires full rank for the other two.
+
+The theory assumes a noiseless tensor. Relative Gaussian noise $10^{-3}$ almost surely precludes an exact fit at the tested widths (\cref{sm:sec-robust}). At tolerance $1.5\times10^{-3}$ the noisy proposals succeeded on $23/40$ and $25/40$ starts at $k=r+2$ (ranks four and six), and on none at $k=2r$. Noise-free controls at $k=r+2$ gave $31/40$ and $30/40$ normal-equation flags without explicit rechecks.
+
+For fixed $T$ and $k>r$, suppose $f$ is $C^1$ on a forward-invariant open core set $\mathcal U$. If the core derivative is nonsingular almost everywhere there, the starts in $\mathcal U$ converging to normalized nondegenerate exact points in $\mathcal U$ have zero core volume, hence probability zero under a first-iterate law absolutely continuous there (\cref{sm:thm-conditional}). Almost-everywhere nonsingularity remains open.
+
+Existence at the intermediate widths outside \cref{prop:exist} and square-width certificates beyond rank ten remain open. We do not know whether typical raw limits have clean fibers or whether normalized factors with extra terms admit a spectral rate. Selective damping would require estimating the expanding modes away from a known fit, including those between $-2$ and $-1$ (\cref{sec:exp-spectra}).
+
+The exact-width boundaries $\lmax=2$ (undamped) and $w=2/\lmax$ (normalized damping) remain open. Does a period-two orbit bifurcate at $w=2/3$, where the multiplier $1-3w$ equals $-1$ for raw damping or normalized damping with extra terms? To explain the undamped replay in \cref{sec:exp-r2}, a normalized branch would have to reach $w=1$. Small two-round displacements allow longer-term drift. A first test is to measure the distance from first-hit triples to exact fits with a singular design, and from successive full iterates to nondegenerate exact points.
+
+\backmatter
+\bmhead{Supplementary information}
+Online Resource~1 contains the supporting proofs, exact certificates, numerical protocols, additional tables, and advance predictions. Online Resource~2 contains the experimental code and recorded results.
+
+\section*{Statements and Declarations}
+\phantomsection\label{decl:tools}
+\bmhead{Use of AI tools}
+AI tools were used, under the author's direction, to assist with derivations and proof checking, to run and summarize experiments, to search the literature, and to draft and revise the text. All proofs, numerical results, and references were checked by the author. The author assumes responsibility for all content.
+
+\bmhead{Data and code availability}
+The experimental code and data are provided as Supplementary Material (Online Resource~2).
+
+% The supplied bibliography style inserts a space between a DOI and a following period.
+\providecommand{\doiurl}[1]{\url{https://doi.org/#1}\ignorespaces}
+\bibliography{refs}
+\end{document}

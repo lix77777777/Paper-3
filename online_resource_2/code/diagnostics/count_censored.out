@@ -1,0 +1,14 @@
+method r k H W stopped_after_H_without_W n_seeds
+par-gram 4 4 19 19 0 20
+par-gram 4 5 7 5 2 20
+par-gram 6 6 20 20 0 20
+par-gram 6 7 13 10 3 20
+par-gram 8 8 20 20 0 20
+par-gram 8 9 16 13 3 20
+par-svd 4 4 19 19 0 20
+par-svd 4 5 3 2 1 20
+par-svd 6 6 20 20 0 20
+par-svd 6 7 8 7 1 20
+par-svd 8 8 20 20 0 20
+par-svd 8 9 18 11 7 20
+par-svd 8 10 1 0 1 20
